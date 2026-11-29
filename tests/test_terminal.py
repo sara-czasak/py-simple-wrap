@@ -6,9 +6,11 @@ from py_simple_package.src.py_simple import (
 )
 from py_simple_package.src.py_simple.easy_terminal import (
     EasyTerminal,
+    prompt_choice,
     print_centered,
     print_rule,
     print_styled,
+    print_table,
 )
 
 
@@ -304,3 +306,101 @@ def test_print_rule_public_imports(monkeypatch, capsys):
     assert public_print is module_print
     public_print(title="Hi")
     assert capsys.readouterr().out == "──────── Hi ────────\n"
+
+
+def test_print_table_basic_output(capsys):
+    data = {"Col1": ["A", "B"], "Col2": ["C", "D"]}
+
+    print_table(data, style="cyan")
+    captured = capsys.readouterr()
+
+    assert "Col1" in captured.out
+    assert "Col2" in captured.out
+    assert "A" in captured.out
+    assert "D" in captured.out
+
+
+def test_print_table_invalid_style_falls_back_to_white(monkeypatch):
+    calls = []
+
+    class DummyTable:
+        def add_column(self, name, style):
+            calls.append(("add_column", name, style))
+
+        def add_row(self, *args, style):
+            calls.append(("add_row", args, style))
+
+    class DummyConsole:
+        def print(self, table):
+            calls.append(("print",))
+
+    monkeypatch.setattr("rich.table.Table", DummyTable)
+    monkeypatch.setattr("rich.console.Console", lambda: DummyConsole())
+
+    data = {"Test": ["Value"]}
+
+    print_table(data, style="not_valid")
+
+    assert ("add_column", "Test", "white") in calls
+    assert ("add_row", ("Value",), "white") in calls
+
+
+def test_print_table_unequal_column_lengths(capsys):
+    data = {"Col1": ["A", "B", "C"], "Col2": ["X"]}
+    print_table(data, style="green")
+    captured = capsys.readouterr()
+    assert "Col1" in captured.out
+    assert "Col2" in captured.out
+    assert "A" in captured.out
+    assert "C" in captured.out
+
+
+def test_print_table_non_string_values(capsys):
+    data = {
+        "ID": [1, 2, 3],
+        "Active": [True, False, True],
+        "Score": [95.5, 82.0, 88.5],
+    }
+    print_table(data, style="blue")
+    captured = capsys.readouterr()
+
+    assert "ID" in captured.out
+    assert "Active" in captured.out
+    assert "Score" in captured.out
+    assert "1" in captured.out
+    assert "True" in captured.out
+    assert "95.5" in captured.out
+
+
+def test_prompt_choice_returns_selected_option(monkeypatch, capsys):
+    monkeypatch.setattr("builtins.input", lambda prompt: "2")
+
+    result = prompt_choice("Choose a color:", ["Red", "Blue"])
+
+    assert result == "Blue"
+    assert capsys.readouterr().out == "Choose a color:\n1. Red\n2. Blue\n"
+
+
+@pytest.mark.parametrize("answer", ["", "0", "3", "not a number"])
+def test_prompt_choice_reprompts_for_invalid_input(answer, monkeypatch, capsys):
+    answers = iter([answer, "1"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+
+    result = prompt_choice("Choose:", ["One", "Two"])
+
+    assert result == "One"
+    assert capsys.readouterr().out == (
+        "Choose:\n1. One\n2. Two\nPlease enter a number between 1 and 2.\n"
+    )
+
+
+def test_prompt_choice_rejects_empty_choices():
+    with pytest.raises(ValueError, match="at least one option"):
+        prompt_choice("Choose:", [])
+
+
+def test_prompt_choice_public_import():
+    from py_simple import prompt_choice as public_prompt_choice
+    from py_simple.easy_terminal import prompt_choice as module_prompt_choice
+
+    assert public_prompt_choice is module_prompt_choice

@@ -23,6 +23,7 @@ from .easy_base64 import (
     encode_bytes,
     encode_file,
     encode_text,
+    encode_urlsafe_bytes,
     encode_urlsafe_text,
     is_base64,
 )
@@ -76,6 +77,7 @@ from .easy_config import (
     gh_workflow_config,
     create_env_file,
     read_env_file,
+    read_toml_file,
     load_env_file,
     create_env_example_file,
     dockerfile_config,
@@ -411,7 +413,9 @@ from .easy_web import (
 )
 from .easy_terminal import (
     EasyTerminal,
+    prompt_choice,
     print_centered,
     print_rule,
     print_styled,
+    print_table,
 )

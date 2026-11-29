@@ -101,6 +101,9 @@ nav:
           - Trail Stage Planner: tutorial/trail-stage-planner-project.md
           - Sleep Diary: tutorial/sleep-diary-project.md
           - Profile Intake Sanitizer: tutorial/profile-intake-sanitizer-project.md
+          - Backyard Bird Log: tutorial/backyard-bird-log-project.md
+          - Password Strength Game: tutorial/password-strength-game-project.md
+          - Community Post Digest: tutorial/community-post-digest-project.md
   - How To:
       - Contributing: how-to/contributing.md
   - Contributor Hub:
@@ -111,8 +114,11 @@ nav:
       - Module Tests Template: contributor-hub/tests_template.md
       - Keeping Tests Isolated: contributor-hub/test_isolation_template.md
       - Testing Async Helpers: contributor-hub/async_tests_template.md
+      - Testing Exceptions: contributor-hub/testing_exceptions_template.md
       - Testing Random Helpers: contributor-hub/random_tests_template.md
       - Network Test Template: contributor-hub/network_tests_template.md
+      - Optional Dependency Guide: contributor-hub/optional_dependencies_template.md
+      - Type Hints Template: contributor-hub/type_hints_template.md
       - Public API Export Template: contributor-hub/public_api_template.md
       - Pre-commit Guide: contributor-hub/pre_commit_template.md
       - Pull Request Workflow Guide: contributor-hub/pr_workflow_template.md
@@ -121,6 +127,7 @@ nav:
       - Project-Based Tutorial Template: contributor-hub/project_tutorial_template.md
       - Rebase Conflicts on Shared Files: contributor-hub/rebase_conflicts_template.md
       - Code Coverage Guide: contributor-hub/coverage_template.md
+      - Understanding the Codebase Layout: contributor-hub/codebase_layout_template.md
   - Reference:
       - Easy AI: reference/easy_ai.md
       - Easy Archive: reference/easy_archive.md

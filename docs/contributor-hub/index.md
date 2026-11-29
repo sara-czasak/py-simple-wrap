@@ -27,6 +27,9 @@ The [Adding a Function to an Existing Module](expand_module_template.md) guide l
 **🪢 "Rebase stopped on `__init__.py` or `mkdocs.yml`. What do I keep?"**
 The [Rebase Conflicts on Shared Files](rebase_conflicts_template.md) guide shows how to keep main's new lines and your addition, then continue the rebase.
 
+**🏷️ "I don't know how to add type hints to my function parameters and return value."**
+The [Type Hints Template](type_hints_template.md) provides a cheat-sheet and copy-paste examples for modern Python typing (`list[str]`, `str | None`, `str | Path`, etc.) so editor autocomplete and type checkers work smoothly.
+
 **📦 "My helper works in its module, but I cannot import it from py_simple."**
 The [Public API Export Template](public_api_template.md) shows where to expose a helper, how to check both import paths, and how to avoid name collisions.
 
@@ -35,6 +38,9 @@ The [Network Test Template](network_tests_template.md) gives you a working examp
 
 **🧪 "My test changes files, environment variables or the working directory. How do I keep the next test safe?"**
 The [Keeping Tests Isolated](test_isolation_template.md) guide starts with runnable `tmp_path` and `monkeypatch` examples, then shows what gets restored and what stays on disk.
+
+**💥 "My function is supposed to raise an error when given bad input. How do I test that with pytest?"**
+The [Testing Exceptions and Error Handling Guide](testing_exceptions_template.md) shows how to assert on custom exception types, match error messages, inspect exception details, and test boundary conditions with parametrization.
 
 **🧹 "A pre-commit check failed, or changed my files. What do I do next?"**
 The [Pre-commit Guide](pre_commit_template.md) shows how to run the repository's hooks, review their fixes, and stage and check your files again.
@@ -45,11 +51,17 @@ The [Pull Request Workflow Guide](pr_workflow_template.md) breaks down the compl
 **🎲 "My helper uses randomness. How can its tests pass reliably?"**
 The [Testing Random Helpers](random_tests_template.md) guide shows controlled draws, boundary cases, and shuffle checks that accept every valid ordering.
 
+**🧩 "My module needs an external third-party package like pygame or matplotlib. How do I handle and test it gracefully?"**
+The [Optional Dependency Guide](optional_dependencies_template.md) shows how to safely import optional dependencies, raise friendly custom errors, and test missing package branches with `monkeypatch`.
+
 **📊 "Codecov says my PR dropped coverage, or I want to know which lines my tests missed."**
 The [Code Coverage Guide](coverage_template.md) shows how to run `pytest-cov` locally, read the `Missing` lines report, and write tests to hit uncovered branches before you push.
 
 **⏳ "My helper is async. How do I await it in a test without slowing the suite down?"**
 The [Testing Async Helpers](async_tests_template.md) guide starts with runnable result and error tests, then explains fake waits and event-loop cleanup.
+
+**🗺️ "I opened the repo and have no idea where anything is."**
+The [Understanding the Codebase Layout](codebase_layout_template.md) guide maps every folder — where the code, tests, and docs live, and how the pieces connect.
 
 ## Still stuck, or something's not covered here?
 
