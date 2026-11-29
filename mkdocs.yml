@@ -75,6 +75,7 @@ nav:
         - Easy Validator: tutorial/easy_validator.md
         - Easy Web: tutorial/easy_web.md
       - Project-Based Tutorials:
+          - Malfunctioning Gumball: tutorial/malfunctioning-gumball-machine.md
           - Mystery Number Quest: tutorial/easy_random_game_project.md
           - Signup Validation Check: tutorial/signup-validation-project.md
           - Dice Roll Arena: tutorial/dice-roll-arena-project.md
