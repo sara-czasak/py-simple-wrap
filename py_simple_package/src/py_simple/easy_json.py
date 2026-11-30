@@ -152,6 +152,10 @@ def pretty_json(data: dict | None = None, filepath: str | None = None) -> str | 
         filepath (str): Path to a JSON file to load and format as
             pretty-printed JSON.
 
+    Raises:
+        EasyJsonError: If both or neither input is supplied, the file cannot
+            be read, or the data cannot be serialized as JSON.
+
     Example:
         === "The Py_simple Way"
             ```python
@@ -174,7 +178,10 @@ def pretty_json(data: dict | None = None, filepath: str | None = None) -> str | 
     if data is not None and filepath is not None:
         raise EasyJsonError("\n\n\nERROR: Please provide data OR filepath.") from None
     elif data is not None:
-        return json.dumps(data, indent=2)
+        try:
+            return json.dumps(data, indent=2)
+        except Exception as e:
+            raise EasyJsonError(f"\n\n\nERROR: {e}") from None
     else:
         try:
             d = open_json(filepath)
