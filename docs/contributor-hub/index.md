@@ -42,6 +42,9 @@ The [Keeping Tests Isolated](test_isolation_template.md) guide starts with runna
 **💥 "My function is supposed to raise an error when given bad input. How do I test that with pytest?"**
 The [Testing Exceptions and Error Handling Guide](testing_exceptions_template.md) shows how to assert on custom exception types, match error messages, inspect exception details, and test boundary conditions with parametrization.
 
+**🔢 "My test gets `0.15000000000000002` when I expected `0.15`. What should I assert?"**
+The [Testing Numeric Results Guide](numeric_tests_template.md) shows how to compare floating-point results with `pytest.approx` and check money amounts down to the cent with `Decimal`.
+
 **🧹 "A pre-commit check failed, or changed my files. What do I do next?"**
 The [Pre-commit Guide](pre_commit_template.md) shows how to run the repository's hooks, review their fixes, and stage and check your files again.
 
