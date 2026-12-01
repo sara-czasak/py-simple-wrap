@@ -149,6 +149,7 @@ py-simple-wrap is a beginner-friendly Python toolbox — simple, intuitive funct
       </a>
     </td>
   </tr>
+</table>
 
 </div>
 <br>
