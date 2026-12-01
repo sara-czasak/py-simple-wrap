@@ -305,3 +305,10 @@ class TestReadFileChunked:
 
         with pytest.raises(EasyFileManagerError):
             list(read_file_chunked("test.txt", 0.1))  # type: ignore[arg-type]
+
+    def test_bool_chunk_size(self, tmp_workdir):
+        """Should raise EasyFileManagerError for invalid chunk size."""
+        make_blank_file("test", "txt")
+
+        with pytest.raises(EasyFileManagerError):
+            list(read_file_chunked("test.txt", True))

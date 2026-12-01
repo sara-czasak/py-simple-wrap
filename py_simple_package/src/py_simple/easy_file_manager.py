@@ -396,7 +396,9 @@ def read_file_chunked(source: str, chunk_size: int):
             ```
     """
 
-    if not isinstance(chunk_size, int) or chunk_size <= 0:
+    is_not_valid_type = not isinstance(chunk_size, int) or isinstance(chunk_size, bool)
+
+    if is_not_valid_type or chunk_size <= 0:
         raise EasyFileManagerError(
             f"\n\n\nERROR: {chunk_size} is not a valid value for chunk_size."
             f"\nVALID VALUES: chunk_size must be a positive integer."
