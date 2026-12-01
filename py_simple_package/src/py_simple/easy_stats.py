@@ -1,6 +1,7 @@
 """Beginner-friendly helpers for common statistics operations."""
 
 import math
+from collections import Counter
 from statistics import correlation as _correlation
 
 
@@ -111,7 +112,7 @@ def mode(nums: list[float]) -> float:
     if not nums:
         raise ValueError("Cannot find the mode of an empty list.")
 
-    return max(nums, key=nums.count)
+    return Counter(nums).most_common(1)[0][0]
 
 
 def data_range(nums: list[float]) -> float:

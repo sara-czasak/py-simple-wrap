@@ -80,6 +80,20 @@ def test_mode_rejects_empty_list():
 
 
 @pytest.mark.parametrize(
+    "nums,expected",
+    [
+        ([2.5, -1.5, -1.5, 2.5], 2.5),
+        ([9, 2, 2, 3, 3], 2),
+        ([1.0, 1, 2, 2], 1.0),
+    ],
+)
+def test_mode_preserves_tie_order_and_input(nums, expected):
+    original = nums.copy()
+    assert mode(nums) == expected
+    assert nums == original
+
+
+@pytest.mark.parametrize(
     "nums, expected",
     [
         ([4, 1, 8, 2], 7),

@@ -104,7 +104,7 @@ Snapshot intact after tampering: False
 ## Try it yourself
 
 - **Extract and inspect:** Use `extract_file_from_zip()` from `Easy Archive` to restore just `hero_save.json` to verify its json content independently.
-- **Compare multiple hash algorithms:** Call `hash_file(..., algorithm="md5")` or `"sha512"` to experiment with different cryptographic standards.
+- **Compare multiple hash algorithms:** Call `hash_file(..., algorithm="md5")` or `"sha1"` to experiment with different cryptographic standards.
 - **Automate snapshot rotation:** Use `open_dir()` and `list_files()` from `Easy File Manager` to automatically bundle and checksum all files in an active game save directory.
 
 ## Why use these helpers?

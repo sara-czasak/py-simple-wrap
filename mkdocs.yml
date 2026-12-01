@@ -104,6 +104,7 @@ nav:
           - Backyard Bird Log: tutorial/backyard-bird-log-project.md
           - Password Strength Game: tutorial/password-strength-game-project.md
           - Community Post Digest: tutorial/community-post-digest-project.md
+          - SQLite to CSV Exporter: tutorial/sqlite-csv-exporter-project.md
           - Snapshot Archive Vault: tutorial/snapshot-vault-project.md
   - How To:
       - Contributing: how-to/contributing.md
@@ -114,7 +115,9 @@ nav:
       - Custom Exception Template: contributor-hub/error_template.md
       - Module Tests Template: contributor-hub/tests_template.md
       - Keeping Tests Isolated: contributor-hub/test_isolation_template.md
+      - Testing Async Helpers: contributor-hub/async_tests_template.md
       - Testing Exceptions: contributor-hub/testing_exceptions_template.md
+      - Testing Numeric Results: contributor-hub/numeric_tests_template.md
       - Testing Random Helpers: contributor-hub/random_tests_template.md
       - Network Test Template: contributor-hub/network_tests_template.md
       - Optional Dependency Guide: contributor-hub/optional_dependencies_template.md
@@ -128,6 +131,7 @@ nav:
       - Rebase Conflicts on Shared Files: contributor-hub/rebase_conflicts_template.md
       - Code Coverage Guide: contributor-hub/coverage_template.md
       - Understanding the Codebase Layout: contributor-hub/codebase_layout_template.md
+      - Mocking Functions and Services: contributor-hub/mocking_services_template.md
   - Reference:
       - Easy AI: reference/easy_ai.md
       - Easy Archive: reference/easy_archive.md
