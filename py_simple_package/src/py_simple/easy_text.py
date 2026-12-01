@@ -180,10 +180,14 @@ def mask_part(text: str, visible: int = 4) -> str:
 
     Args:
         text (str): Text to mask.
-        visible (int): Number of characters to keep visible. Defaults to 4.
+        visible (int): Non-negative number of characters to keep visible.
+            Defaults to 4.
 
     Returns:
         str: Masked text.
+
+    Raises:
+        ValueError: If `visible` is negative or not an integer.
 
     Example:
         === "The Py_simple Way"
@@ -199,6 +203,8 @@ def mask_part(text: str, visible: int = 4) -> str:
             result = text[:visible] + " " + "*" * len(text[visible:])
             ```
     """
+    if not isinstance(visible, int) or visible < 0:
+        raise ValueError("'visible' must be a non-negative integer.")
     if visible >= len(text):
         return text
     return text[:visible] + " " + "*" * len(text[visible:])

@@ -147,3 +147,14 @@ def test_extract_hashtags(text, expected):
 )
 def test_word_frequency(text, expected):
     assert word_frequency(text) == expected
+
+
+@pytest.mark.parametrize("text", ["1234567890", ""])
+@pytest.mark.parametrize("visible", [-1, -20, 1.5, "4", None])
+def test_mask_part_rejects_invalid_visible_count(text, visible):
+    with pytest.raises(ValueError, match="non-negative integer"):
+        mask_part(text, visible)
+
+
+def test_mask_part_zero_visible_masks_entire_text():
+    assert mask_part("123456", 0) == " ******"
