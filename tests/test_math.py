@@ -283,6 +283,17 @@ def test_distance_between_points(x1, y1, x2, y2, expected):
     assert distance_between_points(x1, y1, x2, y2) == expected
 
 
+@pytest.mark.parametrize("scale", [1e200, 1e-200])
+def test_distance_between_points_handles_extreme_finite_scales(scale):
+    assert distance_between_points(0, 0, 3 * scale, 4 * scale) == pytest.approx(
+        5 * scale, rel=1e-15, abs=0
+    )
+
+
+def test_distance_between_points_large_translated_points():
+    assert distance_between_points(-3e200, -4e200, 0, 0) == pytest.approx(5e200)
+
+
 # --- 7. midpoint ---
 @pytest.mark.parametrize(
     "x1, y1, x2, y2, expected",
