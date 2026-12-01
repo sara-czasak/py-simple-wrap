@@ -4,7 +4,7 @@ Combine **Easy SQL** and **Easy Money** to record expenses in an SQLite database
 
 ## A small real-world example
 
-Organizing a meetup, hackathon, or team outing involves tracking shared expenses across multiple categories—such as catering, venue hire, and participant badges. Manually tracking receipts in spreadsheets often leads to floating-point currency rounding errors and messy calculations. This project creates an SQLite database ledger, applies sales tax and discounts to line items, stores clean expense records with exact decimal precision, tallies category totals, and computes the exact per-person share for all attendees.
+Organizing a meetup, hackathon, or team outing involves tracking shared expenses across multiple categories—such as catering, venue hire, and participant badges. Manually tracking receipts in spreadsheets often leads to floating-point currency rounding errors and messy calculations. This project creates an SQLite database ledger, applies sales tax and discounts to line items, stores clean expense records with exact decimal precision, tallies category totals, and computes the rounded per-person share for all attendees.
 
 Install the package:
 
@@ -141,7 +141,7 @@ Cost per attendee (24 people): $54.10
 
 `format_money()` formats numbers into clean currency strings with standard decimal separators and currency symbols.
 
-`split_bill()` evenly divides a total amount across a given group count with standard half-up rounding (`ROUND_HALF_UP`).
+`split_bill()` divides a total amount across a given group count and rounds each share independently with standard half-up rounding (`ROUND_HALF_UP`). Because each share is rounded separately (here `$54.10 x 24 = $1,298.40`, leaving `$0.05` unallocated), use `split_bill_exact()` if you need all shares to add up to the exact total.
 
 ## Try it yourself
 
