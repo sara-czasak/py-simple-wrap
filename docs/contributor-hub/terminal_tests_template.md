@@ -20,7 +20,7 @@ from py_simple_package.src.py_simple.easy_terminal import (
 
 def test_print_styled_captures_stdout(capsys):
     """Verify print_styled writes text cleanly to standard output."""
-    print_styled("Deploying service...", style="green")
+    print_styled("Deploying service...", color="green")
 
     captured = capsys.readouterr()
     assert captured.out == "Deploying service...\n"
