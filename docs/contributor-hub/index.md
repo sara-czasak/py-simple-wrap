@@ -60,6 +60,9 @@ The [Optional Dependency Guide](optional_dependencies_template.md) shows how to 
 **📊 "Codecov says my PR dropped coverage, or I want to know which lines my tests missed."**
 The [Code Coverage Guide](coverage_template.md) shows how to run `pytest-cov` locally, read the `Missing` lines report, and write tests to hit uncovered branches before you push.
 
+**⏳ "My helper is async. How do I await it in a test without slowing the suite down?"**
+The [Testing Async Helpers](async_tests_template.md) guide starts with runnable result and error tests, then explains fake waits and event-loop cleanup.
+
 **🗺️ "I opened the repo and have no idea where anything is."**
 The [Understanding the Codebase Layout](codebase_layout_template.md) guide maps every folder — where the code, tests, and docs live, and how the pieces connect.
 
