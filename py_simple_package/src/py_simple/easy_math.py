@@ -320,6 +320,7 @@ def is_triangular_number(n: int) -> bool:
 
     A triangular number counts objects arranged in an equilateral triangle.
     For example, 6 is triangular because it can be arranged as 1 + 2 + 3.
+    Uses integer arithmetic, so large integers are checked without rounding.
 
     Args:
         n (int): Non-negative integer to check.
@@ -340,15 +341,17 @@ def is_triangular_number(n: int) -> bool:
 
         === "The Traditional Way"
             ```python
+            import math
+
             n = 10
-            k = int((2 * n) ** 0.5)
+            k = math.isqrt(2 * n)
             result = k * (k + 1) // 2 == n
             ```
     """
     if not isinstance(n, int) or n < 0:
         raise ValueError("'n' must be a non-negative integer.")
 
-    k = int((2 * n) ** 0.5)
+    k = math.isqrt(2 * n)
     return k * (k + 1) // 2 == n
 
 

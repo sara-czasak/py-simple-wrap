@@ -210,6 +210,14 @@ def test_is_triangular_number(n, expected):
     assert is_triangular_number(n) is expected
 
 
+@pytest.mark.parametrize("index", [2**53, 10**100, 10**400])
+def test_is_triangular_number_exact_for_large_integers(index):
+    triangle = index * (index + 1) // 2
+    assert is_triangular_number(triangle) is True
+    assert is_triangular_number(triangle - 1) is False
+    assert is_triangular_number(triangle + 1) is False
+
+
 @pytest.mark.parametrize("n", [-1, -5, 2.5, "10"])
 def test_is_triangular_number_rejects_invalid_input(n):
     with pytest.raises(ValueError):
