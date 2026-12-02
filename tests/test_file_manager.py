@@ -2,6 +2,7 @@
 
 import os
 import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -50,6 +51,44 @@ class TestMakeBlankFile:
         """Should raise InvalidExtension for unsupported extension."""
         with pytest.raises(EasyFileManagerError):
             make_blank_file("test", "exe")
+
+    def test_preserves_file_created_just_before_open(self, tmp_workdir, monkeypatch):
+        import builtins
+
+        original_open = builtins.open
+        target = Path("test_file.txt")
+
+        def create_before_open(file, *args, **kwargs):
+            with original_open(target, "w", encoding="utf-8") as other_writer:
+                other_writer.write("keep this content")
+            return original_open(file, *args, **kwargs)
+
+        monkeypatch.setattr(
+            "py_simple_package.src.py_simple.easy_file_manager.open",
+            create_before_open,
+            raising=False,
+        )
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            make_blank_file("test_file", "txt")
+        assert target.read_text(encoding="utf-8") == "keep this content"
+
+    def test_rejects_existing_directory(self, tmp_workdir):
+        Path("folder.txt").mkdir()
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            make_blank_file("folder", "txt")
+        assert Path("folder.txt").is_dir()
+
+    def test_rejects_dangling_symlink(self, tmp_workdir):
+        target = Path("missing.txt")
+        link = Path("link.txt")
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError):
+            pytest.skip("symlinks unavailable on this platform")
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            make_blank_file("link", "txt")
+        assert link.is_symlink()
+        assert not target.exists()
 
     @pytest.mark.parametrize("ext", VALID_EXTENSIONS)
     def test_all_valid_extensions(self, tmp_workdir, ext):

@@ -61,7 +61,9 @@ def is_file_there(filename: str) -> bool:
 def make_blank_file(filename: str, file_extension: str):
     """
     Creates a blank file in current working directory.
-        Raises EasyFileManagerError if the file already exists.
+    Raises EasyFileManagerError if the destination already exists, including
+    directories and symbolic links. Exclusive creation also protects a file
+    created by another writer immediately before this function opens it.
 
     Args:
         filename (str): The name of the file to be created.
@@ -78,22 +80,25 @@ def make_blank_file(filename: str, file_extension: str):
 
         === "The Traditional Way"
             ```python
-            import os
-
             filename = "new_file.txt"
-            if not os.path.isfile(filename):
-                with open(filename, "w", encoding="utf-8"):
+            try:
+                with open(filename, "x", encoding="utf-8"):
                     pass
+            except FileExistsError:
+                print(f"File {filename} already exists.")
             ```
     """
     if _is_valid_extension(file_extension.lower()):
         file = f"{filename}.{file_extension.lower()}"
-        if is_file_there(file):
+        try:
+            if os.path.lexists(file):
+                raise FileExistsError
+            with open(file, "x", encoding="utf-8"):
+                pass
+        except FileExistsError:
             raise EasyFileManagerError(
                 f"\n\n\nERROR: File {file} already exists in current working directory."
-            )
-        with open(file, "w", encoding="utf-8"):
-            pass
+            ) from None
     else:
         raise EasyFileManagerError(
             f"\n\n\n'ERROR: '{file_extension} is not a valid extension.\n"
