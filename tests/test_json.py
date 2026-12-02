@@ -66,6 +66,18 @@ class TestEasyJson:
             save_json_data(str(invalid_file), {"key": "val"})
         assert "ERROR:" in str(exc_info.value)
 
+    @pytest.mark.parametrize("data", [{"value": {1, 2}}, {("tuple",): "value"}])
+    def test_pretty_json_wraps_unsupported_data(self, data):
+        with pytest.raises(EasyJsonError, match="ERROR:"):
+            pretty_json(data=data)
+
+    def test_pretty_json_wraps_circular_data(self):
+        data = {}
+        data["self"] = data
+        with pytest.raises(EasyJsonError, match="Circular reference"):
+            pretty_json(data=data)
+        assert data["self"] is data
+
     def test_pretty_json_with_dict(self):
         data = {"name": "Sara", "age": 25}
         result = pretty_json(data=data)

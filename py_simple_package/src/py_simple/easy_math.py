@@ -320,6 +320,7 @@ def is_triangular_number(n: int) -> bool:
 
     A triangular number counts objects arranged in an equilateral triangle.
     For example, 6 is triangular because it can be arranged as 1 + 2 + 3.
+    Uses integer arithmetic, so large integers are checked without rounding.
 
     Args:
         n (int): Non-negative integer to check.
@@ -340,15 +341,17 @@ def is_triangular_number(n: int) -> bool:
 
         === "The Traditional Way"
             ```python
+            import math
+
             n = 10
-            k = int((2 * n) ** 0.5)
+            k = math.isqrt(2 * n)
             result = k * (k + 1) // 2 == n
             ```
     """
     if not isinstance(n, int) or n < 0:
         raise ValueError("'n' must be a non-negative integer.")
 
-    k = int((2 * n) ** 0.5)
+    k = math.isqrt(2 * n)
     return k * (k + 1) // 2 == n
 
 
@@ -501,6 +504,9 @@ def distance_between_points(x1: float, y1: float, x2: float, y2: float) -> float
     """
     Returns the Euclidean distance between two 2D points.
 
+    Uses a scaled calculation to avoid overflowing or underflowing when
+    squaring large or tiny coordinate differences.
+
     Args:
         x1 (float): X coordinate of the first point.
         y1 (float): Y coordinate of the first point.
@@ -522,10 +528,10 @@ def distance_between_points(x1: float, y1: float, x2: float, y2: float) -> float
             ```python
             import math
 
-            result = math.sqrt((3 - 0)**2 + (4 - 0)**2)
+            result = math.hypot(3 - 0, 4 - 0)
             ```
     """
-    return math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+    return math.hypot(x2 - x1, y2 - y1)
 
 
 def midpoint(x1: float, y1: float, x2: float, y2: float) -> tuple[float, float]:

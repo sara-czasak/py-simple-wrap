@@ -8,11 +8,13 @@ from py_simple_package.src.py_simple.easy_url import (
     add_query_param,
     add_query_value,
     get_domain,
+    get_fragment,
     get_path,
     get_query_value,
     get_query_values,
     is_https,
     remove_query_param,
+    set_fragment,
 )
 
 
@@ -105,6 +107,50 @@ def test_remove_query_param_keeps_repeated_keys():
 def test_remove_query_param_missing_key_leaves_encoded_url_untouched():
     start = "https://school.example/search?q=art%20club"
     assert remove_query_param(start, "missing") == start
+
+
+@pytest.mark.parametrize(
+    "url,key,expected",
+    [
+        (
+            "https://school.example/?q=art%20club&page=2&flag&path=%2f",
+            "page",
+            "https://school.example/?q=art%20club&flag&path=%2f",
+        ),
+        (
+            "https://school.example/?%70age=2&tag=a%26b&page=3&tag=c%2b%2b",
+            "page",
+            "https://school.example/?tag=a%26b&tag=c%2b%2b",
+        ),
+        (
+            "https://school.example/?a+b=1&a%20b=2&a%2Bb=3",
+            "a b",
+            "https://school.example/?a%2Bb=3",
+        ),
+        (
+            "HTTPS://School.Example/clubs;type=art?page=2&flag#",
+            "page",
+            "HTTPS://School.Example/clubs;type=art?flag#",
+        ),
+        (
+            "https://school.example/?page=2#",
+            "page",
+            "https://school.example/#",
+        ),
+        (
+            "https://school.example/?page=2&&flag&empty=&",
+            "page",
+            "https://school.example/?&flag&empty=&",
+        ),
+        (
+            "https://school.example/#?page=2",
+            "page",
+            "https://school.example/#?page=2",
+        ),
+    ],
+)
+def test_remove_query_param_preserves_untouched_url_text(url, key, expected):
+    assert remove_query_param(url, key) == expected
 
 
 def test_remove_query_param_rejects_bad_key_and_url():
@@ -263,6 +309,7 @@ def test_url_helpers_preserve_valid_port_boundaries(port):
     assert get_path(url) == "/path"
     assert add_query_param(url, "page", "2") == url + "?page=2"
 
+
 def test_get_query_value_returns_first_blank_or_missing_value():
     url = "https://school.example/?tag=art+club&tag=music&blank=&bare#list"
     assert get_query_value(url, "tag") == "art club"
@@ -309,3 +356,65 @@ def test_add_query_value_is_public():
     from py_simple.easy_url import add_query_value as module_add
 
     assert public_add is module_add
+
+
+def test_get_fragment():
+    assert get_fragment("https://school.example/clubs#schedule") == "schedule"
+    assert get_fragment("https://school.example/clubs#") == ""
+    assert get_fragment("https://school.example/clubs") == ""
+    assert get_fragment("https://school.example/search?q=test#top") == "top"
+
+
+def test_get_fragment_validates_input():
+    with pytest.raises(EasyUrlError):
+        get_fragment("school.example#schedule")
+    with pytest.raises(EasyUrlError):
+        get_fragment("")
+    with pytest.raises(EasyUrlError):
+        get_fragment(123)
+
+
+def test_get_fragment_is_public():
+    from py_simple import get_fragment as public_get_fragment
+    from py_simple.easy_url import get_fragment as module_get_fragment
+
+    assert public_get_fragment is module_get_fragment
+
+
+def test_set_fragment():
+    assert (
+        set_fragment("https://school.example/clubs", "schedule")
+        == "https://school.example/clubs#schedule"
+    )
+    assert (
+        set_fragment("https://school.example/clubs", "#schedule")
+        == "https://school.example/clubs#schedule"
+    )
+    assert (
+        set_fragment("https://school.example/clubs#old", "new")
+        == "https://school.example/clubs#new"
+    )
+    assert (
+        set_fragment("https://school.example/clubs#old", "")
+        == "https://school.example/clubs"
+    )
+    assert (
+        set_fragment("https://school.example/search?q=test#old", "results")
+        == "https://school.example/search?q=test#results"
+    )
+
+
+def test_set_fragment_validates_input():
+    with pytest.raises(EasyUrlError):
+        set_fragment("school.example", "section")
+    with pytest.raises(EasyUrlError):
+        set_fragment("https://school.example", 123)
+    with pytest.raises(EasyUrlError):
+        set_fragment("https://school.example", None)
+
+
+def test_set_fragment_is_public():
+    from py_simple import set_fragment as public_set_fragment
+    from py_simple.easy_url import set_fragment as module_set_fragment
+
+    assert public_set_fragment is module_set_fragment
