@@ -419,3 +419,120 @@ def print_table(items: dict[str, list], style: str = "white") -> None:
         table.add_row(*[str(data_item) for data_item in data], style=style)
 
     Console().print(table)
+
+
+def print_panel(
+    text: str,
+    title: str = "",
+    style: str = "white",
+    subtitle: str = "",
+) -> None:
+    """
+    Prints text inside a bordered decorative box (panel) in the terminal.
+
+    A clean, one-line way to highlight notices, welcome banners, alerts,
+    or important messages without dealing with manual box-drawing characters.
+
+    Args:
+        text (str): The content to display inside the panel.
+        title (str, optional): A heading displayed on the top border.
+            Defaults to `""`.
+        style (str, optional): Border and text color style (e.g. `"green"`,
+            `"cyan"`, `"red"`). Defaults to `"white"`. If an unrecognized
+            style name is provided, it falls back to `"white"`.
+        subtitle (str, optional): An optional label displayed on the bottom
+            border. Defaults to `""`.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple import print_panel
+
+            print_panel("System operational", title="Status", style="green")
+            ```
+
+        === "The Traditional Way"
+            ```python
+            from rich.console import Console
+            from rich.panel import Panel
+
+            console = Console()
+            console.print(Panel("System operational", title="Status", style="green"))
+            ```
+    """
+    from rich.console import Console
+    from rich.panel import Panel
+
+    if style not in RICH_STYLES:
+        style = "white"
+
+    kwargs = {"style": style}
+    if title:
+        kwargs["title"] = str(title)
+    if subtitle:
+        kwargs["subtitle"] = str(subtitle)
+
+    Console().print(Panel(str(text), **kwargs))
+
+
+def prompt_choice(question: str, choices: list[str]) -> str:
+    """
+    Displays numbered choices and returns the option selected by the user.
+
+    The function repeats the prompt when the answer is blank or is not a
+    number in the displayed range. At least one choice must be provided.
+
+    Args:
+        question (str): The question to display above the choices.
+        choices (list[str]): The options to display, in their numbered order.
+
+    Returns:
+        str: The text of the selected option.
+
+    Raises:
+        ValueError: If `choices` is empty.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple import prompt_choice
+
+            color = prompt_choice("Choose a color:", ["Red", "Blue"])
+            print(color)
+            ```
+
+        === "The Traditional Way"
+            ```python
+            choices = ["Red", "Blue"]
+            if not choices:
+                raise ValueError("choices must contain at least one option")
+
+            for number, choice in enumerate(choices, start=1):
+                print(f"{number}. {choice}")
+
+            while True:
+                answer = input("Enter choice: ").strip()
+                if answer.isdecimal():
+                    selected_number = int(answer)
+                    if 1 <= selected_number <= len(choices):
+                        color = choices[selected_number - 1]
+                        break
+                print(f"Please enter a number between 1 and {len(choices)}.")
+
+            print(color)
+            ```
+    """
+    if not choices:
+        raise ValueError("choices must contain at least one option")
+
+    print(question)
+    for number, choice in enumerate(choices, start=1):
+        print(f"{number}. {choice}")
+
+    while True:
+        answer = input("Enter choice: ").strip()
+        if answer.isdecimal():
+            selected_number = int(answer)
+            if 1 <= selected_number <= len(choices):
+                return choices[selected_number - 1]
+        print(f"Please enter a number between 1 and {len(choices)}.")

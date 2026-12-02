@@ -2,7 +2,7 @@
 easy_url reads and edits links without the urllib boilerplate.
 """
 
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, unquote_plus, urlencode, urlparse, urlunparse
 
 
 class EasyUrlError(Exception):
@@ -199,8 +199,9 @@ def remove_query_param(url: str, key: str) -> str:
 
     The counterpart to `add_query_param`: where that function sets a
     parameter, this one drops it. All other parameters, and the rest
-    of the link, are left unchanged. Removing a parameter that is not
-    present returns the link unchanged.
+    of the link, are left unchanged, including percent encoding and
+    parameters without an equals sign. Removing a parameter that is
+    not present returns the link unchanged.
 
     Args:
         url (str): A full link.
@@ -232,12 +233,23 @@ def remove_query_param(url: str, key: str) -> str:
     """
     if not isinstance(key, str) or key == "":
         raise EasyUrlError("\n\nERROR: key must be a non-empty string.") from None
-    parsed = _parsed(url)
-    pairs = parse_qsl(parsed.query, keep_blank_values=True)
-    remaining = [(k, v) for k, v in pairs if k != key]
-    if len(remaining) == len(pairs):
+    _parsed(url)
+    # Decode only names for matching; rebuilding parsed pairs changes other values.
+    base, fragment_separator, fragment = url.partition("#")
+    prefix, query_separator, query = base.partition("?")
+    if not query_separator:
         return url
-    return urlunparse(parsed._replace(query=urlencode(remaining)))
+    parts = query.split("&")
+    remaining = [part for part in parts if unquote_plus(part.partition("=")[0]) != key]
+    if len(remaining) == len(parts):
+        return url
+    updated_query = "&".join(remaining)
+    return (
+        prefix
+        + ("?" + updated_query if remaining else "")
+        + fragment_separator
+        + fragment
+    )
 
 
 def get_query_values(url: str, key: str) -> list[str]:
@@ -367,3 +379,76 @@ def add_query_value(url: str, key: str, value: str) -> str:
     pairs = parse_qsl(parsed.query, keep_blank_values=True)
     pairs.append((key, value))
     return urlunparse(parsed._replace(query=urlencode(pairs)))
+
+
+def get_fragment(url: str) -> str:
+    """
+    Return the fragment identifier (hash anchor) from a link.
+
+    Args:
+        url (str): A full link, such as `"https://school.example/clubs#schedule"`.
+
+    Returns:
+        str: The fragment part after the hash symbol `#`, such as `"schedule"`.
+            Returns an empty string if no fragment is present.
+
+    Raises:
+        EasyUrlError: If `url` is not a full link or has an invalid port.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple import get_fragment
+
+            print(get_fragment("https://school.example/clubs#schedule"))
+            # -> "schedule"
+            ```
+
+        === "The Traditional Way"
+            ```python
+            from urllib.parse import urlparse
+
+            print(urlparse("https://school.example/clubs#schedule").fragment)
+            ```
+    """
+    return _parsed(url).fragment
+
+
+def set_fragment(url: str, fragment: str) -> str:
+    """
+    Set or update the fragment identifier (hash anchor) on a link.
+
+    Args:
+        url (str): A full link.
+        fragment (str): The new fragment name (with or without a leading `#`).
+            Pass an empty string `""` to remove the fragment.
+
+    Returns:
+        str: The link with the fragment set or removed.
+
+    Raises:
+        EasyUrlError: If `url` is not a full link, or if `fragment` is not a string.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple import set_fragment
+
+            print(set_fragment("https://school.example/clubs", "schedule"))
+            # -> "https://school.example/clubs#schedule"
+            ```
+
+        === "The Traditional Way"
+            ```python
+            from urllib.parse import urlparse, urlunparse
+
+            parsed = urlparse("https://school.example/clubs")
+            print(urlunparse(parsed._replace(fragment="schedule")))
+            ```
+    """
+    if not isinstance(fragment, str):
+        raise EasyUrlError("\n\nERROR: fragment must be a string.") from None
+    clean_fragment = fragment.lstrip("#")
+    parsed = _parsed(url)
+    return urlunparse(parsed._replace(fragment=clean_fragment))
+

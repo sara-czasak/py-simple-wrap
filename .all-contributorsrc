@@ -399,16 +399,6 @@
       ]
     },
     {
-      "login": "anisayakmitra-in",
-      "name": "ANISAYAK MITRA",
-      "avatar_url": "https://github.com/anisayakmitra-in.png",
-      "profile": "https://github.com/anisayakmitra-in",
-      "contributions": [
-        "documentation",
-        "test"
-      ]
-    },
-    {
       "login": "9anna-na",
       "name": "9anna",
       "avatar_url": "https://github.com/9anna-na.png",
@@ -948,13 +938,14 @@
     },
     {
       "login": "anisayakmitra-in",
-      "name": "Anisayak Mitra",
+      "name": "Sayak Mitra",
       "avatar_url": "https://github.com/anisayakmitra-in.png",
       "profile": "https://github.com/anisayakmitra-in",
       "contributions": [
         "test",
         "code",
-        "documentation"
+        "documentation",
+        "collaborators"
       ]
     },
     {

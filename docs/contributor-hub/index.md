@@ -39,6 +39,12 @@ The [Network Test Template](network_tests_template.md) gives you a working examp
 **🧪 "My test changes files, environment variables or the working directory. How do I keep the next test safe?"**
 The [Keeping Tests Isolated](test_isolation_template.md) guide starts with runnable `tmp_path` and `monkeypatch` examples, then shows what gets restored and what stays on disk.
 
+**💥 "My function is supposed to raise an error when given bad input. How do I test that with pytest?"**
+The [Testing Exceptions and Error Handling Guide](testing_exceptions_template.md) shows how to assert on custom exception types, match error messages, inspect exception details, and test boundary conditions with parametrization.
+
+**🔢 "My test gets `0.15000000000000002` when I expected `0.15`. What should I assert?"**
+The [Testing Numeric Results Guide](numeric_tests_template.md) shows how to compare floating-point results with `pytest.approx` and check money amounts down to the cent with `Decimal`.
+
 **🧹 "A pre-commit check failed, or changed my files. What do I do next?"**
 The [Pre-commit Guide](pre_commit_template.md) shows how to run the repository's hooks, review their fixes, and stage and check your files again.
 
@@ -54,8 +60,14 @@ The [Optional Dependency Guide](optional_dependencies_template.md) shows how to 
 **📊 "Codecov says my PR dropped coverage, or I want to know which lines my tests missed."**
 The [Code Coverage Guide](coverage_template.md) shows how to run `pytest-cov` locally, read the `Missing` lines report, and write tests to hit uncovered branches before you push.
 
+**⏳ "My helper is async. How do I await it in a test without slowing the suite down?"**
+The [Testing Async Helpers](async_tests_template.md) guide starts with runnable result and error tests, then explains fake waits and event-loop cleanup.
+
 **🗺️ "I opened the repo and have no idea where anything is."**
 The [Understanding the Codebase Layout](codebase_layout_template.md) guide maps every folder — where the code, tests, and docs live, and how the pieces connect.
+
+**🎭 "My helper calls another library, class, or service. How do I mock it in tests?"**
+The [Mocking Functions and Services Guide](mocking_services_template.md) shows when to use `unittest.mock.patch` vs `monkeypatch`, explains the "patch where used" rule, and provides copy-paste templates for mocking returns, errors, and clients.
 
 ## Still stuck, or something's not covered here?
 
