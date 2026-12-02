@@ -69,6 +69,9 @@ The [Understanding the Codebase Layout](codebase_layout_template.md) guide maps 
 **🎭 "My helper calls another library, class, or service. How do I mock it in tests?"**
 The [Mocking Functions and Services Guide](mocking_services_template.md) shows when to use `unittest.mock.patch` vs `monkeypatch`, explains the "patch where used" rule, and provides copy-paste templates for mocking returns, errors, and clients.
 
+**🖥️ "My function prints output to the terminal or prompts for input. How do I test it without hanging the test runner?"**
+The [Terminal & CLI Testing Template](terminal_tests_template.md) shows how to capture standard output and standard error with pytest's `capsys` fixture and simulate interactive user input with `monkeypatch`.
+
 ## Still stuck, or something's not covered here?
 
 That's okay too. Open an issue, or mention it in your pull request, and it'll get sorted out together — see [CONTRIBUTING.md](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md) for how to reach out. Nobody's expected to figure this out alone.
