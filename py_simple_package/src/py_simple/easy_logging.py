@@ -10,6 +10,7 @@ example with logging.basicConfig(level=logging.INFO).
 import logging
 import os
 import re
+from collections import deque
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import wraps
@@ -213,6 +214,9 @@ def read_recent_log_lines(file_path: str, line_count: int = 10) -> list[str]:
     """
     Reads the most recent lines from a log file.
 
+    Scans the file once, retaining only the requested number of recent lines
+    instead of loading the entire log into memory.
+
     Args:
         file_path (str): Path to the log file to read.
         line_count (int, optional): Number of recent lines to return.
@@ -234,10 +238,13 @@ def read_recent_log_lines(file_path: str, line_count: int = 10) -> list[str]:
         === "The Traditional Way"
             ```python
             import os
+            from collections import deque
 
             if os.path.exists("app.log"):
                 with open("app.log") as log_file:
-                    recent_lines = [line.rstrip("\\n") for line in log_file.readlines()[-5:]]
+                    recent_lines = [
+                        line.rstrip("\\n") for line in deque(log_file, maxlen=5)
+                    ]
             else:
                 recent_lines = []
             ```
@@ -246,7 +253,7 @@ def read_recent_log_lines(file_path: str, line_count: int = 10) -> list[str]:
         return []
 
     with open(file_path) as log_file:
-        return [line.rstrip("\n") for line in log_file.readlines()[-line_count:]]
+        return [line.rstrip("\n") for line in deque(log_file, maxlen=line_count)]
 
 
 def read_first_log_lines(file_path: str, line_count: int = 10) -> list[str]:
