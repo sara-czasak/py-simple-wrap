@@ -8,6 +8,9 @@ treasure map.
 You're setting up a treasure hunt and have marked three hiding spots on
 a grid. Your team starts at `(0, 0)`. Which clue is closest in a straight
 line? This script reads your map from a CSV file and prints the answer.
+Both the starting point and each clue must use whole numbers from
+**−100 to 100** on each axis, including both ends. Write coordinates as
+integers such as `-2` and `100`, without decimals or scientific notation.
 
 Install the package with `python -m pip install py-simple-wrap`.
 Save this as `clues.csv`. Each row contains a clue name and its `x` and
@@ -25,14 +28,27 @@ Save this as `treasure_map.py` in the same folder and run
 
 ```python
 from csv import Error as CSVError
-from math import isfinite
 from pathlib import Path
 
 from py_simple import distance_between_points, read_csv_to_list
 
 
+def grid_coordinate(value, label):
+    """Read a whole-number coordinate within the map's bounds."""
+    message = f"{label} must be a whole number from -100 to 100."
+    try:
+        coordinate = int(str(value))
+    except ValueError:
+        raise ValueError(message) from None
+    if not -100 <= coordinate <= 100:
+        raise ValueError(message)
+    return coordinate
+
+
 def find_closest_clue(csv_path, start_x, start_y):
     """Return the name and distance of the closest clue on the map."""
+    start_x = grid_coordinate(start_x, "Starting x")
+    start_y = grid_coordinate(start_y, "Starting y")
     header, *rows = read_csv_to_list(str(csv_path), return_dict=False)
     if header != ["clue", "x", "y"]:
         raise ValueError("The first row must be clue,x,y.")
@@ -42,10 +58,13 @@ def find_closest_clue(csv_path, start_x, start_y):
         if not row:
             continue
         name, x, y = row
-        distance = distance_between_points(start_x, start_y, float(x), float(y))
-        if not name.strip() or not isfinite(distance):
-            raise ValueError("Each clue needs a name and finite coordinates.")
-        clues.append((name.strip(), distance))
+        name = name.strip()
+        if not name:
+            raise ValueError("Each clue needs a name.")
+        x = grid_coordinate(x, f"{name} x")
+        y = grid_coordinate(y, f"{name} y")
+        distance = distance_between_points(start_x, start_y, x, y)
+        clues.append((name, distance))
 
     if not clues:
         raise ValueError("Add at least one clue to clues.csv.")
@@ -56,8 +75,6 @@ def find_closest_clue(csv_path, start_x, start_y):
 map_path = Path(__file__).with_name("clues.csv")
 try:
     name, distance = find_closest_clue(map_path, start_x=0, start_y=0)
-except OverflowError:
-    raise SystemExit("Could not read the treasure map: coordinates are too large.") from None
 except (OSError, ValueError, CSVError) as error:
     raise SystemExit(f"Could not read the treasure map: {error}") from None
 
@@ -74,8 +91,10 @@ Closest clue: Stone Bridge (2.00 grid units away)
 
 `read_csv_to_list()` reads the map as rows. With `return_dict=False`, the
 header stays in the list, so we can check the column order before reading
-the clues. CSV coordinates arrive as text, and `float()` turns them into
-numbers.
+the clues. `grid_coordinate()` converts the CSV text to integers and
+checks that each coordinate is on the grid. It checks the starting point the
+same way. An unsupported value stops the script with a message naming the
+clue or starting point and the axis to fix.
 
 `distance_between_points()` measures the straight-line distance from the
 starting point to each clue. We save each clue's name and distance as a
