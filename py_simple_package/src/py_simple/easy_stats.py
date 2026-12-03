@@ -3,11 +3,14 @@
 import math
 from collections import Counter
 from statistics import correlation as _correlation
+from statistics import mean as _mean
 
 
 def mean(nums: list[float]) -> float:
     """
     Returns the average (arithmetic mean) of a list of numbers.
+
+    Avoids intermediate sum overflow for finite floating-point inputs.
 
     Args:
         nums (list[float]): List of numbers.
@@ -28,14 +31,16 @@ def mean(nums: list[float]) -> float:
 
         === "The Traditional Way"
             ```python
+            from statistics import mean
+
             nums = [1, 2, 3, 4, 5]
-            result = sum(nums) / len(nums)
+            result = float(mean(nums))
             ```
     """
     if not nums:
         raise ValueError("Cannot find the mean of an empty list.")
 
-    return sum(nums) / len(nums)
+    return float(_mean(nums))
 
 
 def median(nums: list[float]) -> float:
