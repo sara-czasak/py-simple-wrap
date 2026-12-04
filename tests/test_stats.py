@@ -125,6 +125,21 @@ def test_variance(nums, expected):
     assert variance(nums) == expected
 
 
+@pytest.mark.parametrize(
+    "nums,expected",
+    [
+        ([1e308, 1e308], 0.0),
+        ([1e154, -1e154, 0.0], 1e308),
+        ([1e16, 1e16 + 2], 2.0),
+    ],
+)
+def test_sample_spread_avoids_intermediate_rounding_and_overflow(nums, expected):
+    original = nums.copy()
+    assert variance(nums) == pytest.approx(expected)
+    assert standard_deviation(nums) == pytest.approx(expected**0.5)
+    assert nums == original
+
+
 @pytest.mark.parametrize("nums", [[], [1]])
 def test_variance_rejects_less_than_two_numbers(nums):
     with pytest.raises(ValueError):
