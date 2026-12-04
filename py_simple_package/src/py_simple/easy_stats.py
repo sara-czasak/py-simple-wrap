@@ -3,6 +3,7 @@
 import math
 from collections import Counter
 from statistics import correlation as _correlation
+from statistics import variance as _variance
 
 
 def mean(nums: list[float]) -> float:
@@ -152,6 +153,9 @@ def variance(nums: list[float]) -> float:
     """
     Returns how spread out the numbers are, as sample variance.
 
+    Uses exact intermediate accumulation to avoid unnecessary rounding
+    and overflow when the sample variance is representable as a float.
+
     Args:
         nums (list[float]): List of numbers.
 
@@ -171,16 +175,16 @@ def variance(nums: list[float]) -> float:
 
         === "The Traditional Way"
             ```python
+            from statistics import variance
+
             nums = [1, 2, 3]
-            mean = sum(nums) / len(nums)
-            result = sum((num - mean) ** 2 for num in nums) / (len(nums) - 1)
+            result = float(variance(nums))
             ```
     """
     if len(nums) < 2:
         raise ValueError("Variance needs at least two numbers.")
 
-    mean = sum(nums) / len(nums)
-    return sum((num - mean) ** 2 for num in nums) / (len(nums) - 1)
+    return float(_variance(nums))
 
 
 def standard_deviation(nums: list[float]) -> float:
