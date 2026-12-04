@@ -1,5 +1,6 @@
 import os
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -25,6 +26,28 @@ def make_folder_with_files(tmp_path):
     sub.mkdir()
     (sub / "b.txt").write_text("world", encoding="utf-8")
     return project
+
+
+@pytest.mark.parametrize(
+    "member,relative_path",
+    [
+        ("../note.txt", "note.txt"),
+        ("/note.txt", "note.txt"),
+        ("folder/../note.txt", "folder/note.txt"),
+        ("folder/note.txt", "folder/note.txt"),
+    ],
+)
+def test_extract_returns_actual_member_path(tmp_path, member, relative_path):
+    archive = tmp_path / "input.zip"
+    destination = tmp_path / "restored"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr(member, "saved content")
+
+    result = extract_file_from_zip(str(archive), member, str(destination))
+
+    assert Path(result) == destination / relative_path
+    assert Path(result).read_text(encoding="utf-8") == "saved content"
+    assert not (tmp_path / "note.txt").exists()
 
 
 def test_zip_folder_creates_zip_with_relative_paths(tmp_path):

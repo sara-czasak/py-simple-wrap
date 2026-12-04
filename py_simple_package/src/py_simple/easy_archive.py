@@ -248,7 +248,8 @@ def extract_file_from_zip(zip_path: str, filename: str, destination: str = ".") 
         destination (str): Folder to extract the file into.
 
     Returns:
-        str: Path to the extracted file.
+        str: Actual path to the extracted file, including any member-name
+            sanitization performed by zipfile.
 
     Raises:
         EasyArchiveError: If the zip file is missing or invalid, the
@@ -293,9 +294,7 @@ def extract_file_from_zip(zip_path: str, filename: str, destination: str = ".") 
             raise EasyArchiveError(
                 f"\n\n\nERROR: File '{filename}' was not found in '{zip_path}'."
             ) from None
-        zf.extract(filename, destination)
-
-    return os.path.normpath(os.path.join(destination, filename))
+        return zf.extract(filename, destination)
 
 
 def list_zip_contents(zip_path: str) -> list:
