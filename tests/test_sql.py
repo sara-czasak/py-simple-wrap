@@ -2,6 +2,7 @@ import sqlite3
 
 import pytest
 
+
 from py_simple_package.src.py_simple import list_tables as public_list_tables
 from py_simple_package.src.py_simple.easy_sql import (
     EasySqlError,
@@ -978,5 +979,40 @@ def test_list_tables_preserves_names_similar_to_internal_prefix():
             "sqliteX",
             "sqlitex_notes",
         ]
+    finally:
+        connection.close()
+
+
+@pytest.mark.parametrize("delete_all", [False, True])
+@pytest.mark.parametrize("close_after", [False, True])
+def test_deletes_persist_for_other_connections(tmp_path, delete_all, close_after):
+    path = str(tmp_path / "records.db")
+    connection, cursor = open_db(path)
+    try:
+        cursor.execute("CREATE TABLE users (id INTEGER)")
+        cursor.executemany("INSERT INTO users VALUES (?)", [(1,), (2,)])
+        connection.commit()
+
+        if delete_all:
+            delete_all_from_table(
+                connection, cursor, "users", close_conn_after=close_after
+            )
+        else:
+            run_delete(
+                connection,
+                cursor,
+                "users",
+                "id = ?",
+                (1,),
+                close_conn_after=close_after,
+            )
+
+        other = sqlite3.connect(path)
+        try:
+            assert other.execute("SELECT id FROM users ORDER BY id").fetchall() == (
+                [] if delete_all else [(2,)]
+            )
+        finally:
+            other.close()
     finally:
         connection.close()
