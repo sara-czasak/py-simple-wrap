@@ -3,6 +3,7 @@ easy_async is built to simplify asynchronous code execution.
 """
 
 import asyncio
+import math
 
 
 class EasyAsyncError(Exception):
@@ -431,12 +432,15 @@ async def run_with_retry(func, attempts: int, delay: float, *args) -> tuple:
     Runs a function repeatedly until it succeeds or all attempts are
     exhausted, waiting between attempts.
 
-    Raises EasyAsyncError if every attempt fails.
+    Raises EasyAsyncError if every attempt fails or the retry settings
+    are invalid. Settings are checked before the function is invoked.
 
     Args:
         func (callable): The function to execute.
-        attempts (int): Number of attempts to make before giving up.
-        delay (float): Time to wait between failed attempts, in seconds.
+        attempts (int): Positive number of attempts to make before giving up.
+            Booleans are not accepted.
+        delay (float): Finite, non-negative time between failed attempts,
+            in seconds. Zero retries immediately; booleans are not accepted.
         *args: Positional arguments to pass to the function.
 
     Returns:
@@ -480,6 +484,15 @@ async def run_with_retry(func, attempts: int, delay: float, *args) -> tuple:
             ```
     """
     loop = asyncio.get_running_loop()
+    if isinstance(attempts, bool) or not isinstance(attempts, int) or attempts < 1:
+        raise EasyAsyncError("attempts must be a positive integer.")
+    if (
+        isinstance(delay, bool)
+        or not isinstance(delay, (int, float))
+        or not math.isfinite(delay)
+        or delay < 0
+    ):
+        raise EasyAsyncError("delay must be a finite, non-negative number.")
     for attempt in range(attempts):
         try:
             result = await loop.run_in_executor(None, func, *args)
