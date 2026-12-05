@@ -488,3 +488,68 @@ def test_generate_random_hex_rejects_invalid_length(length):
 def test_generate_random_hex_rejects_invalid_count(count):
     with pytest.raises(EasyGeneratorError, match="at least 1"):
         generate_random_hex(length=16, count=count)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"pass_length": 0, "uppercase_chars": 0, "digit_chars": 0, "special_chars": 0},
+        {"pass_length": -1},
+        {"pass_length": 3},
+        {"pass_length": True},
+        {"pass_length": 2.5},
+        {"pass_length": "12"},
+        {"uppercase_chars": -1},
+        {"digit_chars": -1},
+        {"special_chars": -1},
+        {"uppercase_chars": True},
+        {"digit_chars": 1.5},
+        {"special_chars": None},
+    ],
+)
+def test_password_rejects_invalid_counts_before_randomness(monkeypatch, kwargs):
+    def unexpected(*args, **kw):
+        pytest.fail("invalid counts reached random generation")
+
+    monkeypatch.setattr(
+        "py_simple_package.src.py_simple.easy_generator.secrets.choice", unexpected
+    )
+    monkeypatch.setattr(
+        "py_simple_package.src.py_simple.easy_generator.random.shuffle", unexpected
+    )
+    with pytest.raises(EasyGeneratorError):
+        generate_password(**kwargs)
+
+
+def test_password_does_not_retry_impossible_character_multisets(monkeypatch):
+    shuffles = []
+
+    def bounded_shuffle(values):
+        shuffles.append(1)
+        if len(shuffles) > 3:
+            pytest.fail("password generation is stuck reshuffling identical characters")
+
+    monkeypatch.setattr(
+        "py_simple_package.src.py_simple.easy_generator.secrets.choice",
+        lambda pool: pool[0],
+    )
+    monkeypatch.setattr(
+        "py_simple_package.src.py_simple.easy_generator.random.shuffle", bounded_shuffle
+    )
+    password = generate_password(8, 0, 0, 0)
+    assert len(password) == 8
+    assert password.islower()
+    assert all(a != b for a, b in itertools.pairwise(password))
+
+
+@pytest.mark.parametrize(
+    "counts", [(1, 0, 0, 0), (8, 8, 0, 0), (8, 0, 8, 0), (8, 0, 0, 8)]
+)
+def test_password_accepts_single_character_categories(counts):
+    length, uppercase, digits, special = counts
+    password = generate_password(*counts)
+    assert len(password) == length
+    assert sum(c in string.ascii_uppercase for c in password) == uppercase
+    assert sum(c in string.digits for c in password) == digits
+    assert sum(c in string.punctuation for c in password) == special
+    assert all(a != b for a, b in itertools.pairwise(password))
