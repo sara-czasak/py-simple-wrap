@@ -1,4 +1,6 @@
 import os
+import builtins
+from functools import partial
 import git
 import pytest
 
@@ -20,6 +22,72 @@ from py_simple_package.src.py_simple.easy_config import (
     gitignore_config,
     requirements_config,
 )
+
+
+@pytest.fixture(
+    params=["env", "requirements", "example", "workflow", "dockerfile", "gitignore"]
+)
+def config_writer(request, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    if request.param == "env":
+        target = tmp_path / ".env"
+        write = partial(create_env_file, {"PORT": "8000"}, str(target))
+    elif request.param == "requirements":
+        target = tmp_path / "requirements.txt"
+        write = partial(requirements_config, ["pytest"], str(target))
+    elif request.param == "example":
+        source = tmp_path / ".env"
+        source.write_text("PORT=8000\n", encoding="utf-8")
+        target = tmp_path / ".env.example"
+        write = partial(create_env_example_file, str(source), str(target))
+    elif request.param == "workflow":
+        target = tmp_path / ".github" / "workflows" / "ci.yml"
+        write = partial(gh_workflow_config, "ci")
+    elif request.param == "dockerfile":
+        target = tmp_path / "Dockerfile"
+        write = dockerfile_config
+    else:
+        target = tmp_path / ".gitignore"
+        write = gitignore_config
+    return target, write
+
+
+def test_config_writer_preserves_file_created_before_open(config_writer, monkeypatch):
+    target, write = config_writer
+    real_open = builtins.open
+    raced = False
+
+    def concurrent_open(path, mode="r", *args, **kwargs):
+        nonlocal raced
+        if os.path.abspath(path) == str(target) and any(c in mode for c in "wx"):
+            if not raced:
+                raced = True
+                with real_open(target, "w", encoding="utf-8") as other:
+                    other.write("created by another writer\n")
+        return real_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", concurrent_open)
+    write()
+
+    assert raced
+    assert target.read_text(encoding="utf-8") == "created by another writer\n"
+
+
+def test_config_writer_leaves_dangling_link_alone(config_writer, tmp_path):
+    target, write = config_writer
+    target.parent.mkdir(parents=True, exist_ok=True)
+    missing = tmp_path / "missing-target"
+    try:
+        target.symlink_to(missing)
+    except OSError as error:
+        if getattr(error, "winerror", None) == 1314:
+            pytest.skip("Creating symlinks requires privileges on Windows")
+        raise
+
+    write()
+
+    assert target.is_symlink()
+    assert not missing.exists()
 
 
 def test_gh_workflow_config_writes_template_at_current_directory(tmp_path, monkeypatch):
