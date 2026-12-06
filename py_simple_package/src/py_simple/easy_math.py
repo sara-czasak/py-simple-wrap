@@ -1,6 +1,7 @@
 """Beginner-friendly helpers for common math operations."""
 
 import math
+from statistics import mean as _mean
 
 
 def get_least_common_multiple(a: int, b: int) -> int:
@@ -536,7 +537,10 @@ def distance_between_points(x1: float, y1: float, x2: float, y2: float) -> float
 
 def midpoint(x1: float, y1: float, x2: float, y2: float) -> tuple[float, float]:
     """
-    Returns the exact midpoint between two 2D coordinates.
+    Returns the midpoint between two 2D coordinates.
+
+    Averages each coordinate without overflowing the intermediate sum
+    for large finite values or losing matching subnormal values.
 
     Args:
         x1 (float): X coordinate of the first point.
@@ -557,10 +561,12 @@ def midpoint(x1: float, y1: float, x2: float, y2: float) -> tuple[float, float]:
 
         === "The Traditional Way"
             ```python
-            result = ((0 + 4) / 2, (0 + 6) / 2)
+            from statistics import mean
+
+            result = (float(mean((0, 4))), float(mean((0, 6))))
             ```
     """
-    return ((x1 + x2) / 2, (y1 + y2) / 2)
+    return (float(_mean((x1, x2))), float(_mean((y1, y2))))
 
 
 def sum_of_squares(numbers: list[float]) -> float:
