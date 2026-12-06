@@ -28,6 +28,34 @@ from py_simple_package.src.py_simple.easy_images import (
 )
 
 
+@pytest.mark.parametrize("extension", [".jpg", ".jpeg", ".JPEG"])
+def test_convert_grayscale_alpha_png_to_jpeg(tmp_path, extension):
+    source = tmp_path / "gray.png"
+    destination = tmp_path / ("converted" + extension)
+    Image.new("LA", (8, 6), (120, 64)).save(source)
+    original = source.read_bytes()
+
+    convert_image(str(source), str(destination))
+
+    with Image.open(destination) as converted:
+        assert converted.format == "JPEG"
+        assert converted.size == (8, 6)
+        assert converted.convert("L").getpixel((0, 0)) == pytest.approx(120, abs=1)
+    assert source.read_bytes() == original
+
+
+def test_convert_grayscale_alpha_retains_transparency_for_png(tmp_path):
+    source = tmp_path / "gray.png"
+    destination = tmp_path / "copy.png"
+    Image.new("LA", (8, 6), (120, 64)).save(source)
+
+    convert_image(str(source), str(destination))
+
+    with Image.open(destination) as converted:
+        assert converted.mode == "LA"
+        assert converted.getpixel((0, 0)) == (120, 64)
+
+
 @pytest.fixture
 def tmp_workdir():
     """Change to a temp directory for file operations, then clean up."""
