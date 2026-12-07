@@ -342,6 +342,9 @@ def copy_file(source: str, destination: str):
     """
     Copy a file to a new location or name.
 
+    Rejects an existing destination, including directories and dangling
+    symbolic links, instead of copying into or through that path.
+
     Args:
         source (str): File to copy.
         destination (str): Destination path or filename.
@@ -360,7 +363,7 @@ def copy_file(source: str, destination: str):
             import shutil
 
             source, destination = "notes.txt", "notes_backup.txt"
-            if os.path.isfile(source) and not os.path.isfile(destination):
+            if os.path.isfile(source) and not os.path.lexists(destination):
                 shutil.copy2(source, destination)
             ```
     """
@@ -378,7 +381,7 @@ def copy_file(source: str, destination: str):
         )
     if not is_file_there(source):
         raise EasyFileManagerError(f"\n\n\nERROR: File '{source}' does not exist.")
-    if is_file_there(destination):
+    if os.path.lexists(destination):
         raise EasyFileManagerError(
             f"\n\n\nERROR: File '{destination}' already exists — not overwriting."
         )

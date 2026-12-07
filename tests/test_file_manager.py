@@ -257,6 +257,35 @@ class TestListFiles:
 class TestCopyFile:
     """Tests for copy_file function."""
 
+    def test_rejects_existing_directory_without_overwriting_child(self, tmp_path):
+        source = tmp_path / "source.txt"
+        source.write_text("new", encoding="utf-8")
+        destination = tmp_path / "directory.txt"
+        destination.mkdir()
+        child = destination / "source.txt"
+        child.write_text("keep", encoding="utf-8")
+
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            copy_file(str(source), str(destination))
+        assert child.read_text(encoding="utf-8") == "keep"
+
+    def test_rejects_dangling_destination_symlink(self, tmp_path):
+        source = tmp_path / "source.txt"
+        source.write_text("new", encoding="utf-8")
+        target = tmp_path / "missing.txt"
+        destination = tmp_path / "link.txt"
+        try:
+            destination.symlink_to(target)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                pytest.skip("Creating symbolic links requires a Windows privilege")
+            raise
+
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            copy_file(str(source), str(destination))
+        assert destination.is_symlink()
+        assert not target.exists()
+
     def test_copy_file(self, tmp_workdir):
         """Should copy a file to a new name."""
         make_blank_file("source", "txt")
