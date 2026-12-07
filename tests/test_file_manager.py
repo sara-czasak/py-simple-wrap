@@ -33,6 +33,22 @@ def tmp_workdir():
             os.chdir(original_cwd)
 
 
+@pytest.mark.parametrize(
+    "original", ["first", "café", "first\n", "first\r\n", "first\r", ""]
+)
+def test_add_a_line_starts_a_separate_line(tmp_path, original):
+    path = tmp_path / "notes.txt"
+    path.write_bytes(original.encode("utf-8"))
+
+    add_a_line(str(path), "second")
+
+    expected = ["first" if original.startswith("first") else "café", "second"]
+    if not original:
+        expected = ["second"]
+    assert path.read_text(encoding="utf-8").splitlines() == expected
+    assert path.read_bytes().startswith(original.encode("utf-8"))
+
+
 class TestMakeBlankFile:
     """Tests for make_blank_file function."""
 
