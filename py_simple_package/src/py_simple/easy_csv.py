@@ -1,5 +1,9 @@
-"""
-easy_csv is built to simplify reading and writing CSV files.
+"""Simplify reading and writing CSV files.
+
+Readers accept UTF-8 with or without a leading byte-order mark.
+
+New and rewritten files use UTF-8 without a BOM; appending preserves the
+existing file prefix. BOM characters inside field values are preserved.
 """
 
 import csv
@@ -74,7 +78,7 @@ def merge_csv_files(
                     writer = csv.writer(temporary)
                     header = None
                     for path in inputs:
-                        with open(path, newline="", encoding="utf-8") as source:
+                        with open(path, newline="", encoding="utf-8-sig") as source:
                             reader = csv.reader(source, strict=True)
                             current = next(reader, None)
                             if not current:
@@ -114,7 +118,7 @@ def merge_csv_files(
             writer = csv.writer(temp_file, delimiter=delimiter)
             headers = None
             for filepath in filepaths:
-                with open(filepath, newline="", encoding="utf-8") as source:
+                with open(filepath, newline="", encoding="utf-8-sig") as source:
                     reader = csv.reader(source, delimiter=delimiter, strict=True)
                     current = next(reader, None)
                     if not current:
@@ -171,7 +175,7 @@ def iter_csv_rows(
             ```python
             import csv
 
-            with open("people.csv", newline="", encoding="utf-8") as file:
+            with open("people.csv", newline="", encoding="utf-8-sig") as file:
                 reader = csv.reader(file)
                 headers = next(reader)
                 for row in reader:
@@ -179,7 +183,7 @@ def iter_csv_rows(
                     print(person["Name"])
             ```
     """
-    with open(filepath, "r", newline="", encoding="utf-8") as file:
+    with open(filepath, "r", newline="", encoding="utf-8-sig") as file:
         reader = csv.reader(file, delimiter=delimiter)
         try:
             first = next(reader)
@@ -228,14 +232,14 @@ def read_csv_to_list(
             ```python
             import csv
 
-            with open("people.csv", "r", newline="", encoding="utf-8") as f:
+            with open("people.csv", "r", newline="", encoding="utf-8-sig") as f:
                 reader = csv.reader(f)
                 rows = list(reader)
             headers = rows[0]
             data = [dict(zip(headers, row)) for row in rows[1:]]
             print(data[0])  # {'Name': 'Alice', 'Age': '24'}
 
-            with open("people.csv", "r", newline="", encoding="utf-8") as f:
+            with open("people.csv", "r", newline="", encoding="utf-8-sig") as f:
                 reader = csv.reader(f)
                 rows = list(reader)
             print(rows[1])  # ['Alice', '24']  # 0 is a header row
@@ -244,7 +248,7 @@ def read_csv_to_list(
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"File not found: {filepath}")
 
-    with open(filepath, "r", newline="", encoding="utf-8") as f:
+    with open(filepath, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=delimiter)
         rows = list(reader)
 
@@ -354,7 +358,7 @@ def get_csv_columns(
             ```python
             import csv
 
-            with open("people.csv", "r", newline="", encoding="utf-8") as f:
+            with open("people.csv", "r", newline="", encoding="utf-8-sig") as f:
                 reader = csv.reader(f)
                 columns = next(reader)
             print(columns)  # ['Name', 'Age']
@@ -363,7 +367,7 @@ def get_csv_columns(
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"File not found: {filepath}")
 
-    with open(filepath, "r", newline="", encoding="utf-8") as f:
+    with open(filepath, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=delimiter)
         try:
             headers = next(reader)
@@ -405,7 +409,7 @@ def count_csv_rows(
             ```python
             import csv
 
-            with open("people.csv", "r", newline="", encoding="utf-8") as f:
+            with open("people.csv", "r", newline="", encoding="utf-8-sig") as f:
                 row_count = sum(1 for _ in csv.reader(f)) - 1
             print(row_count)  # 3
             ```
@@ -413,7 +417,7 @@ def count_csv_rows(
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"File not found: {filepath}")
 
-    with open(filepath, "r", newline="", encoding="utf-8") as f:
+    with open(filepath, "r", newline="", encoding="utf-8-sig") as f:
         row_count = sum(1 for _ in csv.reader(f, delimiter=delimiter))
 
     if row_count == 0:
@@ -462,7 +466,7 @@ def filter_csv_rows(
             ```python
             import csv
 
-            with open("people.csv", "r", newline="", encoding="utf-8") as f:
+            with open("people.csv", "r", newline="", encoding="utf-8-sig") as f:
                 reader = csv.DictReader(f)
                 data = [row for row in reader if row["Name"] == "Alice"]
             print(data)  # [{'Name': 'Alice', 'Age': '24'}]
@@ -619,7 +623,7 @@ def read_csv_column(
             ```python
             import csv
 
-            with open("people.csv", newline="", encoding="utf-8") as f:
+            with open("people.csv", newline="", encoding="utf-8-sig") as f:
                 reader = csv.DictReader(f)
                 names = [row["Name"] for row in reader]
             print(names)  # ['Alice', 'Bob', 'Carol']
@@ -640,7 +644,7 @@ def read_csv_column(
     if not os.path.exists(path):
         raise FileNotFoundError(f"File not found: {path}")
 
-    with open(path, "r", newline="", encoding="utf-8") as f:
+    with open(path, "r", newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=delimiter)
 
         try:
@@ -686,7 +690,7 @@ def drop_empty_csv_rows(filepath: str, delimiter: str = ",") -> int:
             ```python
             import csv
 
-            with open("people.csv", newline="", encoding="utf-8") as f:
+            with open("people.csv", newline="", encoding="utf-8-sig") as f:
                 rows = list(csv.reader(f))
             header, data = rows[0], rows[1:]
             kept = [row for row in data if any(cell.strip() for cell in row)]
@@ -697,7 +701,7 @@ def drop_empty_csv_rows(filepath: str, delimiter: str = ",") -> int:
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"File not found: {filepath}")
 
-    with open(filepath, "r", newline="", encoding="utf-8") as f:
+    with open(filepath, "r", newline="", encoding="utf-8-sig") as f:
         rows = list(csv.reader(f, delimiter=delimiter))
 
     if not rows:
@@ -756,7 +760,7 @@ def delete_csv_rows(
             import os
             import tempfile
 
-            with open("people.csv", "r", newline="", encoding="utf-8") as f:
+            with open("people.csv", "r", newline="", encoding="utf-8-sig") as f:
                 reader = csv.DictReader(f)
                 rows = list(reader)
 
@@ -774,7 +778,7 @@ def delete_csv_rows(
 
     temp_filepath = None
     try:
-        with open(filepath, "r", newline="", encoding="utf-8") as f:
+        with open(filepath, "r", newline="", encoding="utf-8-sig") as f:
             reader = csv.DictReader(f, delimiter=delimiter)
 
             if reader.fieldnames is None:
