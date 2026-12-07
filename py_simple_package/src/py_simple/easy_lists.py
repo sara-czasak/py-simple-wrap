@@ -5,6 +5,9 @@ def unique_items(items: list) -> list:
     """
     Returns a new list with duplicates removed, keeping the original order.
 
+    Supports unhashable values such as lists and dictionaries. The first
+    equal item is retained; the input and its items are not modified.
+
     Args:
         items (list): List that may contain duplicates.
 
@@ -28,7 +31,14 @@ def unique_items(items: list) -> list:
                     result.append(item)
             ```
     """
-    return list(dict.fromkeys(items))
+    try:
+        return list(dict.fromkeys(items))
+    except TypeError:
+        result = []
+        for item in items:
+            if item not in result:
+                result.append(item)
+        return result
 
 
 def find_duplicates(items: list) -> list:
