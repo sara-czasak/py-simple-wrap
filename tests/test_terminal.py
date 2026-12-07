@@ -7,6 +7,7 @@ from py_simple_package.src.py_simple import (
 from py_simple_package.src.py_simple.easy_terminal import (
     EasyTerminal,
     prompt_choice,
+    prompt_password,
     print_centered,
     print_panel,
     print_rule,
@@ -453,3 +454,34 @@ def test_prompt_choice_public_import():
     from py_simple.easy_terminal import prompt_choice as module_prompt_choice
 
     assert public_prompt_choice is module_prompt_choice
+
+
+
+def test_prompt_password_hides_input_and_returns_value(monkeypatch):
+    import getpass
+
+    calls = []
+    monkeypatch.setattr(
+        getpass,
+        "getpass",
+        lambda prompt: calls.append(prompt) or "secret-value",
+    )
+
+    result = prompt_password("API token: ")
+
+    assert result == "secret-value"
+    assert calls == ["API token: "]
+
+
+def test_prompt_password_uses_default_prompt(monkeypatch):
+    import getpass
+
+    calls = []
+    monkeypatch.setattr(
+        getpass,
+        "getpass",
+        lambda prompt: calls.append(prompt) or "secret-value",
+    )
+
+    assert prompt_password() == "secret-value"
+    assert calls == ["Password: "]
