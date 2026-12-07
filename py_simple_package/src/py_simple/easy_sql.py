@@ -347,6 +347,10 @@ def run_delete(
     """
     Deletes rows from a table matching a condition.
 
+    Commits the deletion before optionally closing the connection, matching
+    the insert and update helpers. This also commits other pending changes
+    on the same connection.
+
     Validates `table_name` first - only letters, numbers, and
     underscores are allowed -to guard against SQL injection before
     building the query string.
@@ -383,12 +387,14 @@ def run_delete(
             conn = sqlite3.connect('test.db')
             cursor = conn.cursor()
             cursor.execute("DELETE FROM users WHERE name = ?", ('Ada',))
+            conn.commit()
             ```
     """
 
     if _check_if_valid(table_name):
         try:
             cursor.execute(f"DELETE FROM {table_name} WHERE {condition}", params)
+            connection.commit()
             if close_conn_after:
                 connection.close()
         except (
@@ -415,6 +421,10 @@ def delete_all_from_table(
 ):
     """
     Deletes all rows from a table, leaving the table itself intact.
+
+    Commits the deletion before optionally closing the connection, matching
+    the insert and update helpers. This also commits other pending changes
+    on the same connection.
 
     Validates `table_name` first - only letters, numbers, and
     underscores are allowed - to guard against SQL injection before
@@ -448,11 +458,13 @@ def delete_all_from_table(
             conn = sqlite3.connect('test.db')
             cursor = conn.cursor()
             cursor.execute("DELETE FROM users")
+            conn.commit()
             ```
     """
     if _check_if_valid(table_name):
         try:
             cursor.execute(f"DELETE FROM {table_name}")
+            connection.commit()
             if close_conn_after:
                 connection.close()
         except (
