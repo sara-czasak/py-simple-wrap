@@ -536,3 +536,37 @@ def prompt_choice(question: str, choices: list[str]) -> str:
             if 1 <= selected_number <= len(choices):
                 return choices[selected_number - 1]
         print(f"Please enter a number between 1 and {len(choices)}.")
+
+def prompt_password(prompt: str = "Password: ") -> str:
+    """
+    Prompts for a password without displaying the characters being typed.
+
+    Useful for small command-line scripts that need a secret entered
+    interactively instead of echoed to the terminal.
+
+    Args:
+        prompt (str, optional): The message displayed before input.
+            Defaults to `"Password: "`.
+
+    Returns:
+        str: The password entered by the user.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple.easy_terminal import prompt_password
+
+            password = prompt_password()
+            ```
+
+        === "The Traditional Way"
+            ```python
+            import getpass
+
+            password = getpass.getpass("Password: ")
+            ```
+    """
+    import getpass
+
+    return getpass.getpass(prompt)
+\n
