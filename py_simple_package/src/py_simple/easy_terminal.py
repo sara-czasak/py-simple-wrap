@@ -569,4 +569,4 @@ def prompt_password(prompt: str = "Password: ") -> str:
     import getpass
 
     return getpass.getpass(prompt)
-\n
+
