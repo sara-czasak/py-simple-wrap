@@ -537,6 +537,7 @@ def prompt_choice(question: str, choices: list[str]) -> str:
                 return choices[selected_number - 1]
         print(f"Please enter a number between 1 and {len(choices)}.")
 
+
 def prompt_password(prompt: str = "Password: ") -> str:
     """
     Prompts for a password without displaying the characters being typed.
