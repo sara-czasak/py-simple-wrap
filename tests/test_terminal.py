@@ -456,7 +456,6 @@ def test_prompt_choice_public_import():
     assert public_prompt_choice is module_prompt_choice
 
 
-
 def test_prompt_password_hides_input_and_returns_value(monkeypatch):
     import getpass
 
