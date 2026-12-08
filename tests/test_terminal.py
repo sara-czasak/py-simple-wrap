@@ -485,3 +485,10 @@ def test_prompt_password_uses_default_prompt(monkeypatch):
 
     assert prompt_password() == "secret-value"
     assert calls == ["Password: "]
+
+
+def test_prompt_password_public_import():
+    from py_simple import prompt_password as public_prompt_password
+    from py_simple.easy_terminal import prompt_password as module_prompt_password
+
+    assert public_prompt_password is module_prompt_password
