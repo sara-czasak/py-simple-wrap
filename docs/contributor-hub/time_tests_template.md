@@ -24,7 +24,7 @@ The important detail is that the module imports the `datetime` class directly. T
 Save the test beside your other tests, for example as `tests/test_report_dates.py`:
 
 ```python
-from datetime import datetime as RealDateTime
+from datetime import datetime as RealDateTime, timezone
 
 from my_package import report_dates
 
@@ -34,10 +34,12 @@ class FrozenDateTime(RealDateTime):
 
     @classmethod
     def now(cls, tz=None):
-        frozen = cls(2026, 2, 28, 23, 59, 59)
-        if tz is not None:
-            frozen = frozen.replace(tzinfo=tz)
-        return frozen
+        # Store one instant as UTC, then convert it to the requested zone.
+        frozen_utc = cls(2026, 2, 28, 23, 59, 59, tzinfo=timezone.utc)
+        if tz is None:
+            # datetime.now() without tz returns a naive local datetime.
+            return frozen_utc.astimezone().replace(tzinfo=None)
+        return frozen_utc.astimezone(tz)
 
 
 def test_report_timestamp_uses_the_frozen_clock(monkeypatch):
@@ -48,15 +50,18 @@ def test_report_timestamp_uses_the_frozen_clock(monkeypatch):
 
 Replace `my_package` and `report_dates` with the package and module you are testing. Keep the test's patch target as the module object plus the imported name: `monkeypatch.setattr(module_under_test, "datetime", FrozenDateTime)`.
 
+The frozen value represents one UTC instant. Calling `.astimezone(tz)` converts that instant to the requested timezone; it does not merely attach timezone metadata. The `tz=None` branch mirrors `datetime.now()` by returning the same instant in the machine's local time as a naive datetime. For predictable cross-machine assertions, prefer code that explicitly requests a timezone, such as `datetime.now(timezone.utc)`.
+
 ## Why the patch target matters
 
 Patch the name where the code under test looks it up:
 
-| Production code | What the module looks up | Patch that module attribute |
+| Production code | What the module looks up | Safe patch target |
 | --- | --- | --- |
 | `from datetime import datetime` | A class named `datetime` | `module.datetime` |
 | `from datetime import date` | A class named `date` | `module.date` |
-| `import time` then `time.time()` | The imported `time` module | `module.time.time` |
+| `from time import time as wall_time` | A function named `wall_time` | `module.wall_time` |
+| `import time` then `time.time()` | The module's reference named `time` | Replace `module.time` with a small fake object |
 
 Do not patch `datetime.datetime` globally just because your function calls `datetime.now()`. That can change what unrelated code sees during the test. Patch the reference held by the module under test instead.
 
@@ -70,7 +75,7 @@ Once the clock is fixed, boundary cases become repeatable. Pick dates that exerc
 - **Month end:** check adding one day to the last day of a month.
 - **Leap day:** check February 29 in a leap year and the transition into March.
 - **Year end:** check that December 31 advances to January 1 of the next year.
-- **Time zones:** when production code uses `datetime.now(timezone.utc)`, return an aware datetime with the requested `tz`; do not compare it with a naive datetime.
+- **Time zones:** when production code uses `datetime.now(timezone.utc)`, return an aware datetime in UTC; use `.astimezone(tz)` when the code requests another timezone.
 
 For date arithmetic, freeze the starting value and then use the real `timedelta` logic in the function. The clock is controlled; the behaviour you want to verify is still executed for real.
 
@@ -95,7 +100,22 @@ def test_report_uses_fixed_day(monkeypatch):
     assert report_dates.report_day() == "2026-02-28"
 ```
 
-For code that imports the `time` module and calls `time.time()`, patch `report_dates.time.time` with a fixed numeric timestamp. Convert that timestamp with the same timezone rules as production code.
+For code that imports the `time` module and calls `time.time()`, do **not** patch `report_dates.time.time`: `report_dates.time` normally points to the shared standard-library module, so changing its `time` attribute also changes what unrelated imports see during the test. Instead, replace the module's `time` reference with a small fake object:
+
+```python
+from types import SimpleNamespace
+
+from my_package import report_dates
+
+
+def test_report_uses_fixed_timestamp(monkeypatch):
+    fake_time = SimpleNamespace(time=lambda: 1_700_000_000.0)
+    monkeypatch.setattr(report_dates, "time", fake_time)
+
+    # Call the helper and assert its result here.
+```
+
+This works when the production helper only needs `time.time()`. If it also uses other functions from the `time` module, add those functions to the fake object. Another clean option is to import the function directly in production code, for example `from time import time as wall_time`, and patch only `report_dates.wall_time` with a lambda returning a fixed timestamp. Pytest restores the patched module attribute after the test.
 
 ## Run the test
 
