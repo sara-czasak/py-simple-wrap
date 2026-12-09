@@ -1105,6 +1105,15 @@
         "test",
         "code"
       ]
+    },
+    {
+      "login": "suirindo",
+      "name": "Tomohiro Iida",
+      "avatar_url": "https://github.com/suirindo.png",
+      "profile": "https://github.com/suirindo",
+      "contributions": [
+        "documentation"
+      ]
     }
   ]
 }
