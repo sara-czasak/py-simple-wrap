@@ -108,6 +108,7 @@ nav:
           - SQLite to CSV Exporter: tutorial/sqlite-csv-exporter-project.md
           - Road Trip Route & Fuel Planner: tutorial/road-trip-planner-project.md
           - Treasure Map Clue Finder: tutorial/treasure-map-clue-finder-project.md
+          - Radio Show Clock: tutorial/radio-show-clock-project.md
   - How To:
       - Contributing: how-to/contributing.md
   - Contributor Hub:
