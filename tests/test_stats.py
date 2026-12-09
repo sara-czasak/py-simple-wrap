@@ -29,6 +29,24 @@ def test_mean(nums, expected):
     assert mean(nums) == expected
 
 
+@pytest.mark.parametrize(
+    "nums,expected",
+    [
+        ([1e308, 1e308], 1e308),
+        ([-1e308, -1e308], -1e308),
+        ([1e308, 1e308, -1e308], 1e308 / 3),
+    ],
+)
+def test_mean_avoids_intermediate_overflow(nums, expected):
+    original = nums.copy()
+    assert mean(nums) == pytest.approx(expected)
+    assert nums == original
+
+
+def test_mean_of_integers_returns_float():
+    assert isinstance(mean([1, 2, 3]), float)
+
+
 def test_mean_rejects_empty_list():
     with pytest.raises(ValueError):
         mean([])

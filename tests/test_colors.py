@@ -41,6 +41,19 @@ def test_is_valid_hex(hex_code, expected):
     assert is_valid_hex(hex_code) is expected
 
 
+@pytest.mark.parametrize("hex_code", ["##fff", "###123", "##123456"])
+def test_hex_helpers_reject_repeated_hash_prefixes(hex_code):
+    assert is_valid_hex(hex_code) is False
+    with pytest.raises(ValueError):
+        hex_to_rgb(hex_code)
+    with pytest.raises(ValueError):
+        hex_to_rgba(hex_code, 0.5)
+    with pytest.raises(ValueError):
+        is_light_color(hex_code)
+    with pytest.raises(ValueError):
+        contrast_ratio(hex_code, "#fff")
+
+
 @pytest.mark.parametrize(
     "hex_code, expected",
     [

@@ -110,8 +110,8 @@ def test_scalar_conversions_preserve_negative_sign(converter, value, expected):
 @pytest.mark.parametrize(
     ("standard", "expected"),
     [
-        ("us", 29.6),
-        ("uk", 28.4),
+        ("us", 29.57),
+        ("uk", 28.41),
     ],
 )
 def test_fluid_oz_to_ml_supported_standards(standard, expected):
@@ -121,14 +121,14 @@ def test_fluid_oz_to_ml_supported_standards(standard, expected):
 
 def test_fluid_oz_to_ml_defaults_to_us_standard():
     """The default fluid-ounce standard should be US."""
-    assert fluid_oz_to_ml(1) == 29.6
+    assert fluid_oz_to_ml(1) == 29.57
 
 
 @pytest.mark.parametrize(
     ("standard", "expected"),
     [
-        ("us", 3.4),
-        ("uk", 3.5),
+        ("us", 3.38),
+        ("uk", 3.52),
     ],
 )
 def test_ml_to_fluid_oz_supported_standards(standard, expected):
@@ -138,7 +138,7 @@ def test_ml_to_fluid_oz_supported_standards(standard, expected):
 
 def test_ml_to_fluid_oz_defaults_to_us_standard():
     """The default milliliter conversion standard should be US."""
-    assert ml_to_fluid_oz(100) == 3.4
+    assert ml_to_fluid_oz(100) == 3.38
 
 
 @pytest.mark.parametrize("standard", ["", "US", "imperial", None])
@@ -223,3 +223,17 @@ def test_hh_mm_ss_to_seconds_symmetry():
     for small non-negative inputs."""
     assert hh_mm_ss_to_seconds(2, 30, 15) == 9015
     assert seconds_to_hh_mm_ss(9015) == "2:30:15"
+
+
+@pytest.mark.parametrize(
+    "standard,ounces,milliliters", [("us", 128, 3785.411784), ("uk", 160, 4546.09)]
+)
+def test_fluid_conversions_match_gallon_definitions(standard, ounces, milliliters):
+    assert fluid_oz_to_ml(ounces, standard) == round(milliliters, 2)
+    assert ml_to_fluid_oz(milliliters, standard) == ounces
+
+
+@pytest.mark.parametrize("standard", ["us", "uk"])
+def test_fluid_conversions_round_trip(standard):
+    for ounces in (0, 1, 8, -8, 100):
+        assert ml_to_fluid_oz(fluid_oz_to_ml(ounces, standard), standard) == ounces

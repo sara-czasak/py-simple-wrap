@@ -1086,6 +1086,25 @@
         "test",
         "code"
       ]
+    },
+    {
+      "login": "bsukwanto",
+      "name": "Bradley Sukwanto",
+      "avatar_url": "https://github.com/bsukwanto.png",
+      "profile": "https://github.com/bsukwanto",
+      "contributions": [
+        "documentation"
+      ]
+    },
+    {
+      "login": "Yaswanth-15",
+      "name": "ANJURI YOGEESWARA YASWANTH",
+      "avatar_url": "https://github.com/Yaswanth-15.png",
+      "profile": "https://github.com/Yaswanth-15",
+      "contributions": [
+        "test",
+        "code"
+      ]
     }
   ]
 }
