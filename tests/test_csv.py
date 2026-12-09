@@ -29,6 +29,63 @@ def write_people_csv(path):
     )
 
 
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_csv_readers_handle_optional_utf8_bom(tmp_path, encoding):
+    path = tmp_path / "people.csv"
+    path.write_bytes("Name;Note\nAlice;\ufeffkeep me\nBob;hello\n".encode(encoding))
+    expected = [
+        {"Name": "Alice", "Note": "\ufeffkeep me"},
+        {"Name": "Bob", "Note": "hello"},
+    ]
+    assert get_csv_columns(str(path), delimiter=";") == ["Name", "Note"]
+    assert read_csv_to_list(str(path), delimiter=";") == expected
+    assert list(iter_csv_rows(str(path), delimiter=";")) == expected
+    assert list(iter_csv_rows(str(path), return_dict=False, delimiter=";"))[0] == [
+        "Name",
+        "Note",
+    ]
+    assert read_csv_column(str(path), "Name", delimiter=";") == ["Alice", "Bob"]
+    assert filter_csv_rows(str(path), "Name", "Alice", delimiter=";") == expected[:1]
+    assert count_csv_rows(str(path), delimiter=";") == 2
+
+
+def test_csv_merge_accepts_bom_and_plain_headers(tmp_path):
+    first, second, output = [
+        tmp_path / name for name in ("bom.csv", "plain.csv", "out.csv")
+    ]
+    first.write_bytes("Name\nAlice\n".encode("utf-8-sig"))
+    second.write_bytes(b"Name\nBob\n")
+    original = first.read_bytes()
+
+    merge_csv_files([str(first), str(second)], str(output))
+
+    assert read_csv_to_list(str(output)) == [{"Name": "Alice"}, {"Name": "Bob"}]
+    assert not output.read_bytes().startswith(b"\xef\xbb\xbf")
+    assert first.read_bytes() == original
+
+
+@pytest.mark.parametrize("operation", ["append", "sort", "delete", "drop_empty"])
+def test_csv_edit_helpers_accept_bom_headers(tmp_path, operation):
+    path = tmp_path / "people.csv"
+    path.write_bytes("Name,Age\nBob,31\nAlice,24\n".encode("utf-8-sig"))
+    if operation == "append":
+        append_row_to_csv(str(path), {"Name": "Carol", "Age": "42"})
+        expected = ["Bob", "Alice", "Carol"]
+    elif operation == "sort":
+        sort_csv_by_column(str(path), "Name")
+        expected = ["Alice", "Bob"]
+    elif operation == "delete":
+        delete_csv_rows(str(path), "Name", "Bob")
+        expected = ["Alice"]
+    else:
+        with path.open("ab") as file:
+            file.write(b",\n")
+        assert drop_empty_csv_rows(str(path)) == 1
+        expected = ["Bob", "Alice"]
+        assert not path.read_bytes().startswith(b"\xef\xbb\xbf")
+    assert read_csv_column(str(path), "Name") == expected
+
+
 def _symlink_or_skip(link, target):
     """Skip only when Windows denies the privilege to create symbolic links."""
     try:

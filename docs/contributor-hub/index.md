@@ -54,6 +54,9 @@ The [Pull Request Workflow Guide](pr_workflow_template.md) breaks down the compl
 **🎲 "My helper uses randomness. How can its tests pass reliably?"**
 The [Testing Random Helpers](random_tests_template.md) guide shows controlled draws, boundary cases, and shuffle checks that accept every valid ordering.
 
+**🔁 "I have multiple inputs and edge cases to test and don't want to copy-paste test functions."**
+The [Parametrized Tests Guide](parametrize_tests_template.md) shows how to test tables of inputs, custom test IDs, and expected exceptions cleanly with `@pytest.mark.parametrize`.
+
 **🧩 "My module needs an external third-party package like pygame or matplotlib. How do I handle and test it gracefully?"**
 The [Optional Dependency Guide](optional_dependencies_template.md) shows how to safely import optional dependencies, raise friendly custom errors, and test missing package branches with `monkeypatch`.
 
@@ -68,6 +71,9 @@ The [Understanding the Codebase Layout](codebase_layout_template.md) guide maps 
 
 **🎭 "My helper calls another library, class, or service. How do I mock it in tests?"**
 The [Mocking Functions and Services Guide](mocking_services_template.md) shows when to use `unittest.mock.patch` vs `monkeypatch`, explains the "patch where used" rule, and provides copy-paste templates for mocking returns, errors, and clients.
+
+**🖥️ "My function prints output to the terminal or prompts for input. How do I test it without hanging the test runner?"**
+The [Terminal & CLI Testing Template](terminal_tests_template.md) shows how to capture standard output and standard error with pytest's `capsys` fixture and simulate interactive user input with `monkeypatch`.
 
 ## Still stuck, or something's not covered here?
 

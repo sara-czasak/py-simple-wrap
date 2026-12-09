@@ -124,6 +124,9 @@ def convert_image(input_path: str, output_path: str):
     Convert an image to a different format based on the output file's
     extension (e.g. PNG to JPG).
 
+    JPEG output drops transparency without blending a background. Color,
+    palette, and grayscale images with alpha are converted to RGB first.
+
     Args:
         input_path (str): Path of the image to convert.
         output_path (str): Path to save the converted image to. The
@@ -148,7 +151,7 @@ def convert_image(input_path: str, output_path: str):
     with _open_image(input_path) as img:
         # JPEG has no alpha channel; converting to RGB first avoids Pillow
         # raising on images that have one (e.g. a PNG with transparency).
-        if img.mode in ("RGBA", "P") and output_path.lower().endswith(
+        if img.mode in ("RGBA", "P", "LA") and output_path.lower().endswith(
             (".jpg", ".jpeg")
         ):
             img = img.convert("RGB")

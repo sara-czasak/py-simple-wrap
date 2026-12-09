@@ -34,7 +34,9 @@ def zip_folder(folder_path: str, zip_name: str | None = None) -> str:
     Zips an entire folder (including empty subfolders) into a single .zip file.
 
     Entries are relative to the source folder. An empty source folder
-    produces an empty archive.
+    produces an empty archive. The output archive is excluded from the
+    source files, including symbolic and hard-link aliases to that output.
+    Links to other files are still included.
 
     Args:
         folder_path (str): Path to the folder to zip.
@@ -61,6 +63,10 @@ def zip_folder(folder_path: str, zip_name: str | None = None) -> str:
             zip_name = "my_project.zip"
             with zipfile.ZipFile(zip_name, "w", zipfile.ZIP_DEFLATED) as zf:
                 for root, dirs, files in os.walk(folder_path):
+                    files = [
+                        name for name in files
+                        if not os.path.samefile(os.path.join(root, name), zip_name)
+                    ]
                     relative_root = os.path.relpath(root, folder_path)
                     if not dirs and not files and relative_root != ".":
                         zf.write(root, relative_root)
@@ -88,6 +94,7 @@ def zip_folder(folder_path: str, zip_name: str | None = None) -> str:
                 name
                 for name in files
                 if os.path.abspath(os.path.join(root, name)) != zip_abspath
+                and not os.path.samefile(os.path.join(root, name), zip_name)
             ]
             relative_root = os.path.relpath(root, folder_path)
             if not dirs and not files and relative_root != ".":
@@ -248,7 +255,8 @@ def extract_file_from_zip(zip_path: str, filename: str, destination: str = ".") 
         destination (str): Folder to extract the file into.
 
     Returns:
-        str: Path to the extracted file.
+        str: Actual path to the extracted file, including any member-name
+            sanitization performed by zipfile.
 
     Raises:
         EasyArchiveError: If the zip file is missing or invalid, the
@@ -293,9 +301,7 @@ def extract_file_from_zip(zip_path: str, filename: str, destination: str = ".") 
             raise EasyArchiveError(
                 f"\n\n\nERROR: File '{filename}' was not found in '{zip_path}'."
             ) from None
-        zf.extract(filename, destination)
-
-    return os.path.normpath(os.path.join(destination, filename))
+        return zf.extract(filename, destination)
 
 
 def list_zip_contents(zip_path: str) -> list:

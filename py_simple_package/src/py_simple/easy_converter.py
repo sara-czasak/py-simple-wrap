@@ -4,6 +4,10 @@ easy_converter is built to simplify different types of conversions
 
 from datetime import timedelta
 
+# Milliliters per fluid ounce (Unicode CLDR unit conversion definitions).
+_US_FLUID_OUNCE_ML = 29.5735295625
+_UK_FLUID_OUNCE_ML = 28.4130625
+
 
 def seconds_to_hh_mm_ss(seconds: int) -> str:
     """
@@ -123,7 +127,8 @@ def miles_to_km(miles: float) -> float:
 
 def fluid_oz_to_ml(oz: float, standard="us") -> float | None:
     """
-    Converts fluid ounces to milliliters. Returns milliliters as a float.
+    Converts US customary or UK Imperial fluid ounces to milliliters.
+    Rounds the final result to two decimal places.
 
     Args:
         oz (float): Fluid ounces.
@@ -138,28 +143,30 @@ def fluid_oz_to_ml(oz: float, standard="us") -> float | None:
             ```python
             from py_simple import fluid_oz_to_ml
 
-            ml_us = fluid_oz_to_ml(1, standard='us')  # -> 29.6
-            ml_uk = fluid_oz_to_ml(1, standard='uk')  # -> 28.4
+            ml_us = fluid_oz_to_ml(1, standard='us')  # -> 29.57
+            ml_uk = fluid_oz_to_ml(1, standard='uk')  # -> 28.41
             ```
 
         === "The Traditional Way"
             ```python
             oz = 1
-            ml_us = round(oz * 29.6, 2)
-            ml_uk = round(oz * 28.4, 2)
+            ml_us = round(oz * 29.5735295625, 2)
+            ml_uk = round(oz * 28.4130625, 2)
             ```
     """
     match standard:
         case "uk":
-            return float(f"{oz * 28.4:.2f}")
+            return float(f"{oz * _UK_FLUID_OUNCE_ML:.2f}")
         case "us":
-            return float(f"{oz * 29.6:.2f}")
+            return float(f"{oz * _US_FLUID_OUNCE_ML:.2f}")
     return None
 
 
 def ml_to_fluid_oz(milliliters: float, standard="us") -> float | None:
     """
-    Converts milliliters to fluid ounces. Returns fluid ounces as a float.
+    Converts milliliters to US customary or UK Imperial fluid ounces.
+    Uses the reciprocal of the forward conversion factor and rounds the
+    final result to two decimal places.
 
     Args:
         milliliters (float): Milliliters.
@@ -181,15 +188,15 @@ def ml_to_fluid_oz(milliliters: float, standard="us") -> float | None:
         === "The Traditional Way"
             ```python
             milliliters = 1
-            oz_us = round(milliliters * 0.034, 2)
-            oz_uk = round(milliliters * 0.035, 2)
+            oz_us = round(milliliters / 29.5735295625, 2)
+            oz_uk = round(milliliters / 28.4130625, 2)
             ```
     """
     match standard:
         case "uk":
-            return float(f"{milliliters * 0.035:.2f}")
+            return float(f"{milliliters / _UK_FLUID_OUNCE_ML:.2f}")
         case "us":
-            return float(f"{milliliters * 0.034:.2f}")
+            return float(f"{milliliters / _US_FLUID_OUNCE_ML:.2f}")
     return None
 
 

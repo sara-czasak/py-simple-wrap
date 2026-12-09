@@ -1,5 +1,6 @@
 import os
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -27,6 +28,28 @@ def make_folder_with_files(tmp_path):
     return project
 
 
+@pytest.mark.parametrize(
+    "member,relative_path",
+    [
+        ("../note.txt", "note.txt"),
+        ("/note.txt", "note.txt"),
+        ("folder/../note.txt", "folder/note.txt"),
+        ("folder/note.txt", "folder/note.txt"),
+    ],
+)
+def test_extract_returns_actual_member_path(tmp_path, member, relative_path):
+    archive = tmp_path / "input.zip"
+    destination = tmp_path / "restored"
+    with zipfile.ZipFile(archive, "w") as zf:
+        zf.writestr(member, "saved content")
+
+    result = extract_file_from_zip(str(archive), member, str(destination))
+
+    assert Path(result) == destination / relative_path
+    assert Path(result).read_text(encoding="utf-8") == "saved content"
+    assert not (tmp_path / "note.txt").exists()
+
+
 def test_zip_folder_creates_zip_with_relative_paths(tmp_path):
     project = make_folder_with_files(tmp_path)
     zip_name = str(tmp_path / "project.zip")
@@ -38,6 +61,65 @@ def test_zip_folder_creates_zip_with_relative_paths(tmp_path):
     with zipfile.ZipFile(zip_name) as zf:
         names = set(zf.namelist())
     assert names == {"a.txt", "sub/b.txt"}
+
+
+@pytest.mark.parametrize("alias_kind", ["symlink", "hardlink", "output_symlink"])
+def test_zip_folder_skips_output_aliases(tmp_path, monkeypatch, alias_kind):
+    project = make_folder_with_files(tmp_path)
+    archive = project / "backup.zip"
+    archive.touch()
+    output = archive
+    try:
+        if alias_kind == "symlink":
+            (project / "alias.zip").symlink_to(archive)
+        elif alias_kind == "hardlink":
+            os.link(archive, project / "alias.zip")
+        else:
+            output = tmp_path / "output.zip"
+            output.symlink_to(archive)
+    except OSError as error:
+        if getattr(error, "winerror", None) == 1314:
+            pytest.skip("Creating symlinks requires privileges on Windows")
+        raise
+
+    original_write = zipfile.ZipFile.write
+
+    def guarded_write(self, filename, *args, **kwargs):
+        # Fail promptly instead of reading the archive while it grows.
+        if os.path.samefile(filename, archive):
+            pytest.fail("zip_folder tried to add its own output through an alias")
+        return original_write(self, filename, *args, **kwargs)
+
+    monkeypatch.setattr(zipfile.ZipFile, "write", guarded_write)
+    assert zip_folder(str(project), str(output)) == str(output)
+
+    with zipfile.ZipFile(output) as zf:
+        assert set(zf.namelist()) == {"a.txt", "sub/b.txt"}
+        assert zf.read("a.txt") == b"hello"
+        assert zf.read("sub/b.txt") == b"world"
+        assert zf.testzip() is None
+
+
+@pytest.mark.parametrize("alias_kind", ["symlink", "hardlink"])
+def test_zip_folder_keeps_links_to_other_files(tmp_path, alias_kind):
+    project = make_folder_with_files(tmp_path)
+    alias = project / "linked.txt"
+    try:
+        if alias_kind == "symlink":
+            alias.symlink_to(project / "a.txt")
+        else:
+            os.link(project / "a.txt", alias)
+    except OSError as error:
+        if getattr(error, "winerror", None) == 1314:
+            pytest.skip("Creating symlinks requires privileges on Windows")
+        raise
+    output = tmp_path / "backup.zip"
+
+    zip_folder(str(project), str(output))
+
+    with zipfile.ZipFile(output) as zf:
+        assert set(zf.namelist()) == {"a.txt", "sub/b.txt", "linked.txt"}
+        assert zf.read("linked.txt") == b"hello"
 
 
 def test_zip_folder_default_name(tmp_path, monkeypatch):

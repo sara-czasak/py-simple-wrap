@@ -171,6 +171,7 @@ from .easy_file_manager import (
     read_file_to_list,
     remove_file,
     rename_file,
+    read_file_chunked,
 )
 from .easy_flow import (
     retry,
@@ -416,6 +417,7 @@ from .easy_web import (
 from .easy_terminal import (
     EasyTerminal,
     prompt_choice,
+    prompt_password,
     print_centered,
     print_panel,
     print_rule,
