@@ -111,6 +111,9 @@ def add_a_line(filename: str, line: str):
     """
     Add line to existing file. If file does not exist, create it.
 
+    Adds a separator when existing content has no trailing newline, so
+    the new text starts on its own line. Existing bytes are preserved.
+
     Args:
         filename (str): File to write to.
         line (str): Line to write.
@@ -125,14 +128,26 @@ def add_a_line(filename: str, line: str):
 
         === "The Traditional Way"
             ```python
-            with open("new_file.txt", "a", encoding="utf-8") as f:
-                f.write("hello world!" + "\\n")
+            import os
+
+            newline = os.linesep.encode("ascii")
+            with open("new_file.txt", "a+b") as f:
+                if f.tell():
+                    f.seek(-1, os.SEEK_END)
+                    if f.read(1) not in (b"\\n", b"\\r"):
+                        f.write(newline)
+                f.write("hello world!".encode("utf-8") + newline)
             ```
     """
     ext = _get_extension(filename)
     if _is_valid_extension(ext):
-        with open(filename, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
+        data = (line + "\n").replace("\n", os.linesep).encode("utf-8")
+        with open(filename, "a+b") as f:
+            if f.tell():
+                f.seek(-1, os.SEEK_END)
+                if f.read(1) not in (b"\n", b"\r"):
+                    f.write(os.linesep.encode("ascii"))
+            f.write(data)
     else:
         raise EasyFileManagerError(
             f"\n\n\n'{ext}' is not a valid extension.\n"
@@ -327,6 +342,9 @@ def copy_file(source: str, destination: str):
     """
     Copy a file to a new location or name.
 
+    Rejects an existing destination, including directories and dangling
+    symbolic links, instead of copying into or through that path.
+
     Args:
         source (str): File to copy.
         destination (str): Destination path or filename.
@@ -345,7 +363,7 @@ def copy_file(source: str, destination: str):
             import shutil
 
             source, destination = "notes.txt", "notes_backup.txt"
-            if os.path.isfile(source) and not os.path.isfile(destination):
+            if os.path.isfile(source) and not os.path.lexists(destination):
                 shutil.copy2(source, destination)
             ```
     """
@@ -363,7 +381,7 @@ def copy_file(source: str, destination: str):
         )
     if not is_file_there(source):
         raise EasyFileManagerError(f"\n\n\nERROR: File '{source}' does not exist.")
-    if is_file_there(destination):
+    if os.path.lexists(destination):
         raise EasyFileManagerError(
             f"\n\n\nERROR: File '{destination}' already exists — not overwriting."
         )

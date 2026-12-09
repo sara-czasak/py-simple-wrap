@@ -33,6 +33,22 @@ def tmp_workdir():
             os.chdir(original_cwd)
 
 
+@pytest.mark.parametrize(
+    "original", ["first", "café", "first\n", "first\r\n", "first\r", ""]
+)
+def test_add_a_line_starts_a_separate_line(tmp_path, original):
+    path = tmp_path / "notes.txt"
+    path.write_bytes(original.encode("utf-8"))
+
+    add_a_line(str(path), "second")
+
+    expected = ["first" if original.startswith("first") else "café", "second"]
+    if not original:
+        expected = ["second"]
+    assert path.read_text(encoding="utf-8").splitlines() == expected
+    assert path.read_bytes().startswith(original.encode("utf-8"))
+
+
 class TestMakeBlankFile:
     """Tests for make_blank_file function."""
 
@@ -240,6 +256,35 @@ class TestListFiles:
 
 class TestCopyFile:
     """Tests for copy_file function."""
+
+    def test_rejects_existing_directory_without_overwriting_child(self, tmp_path):
+        source = tmp_path / "source.txt"
+        source.write_text("new", encoding="utf-8")
+        destination = tmp_path / "directory.txt"
+        destination.mkdir()
+        child = destination / "source.txt"
+        child.write_text("keep", encoding="utf-8")
+
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            copy_file(str(source), str(destination))
+        assert child.read_text(encoding="utf-8") == "keep"
+
+    def test_rejects_dangling_destination_symlink(self, tmp_path):
+        source = tmp_path / "source.txt"
+        source.write_text("new", encoding="utf-8")
+        target = tmp_path / "missing.txt"
+        destination = tmp_path / "link.txt"
+        try:
+            destination.symlink_to(target)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                pytest.skip("Creating symbolic links requires a Windows privilege")
+            raise
+
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            copy_file(str(source), str(destination))
+        assert destination.is_symlink()
+        assert not target.exists()
 
     def test_copy_file(self, tmp_workdir):
         """Should copy a file to a new name."""

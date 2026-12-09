@@ -107,6 +107,7 @@ nav:
           - Community Post Digest: tutorial/community-post-digest-project.md
           - SQLite to CSV Exporter: tutorial/sqlite-csv-exporter-project.md
           - Road Trip Route & Fuel Planner: tutorial/road-trip-planner-project.md
+          - Treasure Map Clue Finder: tutorial/treasure-map-clue-finder-project.md
           - Radio Show Clock: tutorial/radio-show-clock-project.md
   - How To:
       - Contributing: how-to/contributing.md
@@ -121,6 +122,7 @@ nav:
       - Testing Exceptions: contributor-hub/testing_exceptions_template.md
       - Testing Numeric Results: contributor-hub/numeric_tests_template.md
       - Testing Random Helpers: contributor-hub/random_tests_template.md
+      - Parametrized Tests Guide: contributor-hub/parametrize_tests_template.md
       - Network Test Template: contributor-hub/network_tests_template.md
       - Optional Dependency Guide: contributor-hub/optional_dependencies_template.md
       - Type Hints Template: contributor-hub/type_hints_template.md
