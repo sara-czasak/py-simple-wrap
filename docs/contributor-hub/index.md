@@ -36,6 +36,9 @@ The [Public API Export Template](public_api_template.md) shows where to expose a
 **🌐 "My test calls a website. How do I test it without going online?"**
 The [Network Test Template](network_tests_template.md) gives you a working example with fake responses and request failures, then shows which parts to change for your own helper.
 
+**🕰️ "My helper calls datetime.now() or date.today(). How do I test it without depending on the real clock?"**
+The [Testing Time-Dependent Helpers](time_tests_template.md) guide shows how to freeze the clock with pytest's `monkeypatch`, patch the reference used by the module under test, and cover midnight, month-end, leap-day and timezone boundaries.
+
 **🧪 "My test changes files, environment variables or the working directory. How do I keep the next test safe?"**
 The [Keeping Tests Isolated](test_isolation_template.md) guide starts with runnable `tmp_path` and `monkeypatch` examples, then shows what gets restored and what stays on disk.
 
