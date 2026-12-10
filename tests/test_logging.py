@@ -408,6 +408,33 @@ def test_read_recent_log_lines_returns_empty_list_for_invalid_count(tmp_path):
     assert read_recent_log_lines(str(log_file), line_count=0) == []
 
 
+@pytest.mark.parametrize(
+    "contents,count,expected",
+    [
+        ("", 5, []),
+        ("first\n\nlast", 2, ["", "last"]),
+        ("first\r\nsecond\r\nthird", 2, ["second", "third"]),
+        ("first\nlast  \n", 1, ["last  "]),
+    ],
+)
+def test_recent_log_lines_preserves_line_contents(tmp_path, contents, count, expected):
+    log_file = tmp_path / "app.log"
+    log_file.write_bytes(contents.encode("utf-8"))
+    assert read_recent_log_lines(str(log_file), count) == expected
+
+
+def test_recent_log_lines_from_large_file(tmp_path):
+    log_file = tmp_path / "app.log"
+    with log_file.open("w", encoding="utf-8") as stream:
+        for number in range(10000):
+            stream.write(f"line {number}\n")
+    assert read_recent_log_lines(str(log_file), 3) == [
+        "line 9997",
+        "line 9998",
+        "line 9999",
+    ]
+
+
 def test_read_first_log_lines_returns_initial_lines(tmp_path):
     log_file = tmp_path / "app.log"
     log_file.write_text("line one\nline two\nline three\n")
