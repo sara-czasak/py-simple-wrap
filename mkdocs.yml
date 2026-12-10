@@ -108,6 +108,7 @@ nav:
           - SQLite to CSV Exporter: tutorial/sqlite-csv-exporter-project.md
           - Road Trip Route & Fuel Planner: tutorial/road-trip-planner-project.md
           - Treasure Map Clue Finder: tutorial/treasure-map-clue-finder-project.md
+          - Radio Show Clock: tutorial/radio-show-clock-project.md
           - Snapshot Archive Vault: tutorial/snapshot-vault-project.md
   - How To:
       - Contributing: how-to/contributing.md
@@ -119,6 +120,7 @@ nav:
       - Module Tests Template: contributor-hub/tests_template.md
       - Keeping Tests Isolated: contributor-hub/test_isolation_template.md
       - Testing Async Helpers: contributor-hub/async_tests_template.md
+      - Testing Time-Dependent Helpers: contributor-hub/time_tests_template.md
       - Testing Exceptions: contributor-hub/testing_exceptions_template.md
       - Testing Numeric Results: contributor-hub/numeric_tests_template.md
       - Testing Random Helpers: contributor-hub/random_tests_template.md
