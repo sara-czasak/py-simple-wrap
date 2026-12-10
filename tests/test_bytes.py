@@ -313,12 +313,30 @@ def test_human_to_bytes_rejects_malformed_number(label, decimal):
 @pytest.mark.parametrize("decimal", BOTH)
 @pytest.mark.parametrize(
     "label",
-    ["-1 B", "-0.5 KB", "-0.5 KiB", "-inf KB", "-Infinity TB", "-1e309 MB"],
+    [
+        "-1 B",
+        "-0.5 KB",
+        "-0.5 KiB",
+        "-inf KB",
+        "-Infinity TB",
+        "-1e309 MB",
+        "-1e-400 B",
+        "-1e-400 KB",
+        "-1e-400 TiB",
+        "-1e-999999999 KB",
+        "-0." + "0" * 400 + "1 B",
+    ],
 )
 def test_human_to_bytes_rejects_negative_size(label, decimal):
     """Reject negative sizes, including fractional ones."""
     with pytest.raises(EasyBytesError, match="size cannot be negative"):
         human_to_bytes(label, decimal=decimal)
+
+
+@pytest.mark.parametrize("decimal", BOTH)
+@pytest.mark.parametrize("label", ["-0 B", "-0.0 KB", "-0e-400 TiB", "1e-400 KB"])
+def test_human_to_bytes_keeps_signed_zero_and_tiny_positive_values(label, decimal):
+    assert human_to_bytes(label, decimal=decimal) == 0
 
 
 @pytest.mark.parametrize("decimal", BOTH)
@@ -513,6 +531,7 @@ def test_add_bytes_rejects_bad_item(bad_item, decimal):
         ("1 kib", "unit must be B, KB, MB, GB, TB, KiB, MiB, GiB, or TiB"),
         ("many KB", "could not convert string to float"),
         ("-1 KB", "size cannot be negative"),
+        ("-1e-400 KB", "size cannot be negative"),
         ("inf KiB", "size must convert to a finite byte count"),
         ("1e308 TiB", "size must convert to a finite byte count"),
     ],
