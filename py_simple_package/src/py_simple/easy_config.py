@@ -1,10 +1,15 @@
 """
 easy_config aims to simplify creating configuration files.
+
+Writers leave existing destinations, including dangling symlinks, alone
+unless overwrite is explicitly enabled. Exclusive creation also preserves
+files created by another writer between the existence check and open.
 """
 
 import os
 import tomllib
 from importlib.resources import files
+from typing import TextIO
 
 from .easy_dict import get_nested_value as _get_nested_value
 
@@ -22,6 +27,16 @@ class EasyConfigError(Exception):
     def __init__(self, message):
         self.message = message
         super().__init__(self.message)
+
+
+def _open_config_output(path: str, overwrite: bool = False) -> TextIO | None:
+    """Open an output, or return None if exclusive creation finds it exists."""
+    try:
+        return open(path, "w" if overwrite else "x", encoding="utf-8")
+    except FileExistsError:
+        if overwrite:
+            raise
+        return None
 
 
 def gh_workflow_config(filename: str, at_root: bool = True) -> None:
@@ -83,14 +98,17 @@ def gh_workflow_config(filename: str, at_root: bool = True) -> None:
             git_repo = git.Repo(os.getcwd(), search_parent_directories=True)
             git_root = git_repo.git.rev_parse("--show-toplevel")
             workflow_path = f"{git_root}/.github/workflows/{filename}.yml"
-        if not os.path.exists(workflow_path):
+        if not os.path.lexists(workflow_path):
             template_path = (
                 files("py_simple") / "config_templates" / "workflow-template.yml"
             )
             with template_path.open(encoding="utf-8") as f:
                 template = f.readlines()
             os.makedirs(os.path.dirname(workflow_path), exist_ok=True)
-            with open(workflow_path, "w", encoding="utf-8") as f:
+            output = _open_config_output(workflow_path)
+            if output is None:
+                return
+            with output as f:
                 for line in template:
                     if "[NAME]" in line:
                         f.write(line.replace("[NAME]", filename))
@@ -149,7 +167,7 @@ def create_env_file(
                         f.write(f"{key}={value}{os.linesep}")
             ```
     """
-    if os.path.exists(file_path) and not overwrite:
+    if os.path.lexists(file_path) and not overwrite:
         return
 
     try:
@@ -157,7 +175,10 @@ def create_env_file(
         if parent_dir:
             os.makedirs(parent_dir, exist_ok=True)
 
-        with open(file_path, "w", encoding="utf-8") as f:
+        output = _open_config_output(file_path, overwrite)
+        if output is None:
+            return
+        with output as f:
             for key, value in variables.items():
                 f.write(f"{key}={value}\n")
     except Exception as e:
@@ -206,7 +227,7 @@ def requirements_config(
                     f.write(f"{package}\\n")
             ```
     """
-    if os.path.exists(file_path) and not overwrite:
+    if os.path.lexists(file_path) and not overwrite:
         return
 
     try:
@@ -214,7 +235,10 @@ def requirements_config(
         if parent_dir:
             os.makedirs(parent_dir, exist_ok=True)
 
-        with open(file_path, "w", encoding="utf-8") as f:
+        output = _open_config_output(file_path, overwrite)
+        if output is None:
+            return
+        with output as f:
             for package in packages:
                 f.write(f"{package}\n")
     except Exception as e:
@@ -504,7 +528,7 @@ def create_env_example_file(
             "\n\n\nERROR: source and destination must be different files"
         )
 
-    if os.path.exists(example_path) and not overwrite:
+    if os.path.lexists(example_path) and not overwrite:
         return
 
     try:
@@ -514,7 +538,10 @@ def create_env_example_file(
 
         with open(file_path, encoding="utf-8") as source:
             lines = source.readlines()
-        with open(example_path, "w", encoding="utf-8") as target:
+        output = _open_config_output(example_path, overwrite)
+        if output is None:
+            return
+        with output as target:
             for line in lines:
                 stripped = line.strip()
                 if not stripped or stripped.startswith("#"):
@@ -588,7 +615,7 @@ def dockerfile_config(at_root: bool = True) -> None:
             git_root = git_repo.git.rev_parse("--show-toplevel")
             dockerfile_path = f"{git_root}/Dockerfile"
 
-        if not os.path.exists(dockerfile_path):
+        if not os.path.lexists(dockerfile_path):
             template_path = (
                 files("py_simple") / "config_templates" / "dockerfile-template.txt"
             )
@@ -597,7 +624,10 @@ def dockerfile_config(at_root: bool = True) -> None:
             parent_dir = os.path.dirname(dockerfile_path)
             if parent_dir:
                 os.makedirs(parent_dir, exist_ok=True)
-            with open(dockerfile_path, "w", encoding="utf-8") as f:
+            output = _open_config_output(dockerfile_path)
+            if output is None:
+                return
+            with output as f:
                 f.write(template)
     except Exception as e:
         raise EasyConfigError(f"\n\n\nERROR: {e}") from None
@@ -659,7 +689,7 @@ def gitignore_config(at_root: bool = True) -> None:
             git_root = git_repo.git.rev_parse("--show-toplevel")
             gitignore_path = f"{git_root}/.gitignore"
 
-        if not os.path.exists(gitignore_path):
+        if not os.path.lexists(gitignore_path):
             template_path = (
                 files("py_simple") / "config_templates" / "gitignore-template.txt"
             )
@@ -668,7 +698,10 @@ def gitignore_config(at_root: bool = True) -> None:
             parent_dir = os.path.dirname(gitignore_path)
             if parent_dir:
                 os.makedirs(parent_dir, exist_ok=True)
-            with open(gitignore_path, "w", encoding="utf-8") as f:
+            output = _open_config_output(gitignore_path)
+            if output is None:
+                return
+            with output as f:
                 f.write(template)
     except Exception as e:
         raise EasyConfigError(f"\n\n\nERROR: {e}") from None
