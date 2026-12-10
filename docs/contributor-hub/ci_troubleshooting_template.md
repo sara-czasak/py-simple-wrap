@@ -24,6 +24,8 @@ The last line often says only that a command exited with an error. The helpful c
 
 A check marked **skipped** or **cancelled** did not pass or fail its command. Read the workflow summary to see why it did not run. For example, the documentation deployment workflow is not a normal pull request check.
 
+A check marked **action_required** or a workflow marked **Awaiting approval** is also not a test failure. For pull requests from forks, GitHub may wait for a maintainer to approve running the workflow. Wait for that approval; do not change your code just to clear this status. If the workflow is still waiting, ask a repository maintainer to review or approve it. Once it runs, read the result as usual.
+
 ## Match the check to its local command
 
 Run commands from the repository root. If you have not set up the project yet, follow the environment setup in [CONTRIBUTING.md](../how-to/contributing.md). The commands below use the project's recommended uv environment.
