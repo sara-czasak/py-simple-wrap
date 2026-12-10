@@ -115,6 +115,10 @@ nav:
           - Road Trip Route & Fuel Planner: tutorial/road-trip-planner-project.md
           - Treasure Map Clue Finder: tutorial/treasure-map-clue-finder-project.md
           - Radio Show Clock: tutorial/radio-show-clock-project.md
+ docs/rpg-inventory-loadout-tutorial
+ main
+          - Event Budget & Expense Ledger: tutorial/event-budget-ledger-project.md
+          - Snapshot Archive Vault: tutorial/snapshot-vault-project.md
  main
   - How To:
       - Contributing: how-to/contributing.md
