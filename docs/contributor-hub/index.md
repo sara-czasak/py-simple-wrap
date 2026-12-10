@@ -36,6 +36,9 @@ The [Public API Export Template](public_api_template.md) shows where to expose a
 **🌐 "My test calls a website. How do I test it without going online?"**
 The [Network Test Template](network_tests_template.md) gives you a working example with fake responses and request failures, then shows which parts to change for your own helper.
 
+**🕰️ "My helper calls datetime.now() or date.today(). How do I test it without depending on the real clock?"**
+The [Testing Time-Dependent Helpers](time_tests_template.md) guide shows how to freeze the clock with pytest's `monkeypatch`, patch the reference used by the module under test, and cover midnight, month-end, leap-day and timezone boundaries.
+
 **🧪 "My test changes files, environment variables or the working directory. How do I keep the next test safe?"**
 The [Keeping Tests Isolated](test_isolation_template.md) guide starts with runnable `tmp_path` and `monkeypatch` examples, then shows what gets restored and what stays on disk.
 
@@ -54,6 +57,9 @@ The [Pull Request Workflow Guide](pr_workflow_template.md) breaks down the compl
 **🎲 "My helper uses randomness. How can its tests pass reliably?"**
 The [Testing Random Helpers](random_tests_template.md) guide shows controlled draws, boundary cases, and shuffle checks that accept every valid ordering.
 
+**🔁 "I have multiple inputs and edge cases to test and don't want to copy-paste test functions."**
+The [Parametrized Tests Guide](parametrize_tests_template.md) shows how to test tables of inputs, custom test IDs, and expected exceptions cleanly with `@pytest.mark.parametrize`.
+
 **🧩 "My module needs an external third-party package like pygame or matplotlib. How do I handle and test it gracefully?"**
 The [Optional Dependency Guide](optional_dependencies_template.md) shows how to safely import optional dependencies, raise friendly custom errors, and test missing package branches with `monkeypatch`.
 
@@ -68,6 +74,9 @@ The [Understanding the Codebase Layout](codebase_layout_template.md) guide maps 
 
 **🎭 "My helper calls another library, class, or service. How do I mock it in tests?"**
 The [Mocking Functions and Services Guide](mocking_services_template.md) shows when to use `unittest.mock.patch` vs `monkeypatch`, explains the "patch where used" rule, and provides copy-paste templates for mocking returns, errors, and clients.
+
+**🖥️ "My function prints output to the terminal or prompts for input. How do I test it without hanging the test runner?"**
+The [Terminal & CLI Testing Template](terminal_tests_template.md) shows how to capture standard output and standard error with pytest's `capsys` fixture and simulate interactive user input with `monkeypatch`.
 
 ## Still stuck, or something's not covered here?
 

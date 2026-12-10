@@ -29,6 +29,24 @@ def test_unique_items(items, expected):
 
 
 @pytest.mark.parametrize(
+    "items,expected",
+    [
+        ([[1], [2], [1]], [[1], [2]]),
+        ([{"id": 1}, {"id": 1}, {"id": 2}], [{"id": 1}, {"id": 2}]),
+        ([1, [1], 1, [1], "a"], [1, [1], "a"]),
+        ([{1}, frozenset({1}), {2}], [{1}, {2}]),
+        ([frozenset({1}), {1}, {2}], [frozenset({1}), {2}]),
+    ],
+)
+def test_unique_items_supports_unhashable_values(items, expected):
+    original = items.copy()
+    result = unique_items(items)
+    assert result == expected
+    assert result[0] is items[0]
+    assert items == original
+
+
+@pytest.mark.parametrize(
     "items, expected",
     [
         ([1, 2, 2, 3, 3, 3], [2, 3]),

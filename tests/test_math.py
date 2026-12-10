@@ -26,6 +26,20 @@ from py_simple_package.src.py_simple.easy_math import (
 
 
 @pytest.mark.parametrize(
+    "coordinates, expected",
+    [
+        ((1e308, -1e308, 1e308, -1e308), (1e308, -1e308)),
+        ((1e308, -1e308, 1.6e308, -1.6e308), (1.3e308, -1.3e308)),
+        ((-1e308, 1e308, 1e308, -1e308), (0.0, 0.0)),
+        ((5e-324, -5e-324, 5e-324, -5e-324), (5e-324, -5e-324)),
+    ],
+)
+def test_midpoint_extreme_finite_coordinates(coordinates, expected):
+    result = midpoint(*coordinates)
+    assert result == expected
+
+
+@pytest.mark.parametrize(
     "a, b, expected",
     [
         (4, 6, 12),

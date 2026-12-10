@@ -75,6 +75,7 @@ nav:
         - Easy Validator: tutorial/easy_validator.md
         - Easy Web: tutorial/easy_web.md
       - Project-Based Tutorials:
+          - Malfunctioning Gumball: tutorial/malfunctioning-gumball-machine.md
           - Mystery Number Quest: tutorial/easy_random_game_project.md
           - Signup Validation Check: tutorial/signup-validation-project.md
           - Dice Roll Arena: tutorial/dice-roll-arena-project.md
@@ -109,6 +110,11 @@ nav:
  docs/rpg-inventory-loadout-tutorial
  main
           - SQLite to CSV Exporter: tutorial/sqlite-csv-exporter-project.md
+ docs/rpg-inventory-loadout-tutorial
+ main
+          - Road Trip Route & Fuel Planner: tutorial/road-trip-planner-project.md
+          - Treasure Map Clue Finder: tutorial/treasure-map-clue-finder-project.md
+          - Radio Show Clock: tutorial/radio-show-clock-project.md
  main
   - How To:
       - Contributing: how-to/contributing.md
@@ -120,9 +126,11 @@ nav:
       - Module Tests Template: contributor-hub/tests_template.md
       - Keeping Tests Isolated: contributor-hub/test_isolation_template.md
       - Testing Async Helpers: contributor-hub/async_tests_template.md
+      - Testing Time-Dependent Helpers: contributor-hub/time_tests_template.md
       - Testing Exceptions: contributor-hub/testing_exceptions_template.md
       - Testing Numeric Results: contributor-hub/numeric_tests_template.md
       - Testing Random Helpers: contributor-hub/random_tests_template.md
+      - Parametrized Tests Guide: contributor-hub/parametrize_tests_template.md
       - Network Test Template: contributor-hub/network_tests_template.md
       - Optional Dependency Guide: contributor-hub/optional_dependencies_template.md
       - Type Hints Template: contributor-hub/type_hints_template.md
@@ -136,6 +144,7 @@ nav:
       - Code Coverage Guide: contributor-hub/coverage_template.md
       - Understanding the Codebase Layout: contributor-hub/codebase_layout_template.md
       - Mocking Functions and Services: contributor-hub/mocking_services_template.md
+      - Terminal & CLI Testing: contributor-hub/terminal_tests_template.md
   - Reference:
       - Easy AI: reference/easy_ai.md
       - Easy Archive: reference/easy_archive.md

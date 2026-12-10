@@ -17,7 +17,7 @@ def is_valid_hex(hex_code: str) -> bool:
     Checks whether a string is a valid hex color code.
 
     Supports 3-digit and 6-digit hex color formats, with or without
-    a leading '#' prefix.
+    a single leading '#' prefix.
 
     Args:
         hex_code (str): Color string to check.
@@ -40,7 +40,7 @@ def is_valid_hex(hex_code: str) -> bool:
             import re
 
             hex_code = "#FFFFFF"
-            cleaned = hex_code.lstrip("#")
+            cleaned = hex_code.removeprefix("#")
             is_valid = len(cleaned) in (3, 6) and all(
                 c in "0123456789abcdefABCDEF" for c in cleaned
             )
@@ -49,7 +49,7 @@ def is_valid_hex(hex_code: str) -> bool:
     if not isinstance(hex_code, str):
         return False
 
-    cleaned = hex_code.lstrip("#")
+    cleaned = hex_code.removeprefix("#")
     if len(cleaned) not in (3, 6):
         return False
 
@@ -82,7 +82,7 @@ def hex_to_rgb(hex_code: str) -> tuple[int, int, int]:
 
         === "The Traditional Way"
             ```python
-            hex_code = "#FFFFFF".lstrip("#")
+            hex_code = "#FFFFFF".removeprefix("#")
             if len(hex_code) == 3:
                 hex_code = "".join(c * 2 for c in hex_code)
             r, g, b = tuple(int(hex_code[i : i + 2], 16) for i in (0, 2, 4))
@@ -91,7 +91,7 @@ def hex_to_rgb(hex_code: str) -> tuple[int, int, int]:
     if not is_valid_hex(hex_code):
         raise ValueError(f"Invalid hex color code: '{hex_code}'")
 
-    cleaned = hex_code.lstrip("#")
+    cleaned = hex_code.removeprefix("#")
     if len(cleaned) == 3:
         cleaned = "".join(character * 2 for character in cleaned)
 

@@ -29,6 +29,24 @@ def test_mean(nums, expected):
     assert mean(nums) == expected
 
 
+@pytest.mark.parametrize(
+    "nums,expected",
+    [
+        ([1e308, 1e308], 1e308),
+        ([-1e308, -1e308], -1e308),
+        ([1e308, 1e308, -1e308], 1e308 / 3),
+    ],
+)
+def test_mean_avoids_intermediate_overflow(nums, expected):
+    original = nums.copy()
+    assert mean(nums) == pytest.approx(expected)
+    assert nums == original
+
+
+def test_mean_of_integers_returns_float():
+    assert isinstance(mean([1, 2, 3]), float)
+
+
 def test_mean_rejects_empty_list():
     with pytest.raises(ValueError):
         mean([])
@@ -53,6 +71,23 @@ def test_mean_is_exported_from_package():
 )
 def test_median(nums, expected):
     assert median(nums) == expected
+
+
+@pytest.mark.parametrize(
+    "nums, expected",
+    [
+        ([1e308, 1e308], 1e308),
+        ([-1e308, -1e308], -1e308),
+        ([1.6e308, 1e308], 1.3e308),
+        ([1.7e308, 1.6e308, 1e308, -1e308], 1.3e308),
+        ([-1e308, 1e308], 0.0),
+        ([5e-324, 5e-324], 5e-324),
+    ],
+)
+def test_median_extreme_finite_values(nums, expected):
+    original = nums.copy()
+    assert median(nums) == expected
+    assert nums == original
 
 
 def test_median_rejects_empty_list():
