@@ -73,6 +73,23 @@ def test_median(nums, expected):
     assert median(nums) == expected
 
 
+@pytest.mark.parametrize(
+    "nums, expected",
+    [
+        ([1e308, 1e308], 1e308),
+        ([-1e308, -1e308], -1e308),
+        ([1.6e308, 1e308], 1.3e308),
+        ([1.7e308, 1.6e308, 1e308, -1e308], 1.3e308),
+        ([-1e308, 1e308], 0.0),
+        ([5e-324, 5e-324], 5e-324),
+    ],
+)
+def test_median_extreme_finite_values(nums, expected):
+    original = nums.copy()
+    assert median(nums) == expected
+    assert nums == original
+
+
 def test_median_rejects_empty_list():
     with pytest.raises(ValueError):
         median([])

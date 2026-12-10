@@ -47,7 +47,8 @@ def median(nums: list[float]) -> float:
     """
     Returns the middle value of a list of numbers.
 
-    With an even count, the mean of the two middle values is returned.
+    With an even count, the mean of the two middle values is returned,
+    avoiding intermediate sum overflow for finite floating-point values.
 
     Args:
         nums (list[float]): List of numbers.
@@ -68,9 +69,11 @@ def median(nums: list[float]) -> float:
 
         === "The Traditional Way"
             ```python
+            from statistics import mean
+
             nums = sorted([4, 1, 9, 2])
             mid = len(nums) // 2
-            result = nums[mid] if len(nums) % 2 else (nums[mid - 1] + nums[mid]) / 2
+            result = nums[mid] if len(nums) % 2 else float(mean(nums[mid - 1:mid + 1]))
             ```
     """
     if not nums:
@@ -80,7 +83,7 @@ def median(nums: list[float]) -> float:
     mid = len(ordered) // 2
     if len(ordered) % 2 == 1:
         return ordered[mid]
-    return (ordered[mid - 1] + ordered[mid]) / 2
+    return float(_mean((ordered[mid - 1], ordered[mid])))
 
 
 def mode(nums: list[float]) -> float:
