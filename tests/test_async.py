@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
+
 from py_simple_package.src.py_simple.easy_async import (
     EasyAsyncError,
     run_at_the_same_time_no_params,
@@ -683,3 +684,44 @@ def test_concurrent_helpers_distinguish_returned_and_raised_exceptions(
         values = results if runner == "map" else [value for _, value in results]
         assert values[0] is returned_error
         assert values[1] == "ok"
+
+
+@pytest.mark.parametrize("attempts", [0, -1, True, False, 1.5, "3", None])
+def test_retry_rejects_invalid_attempts_before_running(attempts):
+    calls = []
+
+    def task():
+        calls.append(1)
+        return "done"
+
+    with pytest.raises(EasyAsyncError, match="attempts"):
+        asyncio.run(run_with_retry(task, attempts, 0))
+    assert calls == []
+
+
+@pytest.mark.parametrize(
+    "delay", [-1, float("nan"), float("inf"), float("-inf"), True, "0", None]
+)
+def test_retry_rejects_invalid_delay_before_running(delay):
+    calls = []
+
+    def task():
+        calls.append(1)
+        return "done"
+
+    with pytest.raises(EasyAsyncError, match="delay"):
+        asyncio.run(run_with_retry(task, 2, delay))
+    assert calls == []
+
+
+def test_retry_allows_zero_delay_and_stops_after_success():
+    calls = []
+
+    def task():
+        calls.append(1)
+        if len(calls) < 3:
+            raise ValueError("try again")
+        return "done"
+
+    assert asyncio.run(run_with_retry(task, 4, 0)) == ("task", "done")
+    assert len(calls) == 3
