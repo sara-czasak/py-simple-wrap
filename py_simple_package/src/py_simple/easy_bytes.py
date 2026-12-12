@@ -52,7 +52,8 @@ def _scale_to_bytes(number_text: str, multiplier: int) -> int:
 
     The product is computed exactly with `Decimal`, so `"1.001"` times 1000 is
     1001 and not 1000.9999999999999. Any real fractional byte is truncated.
-    Raises `EasyBytesError` if `Decimal` cannot represent the number.
+    Raises `EasyBytesError` if the number is negative or `Decimal` cannot
+    represent it.
     """
     context = Context(
         prec=len(number_text) + len(str(multiplier)) + 2,
@@ -60,7 +61,11 @@ def _scale_to_bytes(number_text: str, multiplier: int) -> int:
         Emin=MIN_EMIN,
     )
     try:
-        return int(context.multiply(Decimal(number_text), multiplier))
+        number = Decimal(number_text)
+        # A negative value can underflow to -0.0 during float validation.
+        if number < 0:
+            raise EasyBytesError("\n\nERROR: size cannot be negative.") from None
+        return int(context.multiply(number, multiplier))
     except ArithmeticError:
         # Decimal cannot represent some extreme inputs, such as an exponent
         # with hundreds of digits, even though float() accepted them.
@@ -153,7 +158,8 @@ def human_to_bytes(label: str, decimal: bool = False) -> int:
     always have, so `"1 KB"` is 1024 bytes. `KiB`, `MiB`, `GiB` and `TiB`
     always count in factors of 1024. Pass `decimal=True` to make `KB`, `MB`,
     `GB` and `TB` count in factors of 1000 instead, so `"1 KB"` is 1000 bytes.
-    A fractional byte is truncated.
+    A fractional byte is truncated. Negative sizes are rejected before
+    truncation, even when too small to be represented by a float.
 
     Args:
         label (str): A number plus a unit: B, KB, MB, GB, TB, KiB, MiB, GiB
@@ -165,8 +171,9 @@ def human_to_bytes(label: str, decimal: bool = False) -> int:
         int: The size in bytes.
 
     Raises:
-        EasyBytesError: If `label` is not a recognized size, does not
-            convert to a finite byte count, or if `decimal` is not a boolean.
+        EasyBytesError: If `label` is not a recognized non-negative size,
+            does not convert to a finite byte count, or if `decimal` is
+            not a boolean.
 
     Example:
         === "The Py_simple Way"
