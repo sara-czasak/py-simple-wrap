@@ -45,6 +45,9 @@ def find_duplicates(items: list) -> list:
     """
     Returns a list of items that appear more than once.
 
+    Supports unhashable values such as lists and dictionaries. Each duplicate
+    appears once, represented by its first equal item. The input is not modified.
+
     Args:
         items (list): List to check for duplicates.
 
@@ -65,9 +68,12 @@ def find_duplicates(items: list) -> list:
             result = [item for item in dict.fromkeys(items) if items.count(item) > 1]
             ```
     """
-    counts = {}
-    for item in items:
-        counts[item] = counts.get(item, 0) + 1
+    try:
+        counts = {}
+        for item in items:
+            counts[item] = counts.get(item, 0) + 1
+    except TypeError:
+        return [item for item in unique_items(items) if items.count(item) > 1]
     return [item for item, count in counts.items() if count > 1]
 
 
