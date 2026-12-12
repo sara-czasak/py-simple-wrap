@@ -4,7 +4,7 @@ Combine **Easy Dict** and **Easy Json** to manage character gear, merge loot dro
 
 ## A small real-world example
 
-Game developers, text-adventure authors, and RPG hobbyists frequently need to manage character inventories, loot bags, and player stats. This example loads a character sheet from a temporary JSON save file, merges newly discovered dungeon loot into the bag, renames an upgraded weapon, sorts equipment by quantity, and safely checks nested combat stats. The sample uses Python's standard `tempfile.TemporaryDirectory` so it never leaves junk files behind on disk.
+Game developers, text-adventure authors, and RPG hobbyists frequently need to manage character inventories, loot bags, and player stats. This example saves a starting character sheet to a temporary JSON file, loads it back, merges newly discovered dungeon loot into the bag, renames an upgraded weapon, sorts equipment by quantity, saves the updated character progress to a new save file, and safely checks nested combat stats. The sample uses Python's standard `tempfile.TemporaryDirectory` so it never leaves junk files behind on disk.
 
 Install the package:
 
@@ -31,6 +31,7 @@ from py_simple import (
 with TemporaryDirectory() as workspace:
     save_dir = Path(workspace)
     save_file = save_dir / "character_sheet.json"
+    updated_file = save_dir / "character_sheet_v2.json"
 
     # 1. Starting character sheet with equipment and nested combat attributes
     character = {
@@ -71,20 +72,26 @@ with TemporaryDirectory() as workspace:
     # 5. Sort inventory items by quantity in descending order
     sorted_gear = sort_dict_by_value(upgraded_gear, reverse=True)
 
-    # 6. Read nested attributes safely using dot notation
-    agility = get_nested_value(loaded_data, "stats.combat.agility", default=0)
-    stealth = get_nested_value(loaded_data, "stats.combat.stealth", default=10)
+    # 6. Save updated character progress to a new JSON file
+    updated_character = merge_dicts(loaded_data, {"gear": sorted_gear})
+    save_json_data(str(updated_file), updated_character)
+    saved_progress = open_json(str(updated_file))
 
-    # 7. Find all items where quantity equals 1 (unique single equipment pieces)
-    single_items = find_keys(1, sorted_gear)
+    # 7. Read nested attributes safely using dot notation
+    agility = get_nested_value(saved_progress, "stats.combat.agility", default=0)
+    stealth = get_nested_value(saved_progress, "stats.combat.stealth", default=10)
+
+    # 8. Find all items where quantity equals 1 (unique single equipment pieces)
+    single_items = find_keys(1, saved_progress["gear"])
 
     print("=== RPG Character Inventory ===")
-    print(f"Player: {loaded_data['name']}")
+    print(f"Player: {saved_progress['name']}")
     print(f"Agility: {agility} | Stealth (defaulted): {stealth}")
     print("Organized Bag (by quantity):")
-    for item, qty in sorted_gear.items():
+    for item, qty in saved_progress["gear"].items():
         print(f"  - {item}: {qty}")
     print(f"Single equipped items: {single_items}")
+    print(f"Saved updated progress to: {updated_file.name}")
 ```
 
 Run the script from your terminal:
@@ -107,15 +114,16 @@ Organized Bag (by quantity):
   - leather_cap: 1
   - composite_bow: 1
 Single equipped items: ['leather_cap', 'composite_bow']
+Saved updated progress to: character_sheet_v2.json
 ```
 
 ## What happened?
 
-`save_json_data()` writes the initial character profile and nested inventory dictionary to a JSON file on disk, safeguarding against partial writes or accidental overwrites.
+`save_json_data()` serializes the dictionary to JSON before creating a new file on disk (`"x"` mode). This prevents accidental overwrites of existing files and ensures serialization errors do not leave a partial JSON file behind, though interrupted filesystem writes are not prevented. Here, we call it once for the starting save and again after upgrading the inventory to persist the updated character progress to `character_sheet_v2.json`.
 
-`open_json()` loads the character state back from disk into a native Python dictionary.
+`open_json()` loads character state back from a JSON save file into a native Python dictionary.
 
-`merge_dicts()` combines the existing player equipment with new loot chest items, updating existing item quantities and adding new entries without mutating the original dictionary.
+`merge_dicts()` combines dictionaries without mutating the originals—first merging new loot chest items into existing player equipment, and later combining the updated gear back into the character sheet.
 
 `rename_key()` upgrades `"wooden_bow"` to `"composite_bow"`, keeping the associated quantity while safely validating that the old item exists and the new item name is not already taken.
 
@@ -129,7 +137,7 @@ Single equipped items: ['leather_cap', 'composite_bow']
 
 - **Invert dictionary for slot lookups:** Use `invert_dict()` on a character's equipped equipment slots (`{"head": "leather_cap", "weapon": "composite_bow"}`) to quickly look up which body slot holds a specific item name.
 - **Track inventory item variety:** Use `count_values()` to count how many distinct items share each stack quantity.
-- **Persist upgraded save:** Call `save_json_data()` with a new filename like `character_sheet_v2.json` to store the updated, sorted inventory.
+- **Alphabetize the gear list:** Swap `sort_dict_by_value()` for `sort_dict_by_key()` to display the bag alphabetically instead of by quantity.
 
 ## Why use these helpers?
 
