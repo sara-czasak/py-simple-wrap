@@ -3,6 +3,7 @@ easy_numbers is built to simplify different types of number operations.
 """
 
 from math import isqrt
+from statistics import mean as _mean
 
 
 def is_even(number: int) -> bool:
@@ -145,11 +146,17 @@ def average(nums: list[float]) -> float:
     """
     Returns the average of a list of numbers.
 
+    Accumulates finite inputs accurately without overflowing their intermediate
+    sum, then rounds the result to two decimal places.
+
     Args:
         nums (list[float]): List of numbers to average.
 
     Returns:
         float: The average, rounded to 2 decimal places.
+
+    Raises:
+        ZeroDivisionError: If nums is empty.
 
     Example:
         === "The Py_simple Way"
@@ -165,7 +172,9 @@ def average(nums: list[float]) -> float:
             result = round(sum(nums) / len(nums), 2)
             ```
     """
-    return float(f"{(sum(nums) / len(nums)):.2f}")
+    if not nums:
+        raise ZeroDivisionError("division by zero")
+    return float(f"{_mean(nums):.2f}")
 
 
 def is_prime(number: int) -> bool:

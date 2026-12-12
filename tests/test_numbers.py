@@ -145,6 +145,27 @@ def test_average_rounding():
     assert average([1, 2, 2]) == 1.67
 
 
+@pytest.mark.parametrize(
+    "numbers, expected",
+    [
+        ([1e308, 1e308], 1e308),
+        ([-1e308, -1e308], -1e308),
+        ([1e308, 1e308, -1e308, -1e308], 0.0),
+        ([1e308, 1e308, -1e308], 1e308 / 3),
+        ([1e16, 1.0, -1e16], 0.33),
+    ],
+)
+def test_average_handles_large_finite_numbers(numbers, expected):
+    original = numbers.copy()
+    assert average(numbers) == expected
+    assert numbers == original
+
+
+def test_average_empty_list_still_raises_zero_division():
+    with pytest.raises(ZeroDivisionError):
+        average([])
+
+
 # prime
 
 
