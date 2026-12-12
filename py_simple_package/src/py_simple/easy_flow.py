@@ -423,6 +423,10 @@ def wait_until(
     Waits until a condition function returns True, or until a timeout
     is reached.
 
+    Uses a monotonic clock and limits each sleep to the remaining timeout.
+    The condition is checked once more when the timeout is reached. A running
+    condition cannot be interrupted, so its execution may exceed the timeout.
+
     Args:
         condition (callable): A function that returns True when the
             waiting should stop.
@@ -447,20 +451,26 @@ def wait_until(
             ```python
             import time
 
-            start = time.time()
+            start = time.monotonic()
             ready = False
-            while time.time() - start < 10:
+            while time.monotonic() - start < 10:
                 if file_exists("report.csv"):
                     ready = True
                     break
-                time.sleep(0.1)
+                remaining = 10 - (time.monotonic() - start)
+                if remaining > 0:
+                    time.sleep(min(0.1, remaining))
+            if not ready:
+                ready = bool(file_exists("report.csv"))
             ```
     """
-    start = time.time()
+    start = time.monotonic()
 
-    while time.time() - start < timeout:
+    while time.monotonic() - start < timeout:
         if condition():
             return True
-        time.sleep(interval)
+        remaining = timeout - (time.monotonic() - start)
+        if remaining > 0:
+            time.sleep(min(interval, remaining))
 
     return bool(condition())

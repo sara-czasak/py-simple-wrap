@@ -334,29 +334,81 @@ def test_wait_until_returns_true_when_condition_is_ready():
     assert len(calls) == 3
 
 
-def test_wait_until_returns_false_after_timeout(monkeypatch):
-    times = iter([0, 0.2, 0.4, 0.6])
-    sleep_calls = []
+@pytest.fixture
+def polling_clock(monkeypatch):
+    clock = {"now": 100.0, "sleeps": []}
 
-    monkeypatch.setattr(time, "time", lambda: next(times))
-    monkeypatch.setattr(time, "sleep", lambda delay: sleep_calls.append(delay))
+    def sleep(delay):
+        clock["sleeps"].append(delay)
+        clock["now"] += delay
 
-    assert wait_until(lambda: False, timeout=0.5, interval=0.1) is False
-    assert sleep_calls == [0.1, 0.1]
+    monkeypatch.setattr(time, "monotonic", lambda: clock["now"])
+    monkeypatch.setattr(time, "time", lambda: clock["now"])
+    monkeypatch.setattr(time, "sleep", sleep)
+    return clock
 
 
-def test_wait_until_checks_condition_after_timeout(monkeypatch):
-    times = iter([0, 1])
+def test_wait_until_returns_false_after_timeout(polling_clock):
+    assert wait_until(lambda: False, timeout=0.5, interval=0.25) is False
+    assert polling_clock["sleeps"] == [0.25, 0.25]
+
+
+def test_wait_until_checks_condition_after_timeout(polling_clock):
     calls = []
-
-    monkeypatch.setattr(time, "time", lambda: next(times))
 
     def condition():
         calls.append(1)
-        return len(calls) == 1
+        return polling_clock["now"] >= 100.5
 
-    assert wait_until(condition, timeout=0.5, interval=0.1) is True
-    assert len(calls) == 1
+    assert wait_until(condition, timeout=0.5, interval=0.25) is True
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("interval", [0.75, 10.0])
+def test_wait_until_caps_sleep_at_remaining_timeout(polling_clock, interval):
+    assert wait_until(lambda: False, timeout=1, interval=interval) is False
+    assert polling_clock["now"] == 101.0
+    assert sum(polling_clock["sleeps"]) == 1.0
+
+
+def test_wait_until_accounts_for_condition_runtime(polling_clock):
+    def condition():
+        polling_clock["now"] += 0.75
+        return False
+
+    assert wait_until(condition, timeout=1, interval=0.5) is False
+    assert polling_clock["sleeps"] == [0.25]
+
+
+def test_wait_until_does_not_sleep_after_slow_condition(polling_clock):
+    def condition():
+        polling_clock["now"] += 2
+        return False
+
+    assert wait_until(condition, timeout=1, interval=0.5) is False
+    assert polling_clock["sleeps"] == []
+
+
+def test_wait_until_ignores_wall_clock(monkeypatch, polling_clock):
+    def wall_clock():
+        raise AssertionError("Polling must not depend on wall-clock adjustments")
+
+    monkeypatch.setattr(time, "time", wall_clock)
+    assert wait_until(lambda: False, timeout=1, interval=0.5) is False
+    assert polling_clock["now"] == 101.0
+
+
+@pytest.mark.parametrize("ready", [False, True])
+def test_wait_until_zero_timeout_checks_once_without_sleep(polling_clock, ready):
+    calls = []
+
+    def condition():
+        calls.append(1)
+        return ready
+
+    assert wait_until(condition, timeout=0) is ready
+    assert calls == [1]
+    assert polling_clock["sleeps"] == []
 
 
 @pytest.mark.parametrize("runner", [run_py_file, run_py_file_safe])
