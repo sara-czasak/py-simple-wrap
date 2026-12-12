@@ -60,6 +60,38 @@ def test_find_duplicates(items, expected):
 
 
 @pytest.mark.parametrize(
+    "items, expected",
+    [
+        ([[1], [2], [2], [1]], [[1], [2]]),
+        ([{"id": 1}, {"id": 2}, {"id": 1}], [{"id": 1}]),
+        ([1, [1], "a", [1], 1], [1, [1]]),
+        ([{1}, frozenset({1}), {2}], [{1}]),
+        ([frozenset({1}), {1}, {2}], [frozenset({1})]),
+        ([[], [], []], [[]]),
+        ([[1], {"id": 1}, {2}], []),
+    ],
+)
+def test_find_duplicates_supports_unhashable_values(items, expected):
+    from copy import deepcopy
+
+    original = deepcopy(items)
+    assert find_duplicates(items) == expected
+    assert items == original
+
+
+def test_find_duplicates_retains_first_equal_objects():
+    first = {"id": [1]}
+    second = {"id": [2]}
+    items = [first, second, {"id": [2]}, {"id": [1]}]
+
+    result = find_duplicates(items)
+
+    assert len(result) == 2
+    assert result[0] is first
+    assert result[1] is second
+
+
+@pytest.mark.parametrize(
     "items, size, expected",
     [
         ([1, 2, 3, 4, 5], 2, [[1, 2], [3, 4], [5]]),
