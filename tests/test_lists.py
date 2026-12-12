@@ -150,6 +150,27 @@ def test_most_common_item_rejects_empty_list():
 
 
 @pytest.mark.parametrize(
+    "items, expected_index",
+    [
+        ([[1], [2], [2]], 1),
+        ([{"id": 1}, {"id": 2}, {"id": 1}], 0),
+        ([1, [1], [1], 1], 0),
+        ([[1], 1, 1, [1]], 0),
+        ([{1}, frozenset({1}), {2}], 0),
+        ([frozenset({1}), {1}, {2}], 0),
+        ([[], [], []], 0),
+        ([[1], [2], [2], [1]], 0),
+    ],
+)
+def test_most_common_item_supports_unhashable_values(items, expected_index):
+    from copy import deepcopy
+
+    original = deepcopy(items)
+    assert most_common_item(items) is items[expected_index]
+    assert items == original
+
+
+@pytest.mark.parametrize(
     "items, steps, expected",
     [
         ([1, 2, 3], 1, [3, 1, 2]),

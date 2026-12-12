@@ -170,6 +170,10 @@ def most_common_item(items: list) -> object:
     """
     Returns the item that appears most often in a list.
 
+    Supports unhashable values such as lists and dictionaries. Equal values
+    are counted together, and the original first matching item is returned.
+    The input is not modified.
+
     Args:
         items (list): List to examine.
 
@@ -200,7 +204,10 @@ def most_common_item(items: list) -> object:
 
     from collections import Counter
 
-    counts = Counter(items)
+    try:
+        counts = Counter(items)
+    except TypeError:
+        return max(items, key=items.count)
     return max(counts, key=counts.get)
 
 
