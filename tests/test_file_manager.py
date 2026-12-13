@@ -194,6 +194,54 @@ class TestRemoveFile:
 class TestRenameFile:
     """Tests for rename_file function."""
 
+    @pytest.mark.parametrize("target_kind", ["missing", "file", "directory", "self"])
+    def test_preserves_destination_symlink(self, tmp_path, target_kind):
+        source = tmp_path / "source.txt"
+        source.write_text("source content", encoding="utf-8")
+        destination = tmp_path / "link.txt"
+        target = tmp_path / "target.txt"
+        if target_kind == "file":
+            target.write_text("target content", encoding="utf-8")
+        elif target_kind == "directory":
+            target.mkdir()
+        elif target_kind == "self":
+            target = destination
+        try:
+            destination.symlink_to(
+                target, target_is_directory=target_kind == "directory"
+            )
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                pytest.skip("Creating symbolic links requires a Windows privilege")
+            raise
+
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            rename_file(str(source), str(destination))
+
+        assert source.read_text(encoding="utf-8") == "source content"
+        assert destination.is_symlink()
+        assert destination.readlink() == target
+        if target_kind == "file":
+            assert target.read_text(encoding="utf-8") == "target content"
+        elif target_kind == "directory":
+            assert target.is_dir()
+            assert list(target.iterdir()) == []
+        elif target_kind == "missing":
+            assert not target.exists()
+
+    def test_rejects_existing_directory(self, tmp_path):
+        source = tmp_path / "source.txt"
+        source.write_text("source content", encoding="utf-8")
+        destination = tmp_path / "directory.txt"
+        destination.mkdir()
+
+        with pytest.raises(EasyFileManagerError, match="already exists"):
+            rename_file(str(source), str(destination))
+
+        assert source.read_text(encoding="utf-8") == "source content"
+        assert destination.is_dir()
+        assert list(destination.iterdir()) == []
+
     def test_rename_existing_file(self, tmp_workdir):
         """Should rename an existing file."""
         make_blank_file("original", "txt")
