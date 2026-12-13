@@ -618,6 +618,66 @@ class TestCountCsvRows:
 
 
 class TestFilterCsvRows:
+    @pytest.mark.parametrize("first_row", ["Alice", ""])
+    @pytest.mark.parametrize("return_dict", [True, False])
+    @pytest.mark.parametrize("delimiter", [",", ";"])
+    def test_uses_header_after_incomplete_first_row(
+        self, tmp_path, first_row, return_dict, delimiter
+    ):
+        path = tmp_path / "people.csv"
+        content = f"Name{delimiter}Age\n{first_row}\nBob{delimiter}31\n"
+        path.write_bytes(content.encode("utf-8-sig"))
+        original = path.read_bytes()
+
+        result = filter_csv_rows(
+            str(path), "Age", "31", return_dict=return_dict, delimiter=delimiter
+        )
+
+        assert result == (
+            [{"Name": "Bob", "Age": "31"}] if return_dict else [["Bob", "31"]]
+        )
+        assert path.read_bytes() == original
+
+    @pytest.mark.parametrize("return_dict", [True, False])
+    def test_matching_short_rows_preserve_available_fields(self, tmp_path, return_dict):
+        path = tmp_path / "people.csv"
+        path.write_text("Name,Age\nAlice,24\nAlice\n", encoding="utf-8")
+
+        result = filter_csv_rows(str(path), "Name", "Alice", return_dict=return_dict)
+
+        assert result == (
+            [{"Name": "Alice", "Age": "24"}, {"Name": "Alice"}]
+            if return_dict
+            else [["Alice", "24"], ["Alice", ""]]
+        )
+
+    def test_list_output_keeps_columns_missing_from_first_row(self, tmp_path):
+        path = tmp_path / "people.csv"
+        path.write_text("Name,Age\nAlice\nBob,31\n", encoding="utf-8")
+
+        assert filter_csv_rows(str(path), "Name", "Bob", return_dict=False) == [
+            ["Bob", "31"]
+        ]
+
+    def test_missing_filter_cell_does_not_match_empty_string(self, tmp_path):
+        path = tmp_path / "people.csv"
+        path.write_text("Name,Age\nAlice\nBob,\n", encoding="utf-8")
+
+        assert filter_csv_rows(str(path), "Age", "") == [{"Name": "Bob", "Age": ""}]
+
+    @pytest.mark.parametrize("return_dict", [True, False])
+    def test_duplicate_headers_and_extra_fields_keep_existing_behavior(
+        self, tmp_path, return_dict
+    ):
+        path = tmp_path / "people.csv"
+        path.write_text("Name,Age,Name\nold,31,Bob,extra\n", encoding="utf-8")
+
+        result = filter_csv_rows(str(path), "Name", "Bob", return_dict=return_dict)
+
+        assert result == (
+            [{"Name": "Bob", "Age": "31"}] if return_dict else [["Bob", "31"]]
+        )
+
     def test_filter_dicts(self, tmp_path):
         csv_file = tmp_path / "people.csv"
         write_people_csv(csv_file)
