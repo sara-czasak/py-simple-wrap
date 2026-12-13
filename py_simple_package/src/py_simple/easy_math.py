@@ -470,6 +470,8 @@ def is_abundant_number(n: int) -> bool:
     (excluding the number itself) is greater than the number.
     For example, 12 is abundant because 1 + 2 + 3 + 4 + 6 = 16 > 12.
 
+    Uses divisor pairs to check candidates only up to the square root of n.
+
     Args:
         n (int): Positive integer to check.
 
@@ -497,7 +499,7 @@ def is_abundant_number(n: int) -> bool:
     if not isinstance(n, int) or n < 1:
         raise ValueError("'n' must be a positive integer.")
 
-    proper_divisors_sum = sum(i for i in range(1, n // 2 + 1) if n % i == 0)
+    proper_divisors_sum = sum(divisors(n)[:-1])
     return proper_divisors_sum > n
 
 

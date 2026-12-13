@@ -290,6 +290,29 @@ def test_is_abundant_number(n, expected):
     assert is_abundant_number(n) is expected
 
 
+@pytest.mark.parametrize(
+    "n, expected",
+    [
+        (6, False),  # Perfect numbers must not count themselves as divisors.
+        (28, False),
+        (16, False),  # The square-root divisor is counted only once.
+        (36, True),
+        (945, True),  # Odd numbers can also be abundant.
+        (1_000_000, True),
+        (33_550_336, False),  # A larger perfect number.
+        (2_147_483_647, False),  # A larger prime.
+    ],
+)
+def test_is_abundant_number_divisor_pairs(n, expected):
+    assert is_abundant_number(n) is expected
+
+
+def test_is_abundant_number_matches_direct_definition():
+    for n in range(1, 301):
+        proper_divisors_sum = sum(i for i in range(1, n) if n % i == 0)
+        assert is_abundant_number(n) is (proper_divisors_sum > n), n
+
+
 @pytest.mark.parametrize("n", [0, -1, -12, 12.5, "12"])
 def test_is_abundant_number_rejects_invalid_input(n):
     with pytest.raises(ValueError):
