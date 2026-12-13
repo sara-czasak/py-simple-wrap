@@ -39,9 +39,8 @@ def generate_password(
 ) -> str:
     """
     Generates a randomized password of a given length in one call,
-    handling the character-pool selection, shuffling, and
-    repeated-character checks every password generator needs, instead
-    of writing that logic by hand each time.
+    shuffling the character categories and choosing each character while
+    excluding the preceding one. Generation does not retry whole passwords.
 
     Args:
         pass_length (int, optional): Total number of characters in the
@@ -60,6 +59,11 @@ def generate_password(
             each other. The number of lowercase letters is calculated
             as `pass_length - (uppercase_chars + digit_chars + special_chars)`.
 
+    Raises:
+        EasyGeneratorError: If the length is not a positive integer, a category
+            count is not a non-negative integer, or category counts exceed
+            the length. Booleans are not accepted as counts.
+
     Example:
         === "The Py_simple Way"
             ```python
@@ -70,50 +74,54 @@ def generate_password(
 
         === "The Traditional Way"
             ```python
-            import string
             import random
+            import secrets
+            import string
 
-            length = 16
-            uppercase_chars = 3
-            digit_chars = 3
-            special_chars = 3
-            lowercase_chars = length - (uppercase_chars + digit_chars + special_chars)
-
-            chars = (
-                [random.choice(string.ascii_lowercase) for _ in range(lowercase_chars)]
-                + [random.choice(string.ascii_uppercase) for _ in range(uppercase_chars)]
-                + [random.choice(string.digits) for _ in range(digit_chars)]
-                + [random.choice(string.punctuation) for _ in range(special_chars)]
+            pools = (
+                [string.ascii_lowercase] * 7
+                + [string.ascii_uppercase] * 3
+                + [string.digits] * 3
+                + [string.punctuation] * 3
             )
-            random.shuffle(chars)
-            password = ''.join(chars)
+            random.SystemRandom().shuffle(pools)
+            characters = []
+            for pool in pools:
+                available = pool.replace(characters[-1], "") if characters else pool
+                characters.append(secrets.choice(available))
+            password = "".join(characters)
             ```
     """
-    lowercase_chars = pass_length - (special_chars + digit_chars + uppercase_chars)
-    lower_chars = [
-        secrets.choice(string.ascii_lowercase) for _ in range(lowercase_chars)
-    ]
-    upper_chars = [
-        secrets.choice(string.ascii_uppercase) for _ in range(uppercase_chars)
-    ]
-    digit_chars = [secrets.choice(string.digits) for _ in range(digit_chars)]
-    special_chars = [secrets.choice(string.punctuation) for _ in range(special_chars)]
+    counts = {
+        "pass_length": pass_length,
+        "uppercase_chars": uppercase_chars,
+        "digit_chars": digit_chars,
+        "special_chars": special_chars,
+    }
+    for name, count in counts.items():
+        minimum = 1 if name == "pass_length" else 0
+        if isinstance(count, bool) or not isinstance(count, int) or count < minimum:
+            raise EasyGeneratorError(
+                f"{name} must be an integer of at least {minimum}."
+            )
+    lowercase_chars = pass_length - (uppercase_chars + digit_chars + special_chars)
+    if lowercase_chars < 0:
+        raise EasyGeneratorError("Character counts must not exceed pass_length.")
 
-    pass_chars = [i for i in lower_chars + upper_chars + digit_chars + special_chars]
-
-    all_clear = False
-    while not all_clear:
-        last_char = None
-        random.shuffle(pass_chars)
-        for char in pass_chars:
-            if char == last_char:
-                all_clear = False
-                break
-            else:
-                last_char = char
-            all_clear = True
-
-    return "".join(pass_chars)
+    pools = (
+        [string.ascii_lowercase] * lowercase_chars
+        + [string.ascii_uppercase] * uppercase_chars
+        + [string.digits] * digit_chars
+        + [string.punctuation] * special_chars
+    )
+    random.SystemRandom().shuffle(pools)
+    characters = []
+    for pool in pools:
+        # Each pool has multiple choices, so excluding the previous character
+        # always leaves a valid choice without retrying an impossible shuffle.
+        available = pool.replace(characters[-1], "") if characters else pool
+        characters.append(secrets.choice(available))
+    return "".join(characters)
 
 
 def generate_slug(text: str) -> str:
