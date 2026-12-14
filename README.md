@@ -156,7 +156,7 @@ py-simple-wrap is a beginner-friendly Python toolbox — simple, intuitive funct
 
 ### 🐍 Python Compatibility
 
-**py-simple-wrap v0.9.0+ requires Python 3.11.5 or newer.**
+**py-simple-wrap v0.10.0+ requires Python 3.11.5 or newer.**
 
 Supported versions: **Python 3.11.5+, 3.12, 3.13, and 3.14.**
 
