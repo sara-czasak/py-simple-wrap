@@ -240,9 +240,17 @@ def rename_file(old_name: str, new_name: str):
     """
     Rename file in the current working directory.
 
+    Rejects an existing destination, including directories and symbolic
+    links whose targets are missing. The existence check is not atomic
+    with the rename; concurrent changes to the destination are not guarded.
+
     Args:
         old_name (str): Current filename.
         new_name (str): New filename.
+
+    Raises:
+        EasyFileManagerError: If an extension is unsupported, the source
+            is not a file, or the destination already exists.
 
     Example:
         === "The Py_simple Way"
@@ -257,7 +265,7 @@ def rename_file(old_name: str, new_name: str):
             import os
 
             old_name, new_name = "old_name.txt", "new_name.txt"
-            if os.path.isfile(old_name) and not os.path.isfile(new_name):
+            if os.path.isfile(old_name) and not os.path.lexists(new_name):
                 os.rename(old_name, new_name)
             ```
     """
@@ -265,7 +273,7 @@ def rename_file(old_name: str, new_name: str):
     ext_new = _get_extension(new_name)
     if _is_valid_extension(ext_old) and _is_valid_extension(ext_new):
         if is_file_there(old_name):
-            if not is_file_there(new_name):
+            if not os.path.lexists(new_name):
                 os.rename(old_name, new_name)
             else:
                 raise EasyFileManagerError(
