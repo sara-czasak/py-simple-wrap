@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.10.0] - YYYY-MM-DD
+## [0.10.0] - 2026-12-14
 
 ### Breaking Changes
 - Increased the minimum supported Python version from `3.11` to `3.11.5` to accommodate updated dependency requirements.
