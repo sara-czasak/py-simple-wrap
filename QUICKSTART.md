@@ -18,15 +18,15 @@ pip install py-simple-wrap
 
 This installs the lightweight core — most modules (`easy_math`, `easy_strings`, `easy_validator`, and 15 others) work right away with nothing else to install. A few need extra packages:
 
-| Extra | Unlocks |
-|---|---|
-| `[ai]` | `easy_ai` |
-| `[game]` | `easy_game` |
-| `[viz]` | `easy_data_visualization` |
+| Extra      | Unlocks                                                  |
+|------------|----------------------------------------------------------|
+| `[ai]`     | `easy_ai`                                                |
+| `[game]`   | `easy_game`                                              |
+| `[viz]`    | `easy_data_visualization`                                |
 | `[images]` | `easy_images`, and `easy_generator`'s `generate_qr_code` |
-| `[web]` | `easy_web` |
-| `[config]` | `easy_config`'s `gh_workflow_config(at_root=False)` |
-| `[json]` | `easy_json`'s `flatten_json` |
+| `[web]`    | `easy_web`                                               |
+| `[config]` | `easy_config`'s `gh_workflow_config(at_root=False)`      |
+| `[json]`   | `easy_json`'s `flatten_json`                             |
 
 Install everything at once:
 
@@ -50,7 +50,7 @@ Every function is available directly from the top-level package — no need to d
 from py_simple import make_blank_file, miles_to_km, is_valid_email
  
 # Create a new file in one line
-make_blank_file("notes.txt")
+make_blank_file("notes", "txt")
  
 # Convert units without memorizing formulas
 distance_km = miles_to_km(26.2)
@@ -67,7 +67,7 @@ print(is_valid_email("hello@example.com"))  # True
 ```python
 from py_simple import make_blank_file, add_a_line, read_file_to_list
  
-make_blank_file("todo.txt")
+make_blank_file("todo", "txt")
 add_a_line("todo.txt", "Buy groceries")
 print(read_file_to_list("todo.txt"))
 ```
