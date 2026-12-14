@@ -439,6 +439,11 @@ def filter_csv_rows(
     """
     Filter rows where a specific column equals the given value.
 
+    Uses the file header to identify columns, even if the first data row
+    is blank or incomplete. Rows missing the filter column do not match.
+    Dictionary results omit missing cells; list results fill them with
+    empty strings in header order. Header-only files return an empty list.
+
     Args:
         filepath (str): Path to the CSV file.
         column (str): Column name to filter on.
@@ -451,7 +456,8 @@ def filter_csv_rows(
 
     Raises:
         FileNotFoundError: If filepath doesn't exist.
-        ValueError: If the column is not found.
+        ValueError: If the file is empty, or it has data rows but the
+            column is not in its header.
 
     Example:
         === "The Py_simple Way"
@@ -472,21 +478,22 @@ def filter_csv_rows(
             print(data)  # [{'Name': 'Alice', 'Age': '24'}]
             ```
     """
-    if not (
-        all_rows := read_csv_to_list(filepath, return_dict=True, delimiter=delimiter)
-    ):
+    rows = read_csv_to_list(filepath, return_dict=False, delimiter=delimiter)
+    if len(rows) == 1:
         return []
 
-    if column not in all_rows[0]:
+    headers = rows[0]
+    if column not in headers:
         raise ValueError(f"Column not found: {column}")
 
+    all_rows = [dict(zip(headers, row)) for row in rows[1:]]
     filtered = [row for row in all_rows if row.get(column) == value]
 
     if return_dict:
         return filtered
 
-    headers = list(all_rows[0].keys())
-    return [[row[h] for h in headers] for row in filtered]
+    headers = list(dict.fromkeys(headers))
+    return [[row.get(h, "") for h in headers] for row in filtered]
 
 
 def sort_csv_by_column(
