@@ -10,27 +10,27 @@
 
 `py-simple-wrap` is a young project and hasn't reached a stable `1.0` release yet, so there isn't a long history of versions to maintain in parallel. Only the **latest published release on PyPI** receives security fixes.
 
-| Version | Supported |
-|---|---|
-| Latest release on [PyPI](https://pypi.org/project/py-simple-wrap/#history) | ✅ |
-| Any older release | ❌ |
+| Version                                                                    | Supported |
+|----------------------------------------------------------------------------|-----------|
+| Latest release on [PyPI](https://pypi.org/project/py-simple-wrap/#history) | ✅        |
+| Any older release                                                          | ❌        |
 
 If you're on an older version, please upgrade to the latest release before reporting — there's a good chance it's already fixed.
 
 ## Supported Python Versions
 
-Starting with **v0.9.0**, `py-simple-wrap` requires **Python 3.11 or newer**.
+Starting with **v0.10.0**, `py-simple-wrap` requires **Python 3.11.5 or newer**.
 
 **Python 3.10 support has been discontinued due to security vulnerabilities affecting Pillow**, a dependency used by the library's image utilities.
 
 The project currently supports:
 
-- Python 3.11
+- Python 3.11.5+
 - Python 3.12
 - Python 3.13
 - Python 3.14
 
-Users running Python 3.10 should upgrade to Python 3.11 or newer to receive future updates and security fixes.
+If you’re using a Python version below 3.11.5, upgrade before installing py-simple-wrap v0.10.0 or later.
 
 ## Reporting a Vulnerability
 

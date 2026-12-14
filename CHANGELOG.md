@@ -9,6 +9,56 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] - YYYY-MM-DD
+
+### Breaking Changes
+- Increased the minimum supported Python version from `3.11` to `3.11.5` to accommodate updated dependency requirements.
+- `run_delete` and `delete_all_from_table` now commit even when the connection stays open. This also commits any other pending changes on that connection.
+
+### Added
+- Added `decode_to_file`, `encode_urlsafe_text`, `decode_urlsafe_text`, and `encode_urlsafe_bytes` to `easy_base64`.
+- Added `average_bytes`, `is_larger`, and `is_smaller` to `easy_bytes`.
+- Added `read_toml_file`, `load_env_file`, `get_nested`, and `create_env_example_file` to `easy_config`.
+- Added `read_file_chunked` to `easy_file_manager` for memory-efficient file reading.
+- Added `hash_files` and `hash_directory` to `easy_hash` for batch file hashing and directory checksum generation.
+- Added `read_first_log_lines` and `filter_log_lines` to `easy_logging`.
+- Added `remove_tax` and `calculate_compound_interest` to `easy_money`.
+- Added `remove_query_param`, `get_query_value`, `get_query_values`, `add_query_value`, `get_fragment`, and `set_fragment` to `easy_url`.
+- Expanded `easy_terminal` with `print_centered`, `print_rule`, `print_table`, `print_panel`, `prompt_choice`, and `prompt_password`.
+- Exported `run_with_default` through the public API.
+- Added new project-based tutorials covering web scraping, financial calculations, file integrity, SQLite exports, password validation, game development, and other practical Python applications.
+- Expanded the Contributor Hub with guides covering asynchronous testing, mocking, optional dependencies, parametrized tests, numeric accuracy, terminal testing, time-dependent functions, type hints, and CI troubleshooting.
+- Added `llms.txt` to improve documentation accessibility for AI tools.
+
+### Changed
+- Extended `flatten_list` with configurable flattening depth.
+- Improved the performance of statistical mode calculations and abundant-number detection.
+- Updated GitHub Actions workflows and dependency versions.
+- Expanded and improved module tutorials, API documentation, and contributor resources.
+
+### Fixed
+- Fixed `easy_url` query parameter handling to preserve repeated values, blank values, parameter ordering, and untouched query encoding when removing parameters.
+- Improved URL validation and handling of invalid ports.
+- Fixed intermediate numerical overflow in mean, median, average, midpoint, and distance calculations.
+- Improved triangular-number detection using exact integer arithmetic.
+- Fixed inconsistent fluid-ounce conversion factors in `easy_converter`.
+- Fixed `easy_lists` handling of unhashable values when removing duplicates, detecting duplicates, and finding the most common item.
+- Fixed `easy_file_manager` operations to prevent accidental overwriting when creating, copying, or renaming files.
+- Fixed text-file appending to preserve line boundaries.
+- Fixed ZIP extraction to return the actual extracted member path and prevented output archive aliases from being included when zipping folders.
+- Fixed CSV handling of UTF-8 byte-order marks and filtering of incomplete rows.
+- Fixed JSON pretty-print serialization error handling.
+- Fixed successful SQL delete operations not being committed.
+- Fixed password generation to guarantee termination.
+- Fixed password validation at the minimum supported password length.
+- Fixed JPEG conversion of grayscale images containing alpha channels.
+- Fixed hexadecimal color validation accepting repeated hash prefixes.
+- Fixed negative byte quantities being accepted when floating-point underflow occurred.
+- Updated `wait_until` to use a monotonic clock and limit each sleep to the remaining timeout. A slow condition can still run past the deadline.
+- Improved email extraction to support domains containing multiple subdomains.
+- Expanded regression test coverage across multiple modules.
+- Fixed documentation formatting, examples, and navigation issues.
+
 ## [0.9.0] - 2026-10-26
 
 ### Breaking Changes
