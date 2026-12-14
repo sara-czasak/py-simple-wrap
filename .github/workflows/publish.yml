@@ -37,9 +37,18 @@ jobs:
           else
             echo "should_publish=false" >> "$GITHUB_OUTPUT"
           fi
+          
+    
+
+  release-tests:
+    needs: check-version
+    if: needs.check-version.outputs.should_publish == 'true'
+    uses: ./.github/workflows/tests.yml
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   build:
-    needs: check-version
+    needs: [ check-version, release-tests ]
     if: needs.check-version.outputs.should_publish == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -93,4 +102,4 @@ jobs:
             echo "Tag $tag already exists — skipping."
             exit 0
           fi
-          gh release create "$tag" --title "$tag" --generate-notes --target main
+                    gh release create "$tag" --title "$tag" --generate-notes --target "$GITHUB_SHA"
