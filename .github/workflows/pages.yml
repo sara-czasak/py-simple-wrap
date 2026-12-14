@@ -87,6 +87,9 @@ jobs:
       - name: Add landing page
         run: cp landing/index.html site-build/index.html
 
+      - name: Add llms.txt
+        run: cp llms.txt site-build/llms.txt
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

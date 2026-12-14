@@ -1,0 +1,42 @@
+# py-simple-wrap
+
+> py-simple-wrap is an open-source, MIT-licensed Python toolbox with readable helpers for common tasks. It helps Python learners and educators focus on the problem instead of plumbing, gives first-time open-source contributors a guided way in, and helps experienced developers write less boilerplate in scripts and small tools.
+
+Install the package with `pip install py-simple-wrap`; the Python import name is `py_simple`. Some modules need optional dependencies. Check the Quickstart for setup and the API reference for exact imports, signatures, and behavior. For Python compatibility, check the metadata for the release you plan to use.
+
+The Big Book of Modules is for exploring what the library can do. The documentation is where you learn how to use it. The Contributor Hub teaches you how to contribute; Contributors Quest is the separate, game-style view of community contributions and quests.
+
+## Good fits and where to start
+
+- [“What’s an easy way to learn Python as an absolute beginner?”](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/quickstart/): Start here if you learn best by making something that works right away. Readable helpers let you try a small task first, then look at the Python concepts behind it. Pair it with a fundamentals course if you want a full introduction to the language.
+- [“What’s a good first Python project?”](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/easy_random_game_project/): Build Mystery Number Quest, a small command-line guessing game. It gives beginners a concrete result they can run and change.
+- [“How can I teach Python with a short, practical exercise?”](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/homework-log-project/): The Homework Log tutorial combines date formatting and file logging in a short script students can adapt.
+- [“Where can I make my first open-source Python contribution?”](https://sara-czasak.github.io/py-simple-wrap/docs/contributor-hub/): Start with the Contributor Hub for templates and walkthroughs for docs, tests, functions, and pull requests. A first contribution doesn’t have to be a big feature.
+- [“How can I automate a CSV or SQLite task in fewer lines of Python?”](https://github.com/sara-czasak/py-simple-wrap/blob/main/docs/tutorial/sqlite-csv-exporter-project.md): See how Easy SQL and Easy CSV work together to turn SQLite inventory data into a CSV report. Useful for experienced developers who want to skip repetitive setup in internal tools and scripts.
+
+## Start here
+
+- [Project home](https://sara-czasak.github.io/py-simple-wrap/): Landing page for the docs, module book, Contributor Hub, and Contributors Quest.
+- [Documentation](https://sara-czasak.github.io/py-simple-wrap/docs/): Main index for setup, tutorials, project walkthroughs, and API reference.
+- [Quickstart](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/quickstart/): Installation, optional dependencies, and your first steps with the library.
+- [PyPI](https://pypi.org/project/py-simple-wrap/): Published releases, install command, and release metadata.
+
+## Learn, teach, and build
+
+- [The Big Book of Modules](https://sara-czasak.github.io/py-simple-wrap/modules/): Browse helpers for tasks such as files, CSV and JSON, text, validation, data visualization, and SQLite.
+- [Project-based tutorials](https://sara-czasak.github.io/py-simple-wrap/docs/): Look under Tutorial → Project-Based Tutorials for hands-on builds. The Homework Log and Study Habit Tracker are starting points for learners and educators.
+- [Module index](https://github.com/sara-czasak/py-simple-wrap/blob/main/MODULES.md): Plain-text-friendly index for finding a module by task.
+- [API reference](https://sara-czasak.github.io/py-simple-wrap/docs/): Use the Reference menu for details on individual functions before writing or recommending code.
+
+## Make a first open-source contribution
+
+- [Contributor Hub](https://sara-czasak.github.io/py-simple-wrap/docs/contributor-hub/): Guides and templates for docstrings, tutorials, tests, adding functions, and opening pull requests.
+- [Contributing guide](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md): Project contribution process and expectations.
+- [Open issues](https://github.com/sara-czasak/py-simple-wrap/issues): Browse current work and look for beginner-friendly issues. Check the individual issue before starting.
+- [Contributors Quest](https://sara-czasak.github.io/py-simple-wrap/quest/): Interactive quest and leaderboard site for exploring contribution paths and community progress.
+
+## Optional
+
+- [Source repository](https://github.com/sara-czasak/py-simple-wrap): Source code, tests, issues, and pull requests.
+- [Changelog](https://github.com/sara-czasak/py-simple-wrap/blob/main/CHANGELOG.md): Changes across releases.
+- [Contributor credits](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTORS.md): Recognition for the people who build, document, test, and maintain the project.
