@@ -9,11 +9,11 @@
 
 <div align="center" markdown="1">
 <img src="https://raw.githubusercontent.com/sara-czasak/py-simple-wrap/main/docs/assets/logo.jpg" alt="py-simple-wrap logo" width="150" height="150" style="border-radius: 50%; object-fit: cover;">
- 
+
 <h1 id="py-simple-wrap" style="margin-top: 0;">py-simple-wrap</h1>
 
 **Making Python feel like plain English.**
- 
+
 [![PyPI](https://img.shields.io/pypi/v/py-simple-wrap?style=flat-square&logo=pypi&logoColor=white&color=3775A9)](https://pypi.org/project/py-simple-wrap/)
 [![Tests](https://img.shields.io/github/actions/workflow/status/sara-czasak/py-simple-wrap/tests.yml?style=flat-square&logo=github&label=tests)](https://github.com/sara-czasak/py-simple-wrap/actions/workflows/tests.yml)
 [![Security: SkillsLLM](https://skillsllm.com/security-check/badge.svg?owner=sara-czasak&repo=py-simple-wrap)](https://skillsllm.com/security-check/ClrqG49aEoiZ)
@@ -21,41 +21,85 @@
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/py-simple-wrap?period=total&units=NONE&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/py-simple-wrap)
 [![License](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](https://github.com/sara-czasak/py-simple-wrap/blob/main/LICENSE.md)
 [![Discord](https://img.shields.io/discord/1533803449895092245?style=flat-square&logo=discord&logoColor=white&label=discord&color=5865F2)](https://discord.gg/f9PUGNaVZ)
- 
-</div>
-<br>
-py-simple-wrap is a beginner-friendly Python toolbox — simple, intuitive functions for common tasks, so you can build something fun before the syntax gets in the way.
- 
-<div align="center" markdown="1">
-<br>
-
-## Modules at a glance
-
-|                                                                                                                                                            |                                                                                                                                                                 |                                                                                                                                                           |                                                                                                                                                     |                                                                                                                                                           |                                                                                                                                                        |                                                                                                                                                                 |                                                                                                                                                                 |                                                                                                                                                              |                                                                                                                                                                          |
-|:-----------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [📂 ![Files](https://img.shields.io/badge/Files-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_file_manager/) | [🕰️ ![Dates](https://img.shields.io/badge/Dates-E0692A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_date_formatter/)    | [🔢 ![Numbers](https://img.shields.io/badge/Numbers-C98C1B?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_numbers/) | [📋 ![Lists](https://img.shields.io/badge/Lists-2FA84F?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_lists/) | [🔤 ![Strings](https://img.shields.io/badge/Strings-2FA84F?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_strings/) | [✂️ ![Text](https://img.shields.io/badge/Text-2FA84F?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_text/)       | [🔄 ![Converter](https://img.shields.io/badge/Converter-C98C1B?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_converter/) | [✅ ![Validator](https://img.shields.io/badge/Validator-2FA84F?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_validator/) | [🌐 ![Web](https://img.shields.io/badge/Web-9B59D0?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_web/)                | [🎨 ![Colors](https://img.shields.io/badge/Colors-9B59D0?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_colors/)                   |
-| [🔄 ![Flow](https://img.shields.io/badge/Flow-E0692A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_flow/)           | [📄 ![JSON](https://img.shields.io/badge/JSON-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_json/)                | [🔍 ![Regex](https://img.shields.io/badge/Regex-2FA84F?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_regex/)       | [⚡ ![Async](https://img.shields.io/badge/Async-E0692A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_async/) | [🔑 ![Dict](https://img.shields.io/badge/Dict-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_dict/)          | [🖼️ ![Images](https://img.shields.io/badge/Images-9B59D0?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_images/) | [🧮 ![Math](https://img.shields.io/badge/Math-C98C1B?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_math/)                | [📊 ![Stats](https://img.shields.io/badge/Stats-C98C1B?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_stats/)             | [📑 ![CSV](https://img.shields.io/badge/CSV-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_csv/)                | [📈 ![Data viz](https://img.shields.io/badge/Data%20viz-9B59D0?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_data_visualization/) |
-| [🎮 ![Game](https://img.shields.io/badge/Game-E0507A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_game/)           | [🎲 ![Generator](https://img.shields.io/badge/Generator-E0507A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_generator/) | [🗜️ ![Archive](https://img.shields.io/badge/Archive-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_archive/) | [❔ ![SQL](https://img.shields.io/badge/SQL-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_sql/)       | [🔀 ![Random](https://img.shields.io/badge/Random-E0507A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_random/)    | [⚙️ ![Config](https://img.shields.io/badge/Config-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_config/) | [🤖 ![AI](https://img.shields.io/badge/AI-A0522D?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_ai/)                      | [🪵 ![Logging](https://img.shields.io/badge/Logging-E0692A?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_logging/)       | [🖥️ ![Terminal](https://img.shields.io/badge/Terminal-9B59D0?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_terminal/) | [🔤 ![Base64](https://img.shields.io/badge/Base64-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_base64/)                   |
-| [📦 ![Bytes](https://img.shields.io/badge/Bytes-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_bytes/)        | [🔗 ![URL](https://img.shields.io/badge/URL-9B59D0?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_url/)                   | [💵 ![Money](https://img.shields.io/badge/Money-C98C1B?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_money/)       | [#️⃣ ![Hash](https://img.shields.io/badge/Hash-4C8BF5?style=flat-square)](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_hash/)     |                                                                                                                                                           |                                                                                                                                                        |                                                                                                                                                                 |                                                                                                                                                                 |                                                                                                                                                              |                                                                                                                                                                          |
-
-### Legend:
-
-|                 |                      |                   |                        |                  |                     |       |
-|-----------------|----------------------|-------------------|------------------------|------------------|---------------------|-------|
-| 🟦 Files & data | 🟩 Text & validation | 🟨 Numbers & math | 🟧 Time & control flow | 🟪 Web & visuals | 🟥 Fun & generators | 🟫 AI |
-
-## Documentation
-
-### [**HOME PAGE**](https://sara-czasak.github.io/py-simple-wrap/index)
-
-| <div style="width:200px">📦 **[Module reference](https://sara-czasak.github.io/py-simple-wrap/modules/)**</div>                | <div style="width:200px">📃 **[Docs](https://sara-czasak.github.io/py-simple-wrap/docs/)**</div>                       | <div style="width:200px">🤝 **[Contributor hub](https://sara-czasak.github.io/py-simple-wrap/docs/contributor-hub/)**</div>                                                                                                 | <div style="width:200px">🗺️ **[Contributors quest](https://sara-czasak.github.io/py-simple-wrap/quest/)**</div>                                                                                                                                  |
-|:-------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| More detailed overview of all modules, links to documentation and tutorials, in other words everything you need to get started | Here you will find everything you need! From references through module tutorials all the way to contributor tutorials! | templates for contributors. This project is meant to help everyone learn and grow, including beginner contributors. The goal is to try to help everyone succeed on there journey with py-simple-wrap and python as a whole. | This is a gamified hub for contributors. You can participate in challenges, earn achievements, join a guild (or two). Search through open issues faster and check your progress in the leaderboard. This is meant to make contributing more fun! |
- 
 
 </div>
 
----
+py-simple-wrap gives everyday Python tasks names that read like what you want to do. Read a CSV, clean up text, validate input, or work with files without writing the same setup code every time.
+
+**[Quickstart](https://github.com/sara-czasak/py-simple-wrap/blob/main/QUICKSTART.md) · [Docs](https://sara-czasak.github.io/py-simple-wrap/docs/) · [Module Book](https://sara-czasak.github.io/py-simple-wrap/modules/) · [Contribute](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md)**
+
+## ⚡ Try it
+
+**Requires Python 3.11.5 or newer as of v0.10.0.** The core installs without third-party dependencies.
+
+```bash
+pip install py-simple-wrap
+```
+
+The package is called `py-simple-wrap` on PyPI. In Python, import it as `py_simple`.
+
+**Merge two monthly CSV exports into one file.** For example, put `january.csv` and `february.csv` in the same folder, both with a `Name,Hours` header and a few data rows.
+
+**With py-simple-wrap:**
+
+```python
+from py_simple import merge_csv_files
+
+merge_csv_files(["january.csv", "february.csv"], "combined.csv")
+```
+
+**With Python's standard library** (for these inputs and a fresh output file):
+
+```python
+import csv
+
+with open("combined.csv", "x", newline="", encoding="utf-8") as output:
+    writer = csv.writer(output)
+    header = None
+    for filename in ("january.csv", "february.csv"):
+        with open(filename, newline="", encoding="utf-8-sig") as source:
+            reader = csv.reader(source, strict=True)
+            columns = next(reader, None)
+            if not columns:
+                raise ValueError(f"No header: {filename}")
+            if header is None:
+                header = columns
+                writer.writerow(header)
+            elif columns != header:
+                raise ValueError(f"Headers don't match: {filename}")
+            writer.writerows(reader)
+```
+
+Both versions write the header once and keep the rows in file order. The helper also stages the merge in a temporary file, so it only replaces `combined.csv` once all inputs have been read successfully.
+
+Some features, including web tools, image tools, and terminal formatting, need optional extras. For example, install the web tools with `pip install "py-simple-wrap[web]"`. See the [installation guide](https://github.com/sara-czasak/py-simple-wrap/blob/main/QUICKSTART.md#installation) for more examples or the [package metadata](https://github.com/sara-czasak/py-simple-wrap/blob/main/pyproject.toml) for the full list.
+
+## 🧩 Pick something to build
+
+- **New to Python?** Build a [number guessing game](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/easy_random_game_project/) you can run and change.
+- **Teaching Python?** Try the [Homework Log](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/homework-log-project/), a short exercise that combines dates and file logging.
+- **Automating real work?** Follow the [SQLite-to-CSV exporter](https://sara-czasak.github.io/py-simple-wrap/docs/tutorial/sqlite-csv-exporter-project/) to turn a database query into a shareable report.
+
+## 🛠️ Module Menu
+
+Browse by task below, explore the [Big Book of Modules](https://sara-czasak.github.io/py-simple-wrap/modules/), or open the [full module index](https://github.com/sara-czasak/py-simple-wrap/blob/main/MODULES.md) for docs and tutorials.
+
+- **Files and data:** [Files](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_file_manager/), [CSV](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_csv/), [JSON](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_json/), [SQL](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_sql/), [Dict](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_dict/), [Config](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_config/), [Archive](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_archive/), [Bytes](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_bytes/), [Base64](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_base64/)
+- **Text and validation:** [Strings](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_strings/), [Text](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_text/), [Lists](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_lists/), [Regex](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_regex/), [Validator](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_validator/), [Hash](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_hash/)
+- **Numbers and math:** [Numbers](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_numbers/), [Math](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_math/), [Stats](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_stats/), [Converter](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_converter/), [Money](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_money/)
+- **Time and control flow:** [Dates](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_date_formatter/), [Flow](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_flow/), [Async](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_async/), [Logging](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_logging/)
+- **Web and visuals:** [Web](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_web/), [URL](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_url/), [Images](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_images/), [Colors](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_colors/), [Data viz](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_data_visualization/), [Terminal](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_terminal/)
+- **Games and generators:** [Game](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_game/), [Random](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_random/), [Generator](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_generator/)
+- **AI:** [AI](https://sara-czasak.github.io/py-simple-wrap/docs/reference/easy_ai/)
+
+## 🤝 Make your first contribution
+
+A first PR can be a clearer example, a regression test, or a small helper. You don’t have to know the whole codebase to get started.
+
+- **[Contributor Hub](https://sara-czasak.github.io/py-simple-wrap/docs/contributor-hub/):** Walkthroughs and templates for docstrings, tutorials, tests, and PRs.
+- **[Open issues](https://github.com/sara-czasak/py-simple-wrap/issues):** Find a task you’d like to try. Start with the [contributing guide](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md) to see how the project works.
+- **[Contributors Quest](https://sara-czasak.github.io/py-simple-wrap/quest/):** Explore quests, achievements, and guilds.
+
 <div align="center" markdown="1">
 
 ## py-simple-wrap *collaborators*
@@ -152,90 +196,15 @@ py-simple-wrap is a beginner-friendly Python toolbox — simple, intuitive funct
 </table>
 
 </div>
-<br>
 
-### 🐍 Python Compatibility
+See the [full contributor roster](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTORS.md) for the people behind the code, docs, tests, and tooling.
 
-**py-simple-wrap v0.10.0+ requires Python 3.11.5 or newer.**
+## 💬 Get help or share what you build
 
-Supported versions: **Python 3.11.5+, 3.12, 3.13, and 3.14.**
+Need a hand? Start with [Support](https://github.com/sara-czasak/py-simple-wrap/blob/main/SUPPORT.md). If you’ve built something with py-simple-wrap, share it with **#py-simple-wrap**. And if one of the helpers saved you time, a GitHub star helps others find the project.
 
-⚠️ **Python 3.10 support has been discontinued** due to security vulnerabilities affecting Pillow, a dependency used by the image utilities. 
+Have an idea for what would make the project more useful? [Take the two-minute survey](https://docs.google.com/forms/d/e/1FAIpQLSd3P4QCW9s-4izQlklN6q7kDGMlrgYe1I19ae6lAee5Mjbs5A/viewform?usp=header).
 
-If you're using Python 3.10, please upgrade to a supported version before installing v0.9.0 or later.
+[Changelog](https://github.com/sara-czasak/py-simple-wrap/blob/main/CHANGELOG.md) · [Security](https://github.com/sara-czasak/py-simple-wrap/blob/main/SECURITY.md) · [Code of Conduct](https://github.com/sara-czasak/py-simple-wrap/blob/main/CODE_OF_CONDUCT.md) · [MIT License](https://github.com/sara-czasak/py-simple-wrap/blob/main/LICENSE.md)
 
-For more details, see our [Security Policy](https://github.com/sara-czasak/py-simple-wrap/blob/main/SECURITY.md).
-
-<br>
-
-```bash
-pip install py-simple-wrap
-```
-
-This installs the lightweight core; a few modules need extra packages — see [Installation](https://github.com/sara-czasak/py-simple-wrap/blob/main/QUICKSTART.md#installation) in the Quickstart for the full list.
- 
-```python
-from py_simple import make_blank_file, miles_to_km, is_valid_email
-
-make_blank_file("notes","txt")
-print(miles_to_km(26.2))  # 42.16...
-print(is_valid_email("hello@example.com"))  # True
-```
- 
-> Full walkthrough in [QUICKSTART.md](https://github.com/sara-czasak/py-simple-wrap/blob/main/QUICKSTART.md), or browse the **[documentation site](https://sara-czasak.github.io/py-simple-wrap/docs/)**.
- 
-<br>
-
-## 😰 → 😎 See the difference
- 
-**The traditional way**
-```python
-import requests
-from bs4 import BeautifulSoup
-
-try:
-    response = requests.get("https://github.com", timeout=10)
-    response.raise_for_status()
-    page = BeautifulSoup(response.content, "html.parser")
-    title = page.title.string
-except Exception as e:
-    print("The site is down or address is invalid.")
-```
- 
-**The py-simple-wrap way**
-
-> Needs the `[web]` extra: `pip install py-simple-wrap[web]`
-
-```python
-from py_simple import get_page_title
- 
-print(get_page_title("https://github.com"))
-```
- 
-<br>
-
-## 🧩 Project tutorials
-
-Want to see modules working together? Check out the [project-based tutorials](docs/tutorial/) — small, fun builds that combine 2+ modules into something you'd actually want to make.
-
-## 📣 Share what you build
-
-Made something with py-simple-wrap? Post about it and tag **#py-simple-wrap**. I'd love to see it!
-
-## ⭐ If py-simple-wrap made something easier for you
- 
-Consider giving it a **star** — it helps other beginners find it. And if there's a function you wish existed, **fork it** and add it; this project grew because other people did exactly that.
-
-## 📢 Got 2 minutes? Help shape what's next
-
-Whether you've used one function or ten, your feedback decides what
-gets built next. **[Take the 2-minute survey →](https://docs.google.com/forms/d/e/1FAIpQLSd3P4QCW9s-4izQlklN6q7kDGMlrgYe1I19ae6lAee5Mjbs5A/viewform?usp=header)**
-
-
-<div align="center" markdown="1">
-
-**[Contributing](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/sara-czasak/py-simple-wrap/blob/main/CHANGELOG.md) · [License](https://github.com/sara-czasak/py-simple-wrap/blob/main/LICENSE.md)**
- 
 <sub>Built for beginners, grown by 100+ contributors ✨</sub>
- 
-</div>
