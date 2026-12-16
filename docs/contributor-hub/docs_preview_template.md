@@ -24,7 +24,7 @@ Run these commands from the repository root:
     mkdocs serve
     ```
 
-Open `http://127.0.0.1:8000` in your browser. Whenever you save a `.md` file or a Python docstring in `py_simple_package/src/py_simple/`, the page reloads automatically. Press `Ctrl+C` in your terminal to stop the server.
+Open `http://127.0.0.1:8000` in your browser. Saving a `.md` file reloads the page; `mkdocs.yml` also watches `py_simple_package/src/py_simple/` so changes to Python docstrings trigger a reload. Press `Ctrl+C` in your terminal to stop the server.
 
 ## Run a strict build check before pushing
 
@@ -40,7 +40,7 @@ Before you commit and push, run a strict build to catch broken internal links, m
     mkdocs build --strict
     ```
 
-If the command exits with `0`, your docs build cleanly. The generated `site/` folder is for local output — make sure you do **not** commit generated files from `site/` if `git status` shows changes there (use `git checkout -- site/` or leave it unstaged).
+If the command exits with `0`, your docs build cleanly. The generated `site/` folder is local output. Check `git status --short -- site/` and stage only the source files you intended to change; leave generated files unstaged. Do not run a restore command on `site/`, since it may contain local work you want to keep.
 
 ## Pre-PR docs checklist
 

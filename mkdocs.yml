@@ -4,6 +4,9 @@ site_url: https://sara-czasak.github.io/py-simple-wrap/docs/
 repo_url: https://github.com/sara-czasak/py-simple-wrap
 repo_name: sara-czasak/py-simple-wrap
 
+watch:
+  - py_simple_package/src/py_simple
+
 theme:
   name: material
   palette:
