@@ -63,7 +63,7 @@ Total with tax:    $22.03
 
 ## Try it yourself
 
-Double the recipe by changing `2` pounds of flour to `4` and `8` fluid ounces of milk to `16`, or switch `format_money(final_price, symbol="€")` to print the price tag in euros.
+Double the recipe by changing `2` pounds of flour to `4` and `8` fluid ounces of milk to `16`. You can also call `format_money(final_price, symbol="€")` to display a euro symbol on the price tag. This changes only the symbol; it does not convert the amount to euros.
 
 ## Why use these helpers?
 
