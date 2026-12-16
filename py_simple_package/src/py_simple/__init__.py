@@ -418,6 +418,7 @@ from .easy_terminal import (
     EasyTerminal,
     prompt_choice,
     prompt_password,
+    prompt_yes_no,
     print_centered,
     print_panel,
     print_rule,

@@ -571,3 +571,74 @@ def prompt_password(prompt: str = "Password: ") -> str:
 
     return getpass.getpass(prompt)
 
+
+def prompt_yes_no(question: str, default: bool | None = None) -> bool:
+    """
+    Prompts the user with a yes/no question and returns their answer as a boolean.
+
+    Accepts `"y"`, `"yes"`, `"n"`, and `"no"` (case-insensitive) and repeats
+    the prompt until a valid response is entered. When `default` is set to
+    `True` or `False`, pressing Enter with no input returns that default value.
+
+    Args:
+        question (str): The question to display to the user.
+        default (bool | None, optional): Value returned when the user presses
+            Enter without typing anything. Displays `[Y/n]` when `True`,
+            `[y/N]` when `False`, and `[y/n]` when `None`. Defaults to `None`.
+
+    Returns:
+        bool: `True` if the user answered yes, `False` if the user answered no.
+
+    Raises:
+        TypeError: If `default` is not `True`, `False`, or `None`.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple.easy_terminal import prompt_yes_no
+
+            if prompt_yes_no("Continue?", default=True):
+                print("Continuing...")
+            ```
+
+        === "The Traditional Way"
+            ```python
+            while True:
+                answer = input("Continue? [Y/n]: ").strip().lower()
+                if answer == "":
+                    confirmed = True
+                    break
+                if answer in ("y", "yes"):
+                    confirmed = True
+                    break
+                if answer in ("n", "no"):
+                    confirmed = False
+                    break
+                print("Please enter 'y' or 'n'.")
+
+            if confirmed:
+                print("Continuing...")
+            ```
+    """
+    if default is not None and not isinstance(default, bool):
+        raise TypeError("default must be True, False, or None")
+
+    if default is True:
+        hint = "[Y/n]"
+    elif default is False:
+        hint = "[y/N]"
+    else:
+        hint = "[y/n]"
+
+    prompt = f"{str(question).rstrip()} {hint}: "
+
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer == "" and default is not None:
+            return default
+        if answer in ("y", "yes"):
+            return True
+        if answer in ("n", "no"):
+            return False
+        print("Please enter 'y' or 'n'.")
+
