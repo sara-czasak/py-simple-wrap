@@ -8,6 +8,7 @@ from py_simple_package.src.py_simple.easy_terminal import (
     EasyTerminal,
     prompt_choice,
     prompt_password,
+    prompt_yes_no,
     print_centered,
     print_panel,
     print_rule,
@@ -491,3 +492,59 @@ def test_prompt_password_public_import():
     from py_simple.easy_terminal import prompt_password as module_prompt_password
 
     assert public_prompt_password is module_prompt_password
+
+
+@pytest.mark.parametrize("answer", ["y", "Y", "yes", "YES", "  Yes  "])
+def test_prompt_yes_no_returns_true_for_yes(answer, monkeypatch):
+    prompts = []
+    monkeypatch.setattr("builtins.input", lambda p: prompts.append(p) or answer)
+
+    assert prompt_yes_no("Continue?") is True
+    assert prompts == ["Continue? [y/n]: "]
+
+
+@pytest.mark.parametrize("answer", ["n", "N", "no", "NO", "  No  "])
+def test_prompt_yes_no_returns_false_for_no(answer, monkeypatch):
+    prompts = []
+    monkeypatch.setattr("builtins.input", lambda p: prompts.append(p) or answer)
+
+    assert prompt_yes_no("Delete file?") is False
+    assert prompts == ["Delete file? [y/n]: "]
+
+
+def test_prompt_yes_no_uses_default_true_on_empty_input(monkeypatch):
+    prompts = []
+    monkeypatch.setattr("builtins.input", lambda p: prompts.append(p) or "")
+
+    assert prompt_yes_no("Proceed?", default=True) is True
+    assert prompts == ["Proceed? [Y/n]: "]
+
+
+def test_prompt_yes_no_uses_default_false_on_empty_input(monkeypatch):
+    prompts = []
+    monkeypatch.setattr("builtins.input", lambda p: prompts.append(p) or "   ")
+
+    assert prompt_yes_no("Overwrite?  ", default=False) is False
+    assert prompts == ["Overwrite? [y/N]: "]
+
+
+@pytest.mark.parametrize("invalid", ["", "maybe", "1", "yeah"])
+def test_prompt_yes_no_reprompts_on_invalid_input(invalid, monkeypatch, capsys):
+    answers = iter([invalid, "y"])
+    monkeypatch.setattr("builtins.input", lambda p: next(answers))
+
+    assert prompt_yes_no("Continue?") is True
+    assert capsys.readouterr().out == "Please enter 'y' or 'n'.\n"
+
+
+@pytest.mark.parametrize("bad_default", [1, 0, "yes", []])
+def test_prompt_yes_no_rejects_non_bool_default(bad_default):
+    with pytest.raises(TypeError, match="True, False, or None"):
+        prompt_yes_no("Continue?", default=bad_default)
+
+
+def test_prompt_yes_no_public_import():
+    from py_simple import prompt_yes_no as public_prompt_yes_no
+    from py_simple.easy_terminal import prompt_yes_no as module_prompt_yes_no
+
+    assert public_prompt_yes_no is module_prompt_yes_no

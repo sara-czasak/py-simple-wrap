@@ -112,6 +112,7 @@ nav:
           - Radio Show Clock: tutorial/radio-show-clock-project.md
           - Event Budget & Expense Ledger: tutorial/event-budget-ledger-project.md
           - Snapshot Archive Vault: tutorial/snapshot-vault-project.md
+          - Team Standup Tag & Mention Board: tutorial/standup-tag-board-project.md
   - How To:
       - Contributing: how-to/contributing.md
   - Contributor Hub:
@@ -142,6 +143,7 @@ nav:
       - Understanding the Codebase Layout: contributor-hub/codebase_layout_template.md
       - Mocking Functions and Services: contributor-hub/mocking_services_template.md
       - Terminal & CLI Testing: contributor-hub/terminal_tests_template.md
+      - Testing Logging Helpers: contributor-hub/logging_tests_template.md
   - Reference:
       - Easy AI: reference/easy_ai.md
       - Easy Archive: reference/easy_archive.md
