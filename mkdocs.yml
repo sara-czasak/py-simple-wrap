@@ -4,6 +4,9 @@ site_url: https://sara-czasak.github.io/py-simple-wrap/docs/
 repo_url: https://github.com/sara-czasak/py-simple-wrap
 repo_name: sara-czasak/py-simple-wrap
 
+watch:
+  - py_simple_package/src/py_simple
+
 theme:
   name: material
   palette:
@@ -144,7 +147,9 @@ nav:
       - Understanding the Codebase Layout: contributor-hub/codebase_layout_template.md
       - Mocking Functions and Services: contributor-hub/mocking_services_template.md
       - Terminal & CLI Testing: contributor-hub/terminal_tests_template.md
+      - Previewing Docs Locally: contributor-hub/docs_preview_template.md
       - Testing Logging Helpers: contributor-hub/logging_tests_template.md
+
   - Reference:
       - Easy AI: reference/easy_ai.md
       - Easy Archive: reference/easy_archive.md
