@@ -421,6 +421,7 @@ from .easy_terminal import (
     prompt_yes_no,
     print_centered,
     print_panel,
+    print_progress_bar,
     print_rule,
     print_styled,
     print_table,
