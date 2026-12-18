@@ -117,6 +117,7 @@ nav:
           - Snapshot Archive Vault: tutorial/snapshot-vault-project.md
           - Bake Sale Recipe & Price Card: tutorial/bake-sale-card-project.md
           - Team Standup Tag & Mention Board: tutorial/standup-tag-board-project.md
+          - Coffee Receipt Splitter: tutorial/coffee-receipt-splitter-project.md
   - How To:
       - Contributing: how-to/contributing.md
   - Contributor Hub:
