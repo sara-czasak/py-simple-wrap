@@ -642,3 +642,69 @@ def prompt_yes_no(question: str, default: bool | None = None) -> bool:
             return False
         print("Please enter 'y' or 'n'.")
 
+
+
+def print_progress_bar(
+    current: int | float,
+    total: int | float,
+    width: int = 40,
+    label: str = "",
+) -> None:
+    """
+    Prints a formatted ASCII progress bar for a completed fraction of work.
+
+    Values of `current` greater than `total` are clamped to 100% so the bar
+    never overflows the configured width.
+
+    Args:
+        current (int | float): Completed amount of work (must be >= 0).
+        total (int | float): Total amount of work (must be > 0).
+        width (int, optional): Number of characters inside the progress bar.
+            Defaults to `40`.
+        label (str, optional): Optional prefix label printed before the bar.
+            Defaults to `""`.
+
+    Returns:
+        None: Prints the progress bar to standard output.
+
+    Raises:
+        TypeError: If `current` or `total` is not a number, or `width` is not an int.
+        ValueError: If `total <= 0`, `current < 0`, or `width <= 0`.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple import print_progress_bar
+
+            print_progress_bar(3, 10, width=20, label="Downloading")
+            ```
+
+        === "The Traditional Way"
+            ```python
+            current, total, width = 3, 10, 20
+            ratio = min(current / total, 1.0)
+            filled = round(width * ratio)
+            bar = "#" * filled + "-" * (width - filled)
+            print(f"Downloading: [{bar}] {round(ratio * 100)}%")
+            ```
+    """
+    if isinstance(current, bool) or not isinstance(current, (int, float)):
+        raise TypeError("current must be an int or float")
+    if isinstance(total, bool) or not isinstance(total, (int, float)):
+        raise TypeError("total must be an int or float")
+    if isinstance(width, bool) or not isinstance(width, int):
+        raise TypeError("width must be an int")
+
+    if total <= 0:
+        raise ValueError("total must be greater than 0")
+    if current < 0:
+        raise ValueError("current must be non-negative")
+    if width <= 0:
+        raise ValueError("width must be greater than 0")
+
+    ratio = min(current / total, 1.0)
+    filled = round(width * ratio)
+    bar = "#" * filled + "-" * (width - filled)
+    percent = round(ratio * 100)
+    prefix = f"{label}: " if label else ""
+    print(f"{prefix}[{bar}] {percent}%")
