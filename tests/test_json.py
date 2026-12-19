@@ -441,6 +441,47 @@ def test_compare_json_missing_data2_raises():
         compare_json(data1={"a": 1})
 
 
+@pytest.mark.parametrize("before, after", [(True, 1), (1, True), (False, 0), (0, False), (1, 1.0), (1.0, 1)])
+@pytest.mark.parametrize("shape", ["dict", "list", "nested"])
+def test_compare_json_equal_values_with_different_types(before, after, shape):
+    if shape == "dict":
+        left, right, path = {"value": before}, {"value": after}, "value"
+    elif shape == "list":
+        left, right, path = [before], [after], "[0]"
+    else:
+        left = {"items": [{"value": before}]}
+        right = {"items": [{"value": after}]}
+        path = "items[0].value"
+
+    result = compare_json(data1=left, data2=right)
+
+    assert result == {"added": {}, "removed": {}, "changed": {path: (before, after)}}
+    assert result["changed"][path][0] is before
+    assert result["changed"][path][1] is after
+
+
+@pytest.mark.parametrize("value", [True, False, 1, 1.0, None])
+def test_compare_json_equal_values_with_same_type(value):
+    result = compare_json(
+        data1={"items": [{"value": value}]},
+        data2={"items": [{"value": value}]},
+    )
+    assert result == {"added": {}, "removed": {}, "changed": {}}
+
+
+def test_compare_json_file_boolean_changed_to_number(tmp_path):
+    before = tmp_path / "before.json"
+    after = tmp_path / "after.json"
+    before.write_text('{"items": [{"enabled": true}]}', encoding="utf-8")
+    after.write_text('{"items": [{"enabled": 1}]}', encoding="utf-8")
+
+    result = compare_json(filepath1=str(before), filepath2=str(after))
+
+    assert result == {
+        "added": {}, "removed": {}, "changed": {"items[0].enabled": (True, 1)}
+    }
+
+
 def test_compare_json_different_types():
     from py_simple_package.src.py_simple.easy_json import compare_json
 
