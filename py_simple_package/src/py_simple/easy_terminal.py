@@ -697,7 +697,9 @@ def print_progress_bar(
 
     import math
 
-    if not math.isfinite(current) or not math.isfinite(total):
+    if (isinstance(current, float) and not math.isfinite(current)) or (
+        isinstance(total, float) and not math.isfinite(total)
+    ):
         raise ValueError("current and total must be finite numbers")
     if total <= 0:
         raise ValueError("total must be greater than 0")

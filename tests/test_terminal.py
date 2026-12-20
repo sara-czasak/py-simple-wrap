@@ -592,6 +592,13 @@ def test_print_progress_bar_validation(current, total, width, exc):
         print_progress_bar(current, total, width=width)
 
 
+def test_print_progress_bar_large_integers(capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    print_progress_bar(10**400, 10**400, width=10)
+    assert capsys.readouterr().out == "[##########] 100%\n"
+
+
 def test_print_progress_bar_public_import():
     from py_simple import print_progress_bar as public_fn
     from py_simple.easy_terminal import print_progress_bar as module_fn
