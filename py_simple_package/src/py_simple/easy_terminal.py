@@ -695,6 +695,10 @@ def print_progress_bar(
     if isinstance(width, bool) or not isinstance(width, int):
         raise TypeError("width must be an int")
 
+    import math
+
+    if not math.isfinite(current) or not math.isfinite(total):
+        raise ValueError("current and total must be finite numbers")
     if total <= 0:
         raise ValueError("total must be greater than 0")
     if current < 0:

@@ -577,6 +577,12 @@ def test_print_progress_bar_with_label_and_clamping(capsys):
         (True, 10, 10, TypeError),
         (5, False, 10, TypeError),
         (5, 10, 10.5, TypeError),
+        (float("nan"), 10, 10, ValueError),
+        (float("inf"), 10, 10, ValueError),
+        (float("-inf"), 10, 10, ValueError),
+        (5, float("nan"), 10, ValueError),
+        (5, float("inf"), 10, ValueError),
+        (5, float("-inf"), 10, ValueError),
     ],
 )
 def test_print_progress_bar_validation(current, total, width, exc):
