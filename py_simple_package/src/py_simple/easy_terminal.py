@@ -682,7 +682,7 @@ def print_progress_bar(
         === "The Traditional Way"
             ```python
             current, total, width = 3, 10, 20
-            ratio = min(current / total, 1.0)
+            ratio = 1.0 if current >= total else current / total
             filled = round(width * ratio)
             bar = "#" * filled + "-" * (width - filled)
             print(f"Downloading: [{bar}] {round(ratio * 100)}%")
@@ -708,7 +708,7 @@ def print_progress_bar(
     if width <= 0:
         raise ValueError("width must be greater than 0")
 
-    ratio = min(current / total, 1.0)
+    ratio = 1.0 if current >= total else current / total
     filled = round(width * ratio)
     bar = "#" * filled + "-" * (width - filled)
     percent = round(ratio * 100)
