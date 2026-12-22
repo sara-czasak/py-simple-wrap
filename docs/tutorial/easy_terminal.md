@@ -95,3 +95,21 @@ print(f"You chose: {transport}")
 
 If the user enters a blank answer or a number outside the menu, the function
 asks again. Provide at least one option.
+
+## Show progress with a progress bar
+
+Use `print_progress_bar()` to display a clean ASCII progress bar for a task:
+
+```python
+from py_simple import print_progress_bar
+
+print_progress_bar(3, 10, width=20, label="Downloading")
+```
+
+Example output:
+
+```text
+Downloading: [######--------------] 30%
+```
+
+If `current` exceeds `total`, the bar safely clamps to `100%`.
