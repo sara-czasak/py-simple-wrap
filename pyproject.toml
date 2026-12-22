@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "py_simple_wrap"
-version = "0.10.0"
+version = "0.10.1"
 authors = [
   { name = "Sara Czasak", email = "sara.p.czasak.m@gmail.com" },
 ]
@@ -49,6 +49,7 @@ ai = [
     "langchain-anthropic>=0.1.0",
     "langchain-google-genai>=1.0.0",
     "langchain-mistralai>=0.1.0",
+    "langsmith>=0.16.11",
 ]
 game = [
     "pygame-ce>=2.5.0",

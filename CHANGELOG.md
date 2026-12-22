@@ -9,6 +9,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.10.1] - 2026-12-22
+
+### Security
+- Raised the minimum LangSmith version to `0.16.11` for the `ai` and `all` extras to avoid the vulnerable transitive `orjson` dependency in fresh installs.
+
+### Added
+- Added `prompt_yes_no()` and `print_progress_bar()` to `easy_terminal` and exported both from `py_simple` ([#734](https://github.com/sara-czasak/py-simple-wrap/pull/734), [#745](https://github.com/sara-czasak/py-simple-wrap/pull/745)).
+- Added project tutorials for a bake sale card, a coffee receipt splitter, and a standup tag board.
+- Added Contributor Hub guides for previewing docs locally and testing logging helpers.
+
+### Changed
+- Updated the README quick example to show how to merge two monthly CSV exports.
+- Updated the Discord invite link in the README.
+
 ## [0.10.0] - 2026-12-14
 
 ### Breaking Changes

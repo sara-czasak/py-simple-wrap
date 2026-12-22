@@ -1926,7 +1926,7 @@ wheels = [
 
 [[package]]
 name = "py-simple-wrap"
-version = "0.10.0"
+version = "0.10.1"
 source = { editable = "." }
 
 [package.optional-dependencies]
@@ -1938,6 +1938,7 @@ ai = [
     { name = "langchain-mistralai" },
     { name = "langchain-ollama" },
     { name = "langchain-openai" },
+    { name = "langsmith" },
     { name = "pydantic" },
 ]
 all = [
@@ -1950,6 +1951,7 @@ all = [
     { name = "langchain-mistralai" },
     { name = "langchain-ollama" },
     { name = "langchain-openai" },
+    { name = "langsmith" },
     { name = "matplotlib" },
     { name = "pillow" },
     { name = "pydantic" },
@@ -2006,6 +2008,7 @@ requires-dist = [
     { name = "langchain-mistralai", marker = "extra == 'ai'", specifier = ">=0.1.0" },
     { name = "langchain-ollama", marker = "extra == 'ai'", specifier = ">=0.1.0" },
     { name = "langchain-openai", marker = "extra == 'ai'", specifier = ">=0.1.0" },
+    { name = "langsmith", marker = "extra == 'ai'", specifier = ">=0.16.11" },
     { name = "matplotlib", marker = "extra == 'viz'", specifier = ">=3.0.0" },
     { name = "mkdocs", marker = "extra == 'docs'" },
     { name = "mkdocs-include-markdown-plugin", marker = "extra == 'docs'" },
