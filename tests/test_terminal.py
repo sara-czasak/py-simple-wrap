@@ -548,3 +548,62 @@ def test_prompt_yes_no_public_import():
     from py_simple.easy_terminal import prompt_yes_no as module_prompt_yes_no
 
     assert public_prompt_yes_no is module_prompt_yes_no
+
+
+def test_print_progress_bar_basic(capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    print_progress_bar(5, 10, width=10)
+    assert capsys.readouterr().out == "[#####-----] 50%\n"
+
+
+def test_print_progress_bar_with_label_and_clamping(capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    print_progress_bar(0, 4, width=8, label="Build")
+    assert capsys.readouterr().out == "Build: [--------] 0%\n"
+
+    print_progress_bar(15, 10, width=8, label="Build")
+    assert capsys.readouterr().out == "Build: [########] 100%\n"
+
+
+@pytest.mark.parametrize(
+    "current,total,width,exc",
+    [
+        (-1, 10, 10, ValueError),
+        (5, 0, 10, ValueError),
+        (5, -5, 10, ValueError),
+        (5, 10, 0, ValueError),
+        (True, 10, 10, TypeError),
+        (5, False, 10, TypeError),
+        (5, 10, 10.5, TypeError),
+        (float("nan"), 10, 10, ValueError),
+        (float("inf"), 10, 10, ValueError),
+        (float("-inf"), 10, 10, ValueError),
+        (5, float("nan"), 10, ValueError),
+        (5, float("inf"), 10, ValueError),
+        (5, float("-inf"), 10, ValueError),
+    ],
+)
+def test_print_progress_bar_validation(current, total, width, exc):
+    from py_simple.easy_terminal import print_progress_bar
+
+    with pytest.raises(exc):
+        print_progress_bar(current, total, width=width)
+
+
+def test_print_progress_bar_large_integers(capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    print_progress_bar(10**400, 10**400, width=10)
+    assert capsys.readouterr().out == "[##########] 100%\n"
+
+    print_progress_bar(10**400, 1, width=10)
+    assert capsys.readouterr().out == "[##########] 100%\n"
+
+
+def test_print_progress_bar_public_import():
+    from py_simple import print_progress_bar as public_fn
+    from py_simple.easy_terminal import print_progress_bar as module_fn
+
+    assert public_fn is module_fn

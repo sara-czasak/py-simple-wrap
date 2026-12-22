@@ -81,8 +81,12 @@ The [Mocking Functions and Services Guide](mocking_services_template.md) shows w
 **🖥️ "My function prints output to the terminal or prompts for input. How do I test it without hanging the test runner?"**
 The [Terminal & CLI Testing Template](terminal_tests_template.md) shows how to capture standard output and standard error with pytest's `capsys` fixture and simulate interactive user input with `monkeypatch`.
 
+**👀 "I edited a tutorial, guide, or docstring. How do I preview the docs site and check for broken links before pushing?"**
+The [Previewing and Checking Docs Locally](docs_preview_template.md) guide gives copy-paste `mkdocs serve` and `mkdocs build --strict` commands, a pre-PR checklist, and quick fixes for common MkDocs warnings.
+
 **🪵 "My helper writes log files or changes log levels. How do I test it without leaking loggers across tests?"**
 The [Testing Logging Helpers](logging_tests_template.md) guide gives copy-paste `tmp_path`, `caplog`, and isolated `uuid4()` logger fixtures that close handlers cleanly on every platform.
+
 
 ## Still stuck, or something's not covered here?
 
