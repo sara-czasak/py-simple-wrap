@@ -1133,6 +1133,15 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "AtharvVhanalkar",
+      "name": "AtharvVhanalkar",
+      "avatar_url": "https://github.com/AtharvVhanalkar.png",
+      "profile": "https://github.com/AtharvVhanalkar",
+      "contributions": [
+        "documentation"
+      ]
     }
   ]
 }
