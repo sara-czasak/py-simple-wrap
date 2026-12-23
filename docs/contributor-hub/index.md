@@ -87,6 +87,8 @@ The [Previewing and Checking Docs Locally](docs_preview_template.md) guide gives
 **🪵 "My helper writes log files or changes log levels. How do I test it without leaking loggers across tests?"**
 The [Testing Logging Helpers](logging_tests_template.md) guide gives copy-paste `tmp_path`, `caplog`, and isolated `uuid4()` logger fixtures that close handlers cleanly on every platform.
 
+**💾 "My helper saves or updates a file. How do I check its contents and protect existing data when input is invalid?"**
+The [Testing File Formats and Failed Writes](file_format_tests_template.md) guide shows how to check JSON and CSV output with independent readers, compare original bytes after a rejected update, and test a retry.
 
 ## Still stuck, or something's not covered here?
 

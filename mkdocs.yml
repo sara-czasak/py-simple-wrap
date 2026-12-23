@@ -150,6 +150,7 @@ nav:
       - Terminal & CLI Testing: contributor-hub/terminal_tests_template.md
       - Previewing Docs Locally: contributor-hub/docs_preview_template.md
       - Testing Logging Helpers: contributor-hub/logging_tests_template.md
+      - Testing File Formats and Failed Writes: contributor-hub/file_format_tests_template.md
 
   - Reference:
       - Easy AI: reference/easy_ai.md
