@@ -7,6 +7,7 @@ from py_simple_package.src.py_simple import (
 from py_simple_package.src.py_simple.easy_terminal import (
     EasyTerminal,
     prompt_choice,
+    prompt_int,
     prompt_password,
     prompt_yes_no,
     print_centered,
@@ -455,6 +456,31 @@ def test_prompt_choice_public_import():
     from py_simple.easy_terminal import prompt_choice as module_prompt_choice
 
     assert public_prompt_choice is module_prompt_choice
+
+
+@pytest.mark.parametrize("answer", ["42", "-7", "0"])
+def test_prompt_int_returns_integer(monkeypatch, answer):
+    monkeypatch.setattr("builtins.input", lambda *args: answer)
+
+    result = prompt_int("Temperature in degrees")
+
+    assert isinstance(result, int)
+    assert result == int(answer)
+
+
+def test_prompt_int_retries_invalid_input(monkeypatch, capsys):
+    answers = iter(["abc", "1.5", "", "8"])
+    monkeypatch.setattr("builtins.input", lambda *args: next(answers))
+
+    assert prompt_int("Enter a number") == 8
+    assert capsys.readouterr().out.count("Enter a number") == 4
+
+
+def test_prompt_int_public_import():
+    from py_simple import prompt_int as public_prompt_int
+    from py_simple.easy_terminal import prompt_int as module_prompt_int
+
+    assert public_prompt_int is module_prompt_int
 
 
 def test_prompt_password_hides_input_and_returns_value(monkeypatch):
