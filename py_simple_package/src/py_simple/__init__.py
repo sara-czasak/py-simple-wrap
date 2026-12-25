@@ -417,6 +417,7 @@ from .easy_web import (
 from .easy_terminal import (
     EasyTerminal,
     prompt_choice,
+    prompt_int,
     prompt_password,
     prompt_yes_no,
     print_centered,

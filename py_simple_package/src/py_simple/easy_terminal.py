@@ -538,6 +538,39 @@ def prompt_choice(question: str, choices: list[str]) -> str:
         print(f"Please enter a number between 1 and {len(choices)}.")
 
 
+def prompt_int(question: str) -> int:
+    """
+    Asks for a whole number and repeats the question until the input is valid.
+
+    Args:
+        question (str): The question to display in the terminal.
+
+    Returns:
+        int: The number entered by the user, such as -3, 0, or 12.
+
+    Example:
+        === "The Py_simple Way"
+            ```python
+            from py_simple.easy_terminal import prompt_int
+
+            temperature = prompt_int("Temperature in degrees")
+            ```
+
+        === "The Traditional Way"
+            ```python
+            while True:
+                try:
+                    temperature = int(input("Temperature in degrees: "))
+                    break
+                except ValueError:
+                    print("Please enter a whole number.")
+            ```
+    """
+    from rich.prompt import IntPrompt
+
+    return IntPrompt.ask(question)
+
+
 def prompt_password(prompt: str = "Password: ") -> str:
     """
     Prompts for a password without displaying the characters being typed.

@@ -90,6 +90,9 @@ The [Testing Logging Helpers](logging_tests_template.md) guide gives copy-paste 
 **💾 "My helper saves or updates a file. How do I check its contents and protect existing data when input is invalid?"**
 The [Testing File Formats and Failed Writes](file_format_tests_template.md) guide shows how to check JSON and CSV output with independent readers, compare original bytes after a rejected update, and test a retry.
 
+**🗄️ "My helper uses SQLite. How do I test real database rows without touching my own database?"**
+The [Testing SQLite Helpers](sqlite_tests_template.md) guide gives runnable examples for fresh in-memory databases, verifying committed rows through a separate connection, and closing connections safely.
+
 ## Still stuck, or something's not covered here?
 
 That's okay too. Open an issue, or mention it in your pull request, and it'll get sorted out together — see [CONTRIBUTING.md](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md) for how to reach out. Nobody's expected to figure this out alone.
