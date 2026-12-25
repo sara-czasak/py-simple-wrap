@@ -470,7 +470,9 @@ def compare_json(
     Compares two JSON objects or files and returns a dictionary describing
     the differences: added keys, removed keys, and changed values.
     Supports comparison of both dictionaries and lists. Nested structures
-    are traversed recursively.
+    are traversed recursively. Changes in value type are reported even
+    when Python considers the values equal, such as ``True`` and ``1``
+    or ``1`` and ``1.0``.
 
     Provide exactly one of ``data`` arguments or ``filepath`` arguments
     — not both for each side.
@@ -556,7 +558,7 @@ def compare_json(
                     result["removed"][child_path] = left[key]
                 elif key not in left:
                     result["added"][child_path] = right[key]
-                elif left[key] != right[key]:
+                else:
                     _compare_recursive(left[key], right[key], child_path)
 
         elif isinstance(left, list) and isinstance(right, list):
@@ -567,7 +569,7 @@ def compare_json(
                     result["added"][child_path] = right[i]
                 elif i >= len(right):
                     result["removed"][child_path] = left[i]
-                elif left[i] != right[i]:
+                else:
                     _compare_recursive(left[i], right[i], child_path)
 
         else:
