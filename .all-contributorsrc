@@ -1142,6 +1142,16 @@
       "contributions": [
         "documentation"
       ]
+    },
+    {
+      "login": "KAZUTO0",
+      "name": "Sameer Kumar Karn",
+      "avatar_url": "https://github.com/KAZUTO0.png",
+      "profile": "https://github.com/KAZUTO0",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }

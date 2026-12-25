@@ -570,6 +570,12 @@ Every tile below is a real person who showed up for this project. 💛
         <sub><b>luckey8031</b></sub>
       </a>
     </td>
+    <td align="center" valign="top" width="8.6%">
+      <a href="https://github.com/KAZUTO0">
+        <img src="https://github.com/KAZUTO0.png" width="100px;" alt="Sameer Kumar Karn"/><br />
+        <sub><b>Sameer Kumar Karn</b></sub>
+      </a>
+    </td>
 </tr>
 </table>
 
@@ -1096,6 +1102,12 @@ Every tile below is a real person who showed up for this project. 💛
       <a href="https://github.com/luckey8031">
         <img src="https://github.com/luckey8031.png" width="100px;" alt="luckey8031"/><br />
         <sub><b>luckey8031</b></sub>
+      </a>
+    </td>
+    <td align="center" valign="top" width="8.6%">
+      <a href="https://github.com/KAZUTO0">
+        <img src="https://github.com/KAZUTO0.png" width="100px;" alt="Sameer Kumar Karn"/><br />
+        <sub><b>Sameer Kumar Karn</b></sub>
       </a>
     </td>
   </tr>
@@ -1672,6 +1684,7 @@ The Module Magicians. The Code Conjurers. The Test Sentinels. The Lore Keepers. 
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/bishaldas5112007-lang"><img src="https://github.com/bishaldas5112007-lang.png?size=80" width="80px" height="80px" alt="Bishal Das"/><br /><sub><b>Bishal Das</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=bishaldas5112007-lang" title="Docs">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/luckey8031"><img src="https://github.com/luckey8031.png?size=80" width="80px" height="80px" alt="luckey8031"/><br /><sub><b>luckey8031</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=luckey8031" title="Code">💻</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=luckey8031" title="Tests">🧪</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/AtharvVhanalkar"><img src="https://github.com/AtharvVhanalkar.png?size=80" width="80px" height="80px" alt="AtharvVhanalkar"/><br /><sub><b>AtharvVhanalkar</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=AtharvVhanalkar" title="Docs">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/KAZUTO0"><img src="https://github.com/KAZUTO0.png?size=80" width="80px" height="80px" alt="Sameer Kumar Karn"/><br /><sub><b>Sameer Kumar Karn</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=KAZUTO0" title="Code">💻</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=KAZUTO0" title="Tests">🧪</a></td>
     </tr>
   </tbody>
 </table>
