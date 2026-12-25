@@ -1110,6 +1110,12 @@ Every tile below is a real person who showed up for this project. 💛
         <sub><b>Sameer Kumar Karn</b></sub>
       </a>
     </td>
+    <td align="center" valign="top" width="8.6%">
+      <a href="https://github.com/StrillexC">
+        <img src="https://github.com/StrillexC.png" width="100px;" alt="StrillexC"/><br />
+        <sub><b>StrillexC</b></sub>
+      </a>
+    </td>
   </tr>
 </table>
 
@@ -1685,6 +1691,7 @@ The Module Magicians. The Code Conjurers. The Test Sentinels. The Lore Keepers. 
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/luckey8031"><img src="https://github.com/luckey8031.png?size=80" width="80px" height="80px" alt="luckey8031"/><br /><sub><b>luckey8031</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=luckey8031" title="Code">💻</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=luckey8031" title="Tests">🧪</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/AtharvVhanalkar"><img src="https://github.com/AtharvVhanalkar.png?size=80" width="80px" height="80px" alt="AtharvVhanalkar"/><br /><sub><b>AtharvVhanalkar</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=AtharvVhanalkar" title="Docs">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/KAZUTO0"><img src="https://github.com/KAZUTO0.png?size=80" width="80px" height="80px" alt="Sameer Kumar Karn"/><br /><sub><b>Sameer Kumar Karn</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=KAZUTO0" title="Code">💻</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=KAZUTO0" title="Tests">🧪</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/StrillexC"><img src="https://github.com/StrillexC.png?size=80" width="80px" height="80px" alt="StrillexC"/><br /><sub><b>StrillexC</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=StrillexC" title="Tests">🧪</a></td>
     </tr>
   </tbody>
 </table>

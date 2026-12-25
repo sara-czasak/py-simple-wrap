@@ -1152,6 +1152,15 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "StrillexC",
+      "name": "StrillexC",
+      "avatar_url": "https://github.com/StrillexC.png",
+      "profile": "https://github.com/StrillexC",
+      "contributions": [
+        "test"
+      ]
     }
   ]
 }
