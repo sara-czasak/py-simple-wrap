@@ -131,6 +131,21 @@ def test_show_with_styles_still_prints_text(capsys):
     assert captured.out == "Hello World\n"
 
 
+def test_show_applies_final_style_only_when_called(monkeypatch):
+    from unittest.mock import Mock
+
+    console = Mock()
+    monkeypatch.setattr("rich.console.Console", lambda: console)
+
+    terminal = EasyTerminal("Hello").set_color("red").set_bg_color("blue")
+    terminal.set_light_weight().set_bold()
+    console.print.assert_not_called()
+
+    terminal.show()
+
+    console.print.assert_called_once_with("Hello", style="bold red on blue")
+
+
 def test_print_styled_prints_text(capsys):
     print_styled("Simple text")
     captured = capsys.readouterr()
@@ -358,6 +373,26 @@ def test_print_table_unequal_column_lengths(capsys):
     assert "C" in captured.out
 
 
+def test_print_table_preserves_blank_cells_and_column_order(monkeypatch):
+    from unittest.mock import Mock
+
+    console = Mock()
+    monkeypatch.setattr("rich.console.Console", lambda: console)
+
+    print_table({"Name": ["Ada", "Grace"], "Score": [10], "Notes": []}, style="cyan")
+
+    console.print.assert_called_once()
+    table = console.print.call_args.args[0]
+    assert [column.header for column in table.columns] == ["Name", "Score", "Notes"]
+    assert [list(column.cells) for column in table.columns] == [
+        ["Ada", "Grace"],
+        ["10", ""],
+        ["", ""],
+    ]
+    assert all(column.style == "cyan" for column in table.columns)
+    assert all(row.style == "cyan" for row in table.rows)
+
+
 def test_print_table_non_string_values(capsys):
     data = {
         "ID": [1, 2, 3],
@@ -445,6 +480,17 @@ def test_prompt_choice_reprompts_for_invalid_input(answer, monkeypatch, capsys):
     )
 
 
+def test_prompt_choice_accepts_whitespace_and_single_choice(monkeypatch, capsys):
+    prompts = []
+    monkeypatch.setattr(
+        "builtins.input", lambda prompt: prompts.append(prompt) or "  1  "
+    )
+
+    assert prompt_choice("Choose:", ["Only option"]) == "Only option"
+    assert prompts == ["Enter choice: "]
+    assert capsys.readouterr().out == "Choose:\n1. Only option\n"
+
+
 def test_prompt_choice_rejects_empty_choices():
     with pytest.raises(ValueError, match="at least one option"):
         prompt_choice("Choose:", [])
@@ -510,6 +556,20 @@ def test_prompt_yes_no_returns_false_for_no(answer, monkeypatch):
 
     assert prompt_yes_no("Delete file?") is False
     assert prompts == ["Delete file? [y/n]: "]
+
+
+@pytest.mark.parametrize(
+    "default,answer,expected,hint",
+    [(True, "no", False, "[Y/n]"), (False, "yes", True, "[y/N]")],
+)
+def test_prompt_yes_no_explicit_answer_overrides_default(
+    default, answer, expected, hint, monkeypatch
+):
+    prompts = []
+    monkeypatch.setattr("builtins.input", lambda p: prompts.append(p) or answer)
+
+    assert prompt_yes_no("Continue?", default=default) is expected
+    assert prompts == [f"Continue? {hint}: "]
 
 
 def test_prompt_yes_no_uses_default_true_on_empty_input(monkeypatch):
@@ -590,6 +650,44 @@ def test_print_progress_bar_validation(current, total, width, exc):
 
     with pytest.raises(exc):
         print_progress_bar(current, total, width=width)
+
+
+@pytest.mark.parametrize(
+    "current,total,width,expected",
+    [
+        (0.25, 1.0, 8, "[##------] 25%\n"),
+        (2.0, 3.0, 5, "[###--] 67%\n"),
+        (1.0, 1.0, 1, "[#] 100%\n"),
+    ],
+)
+def test_print_progress_bar_fractional_values(current, total, width, expected, capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    assert print_progress_bar(current, total, width=width) is None
+    assert capsys.readouterr().out == expected
+
+
+def test_print_progress_bar_default_width(capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    print_progress_bar(1, 4)
+    assert capsys.readouterr().out == "[" + "#" * 10 + "-" * 30 + "] 25%\n"
+
+
+@pytest.mark.parametrize(
+    "current,total,width,message",
+    [
+        ("5", 10, 10, "current must be an int or float"),
+        (5, "10", 10, "total must be an int or float"),
+        (5, 10, True, "width must be an int"),
+    ],
+)
+def test_print_progress_bar_rejects_wrong_types(current, total, width, message, capsys):
+    from py_simple.easy_terminal import print_progress_bar
+
+    with pytest.raises(TypeError, match=message):
+        print_progress_bar(current, total, width=width)
+    assert capsys.readouterr().out == ""
 
 
 def test_print_progress_bar_large_integers(capsys):
