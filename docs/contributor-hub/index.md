@@ -92,7 +92,10 @@ The [Testing File Formats and Failed Writes](file_format_tests_template.md) guid
 
 **🗄️ "My helper uses SQLite. How do I test real database rows without touching my own database?"**
 The [Testing SQLite Helpers](sqlite_tests_template.md) guide gives runnable examples for fresh in-memory databases, verifying committed rows through a separate connection, and closing connections safely.
+**🧪 "I'm writing a new helper and need a clean starting point for unit tests."**
+The [Unit Test Template](unit-test-template.md) gives a copy-paste `pytest` structure covering normal behavior, edge cases, and expected exceptions.
 
-## Still stuck, or something's not covered here?
+**✅ "I'm about to open a pull request — what should I double-check first?"**
+The [PR Checklist Template](pr-checklist-template.md) gives a copy-paste checklist covering linked issues, doc updates, and quick diff checks before you submit.
 
 That's okay too. Open an issue, or mention it in your pull request, and it'll get sorted out together — see [CONTRIBUTING.md](https://github.com/sara-czasak/py-simple-wrap/blob/main/CONTRIBUTING.md) for how to reach out. Nobody's expected to figure this out alone.

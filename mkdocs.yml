@@ -152,7 +152,8 @@ nav:
       - Testing Logging Helpers: contributor-hub/logging_tests_template.md
       - Testing File Formats and Failed Writes: contributor-hub/file_format_tests_template.md
       - Testing SQLite Helpers: contributor-hub/sqlite_tests_template.md
-
+      - Unit Test Template: contributor-hub/unit-test-template.md
+      - PR Checklist Template: contributor-hub/pr-checklist-template.md
   - Reference:
       - Easy AI: reference/easy_ai.md
       - Easy Archive: reference/easy_archive.md
