@@ -92,6 +92,8 @@ The [Testing File Formats and Failed Writes](file_format_tests_template.md) guid
 
 **🗄️ "My helper uses SQLite. How do I test real database rows without touching my own database?"**
 The [Testing SQLite Helpers](sqlite_tests_template.md) guide gives runnable examples for fresh in-memory databases, verifying committed rows through a separate connection, and closing connections safely.
+**🧪 "I'm writing a new helper and need a clean starting point for unit tests."**
+The [Unit Test Template](unit-test-template.md) gives a copy-paste `pytest` structure covering normal behavior, edge cases, and expected exceptions.
 
 ## Still stuck, or something's not covered here?
 
