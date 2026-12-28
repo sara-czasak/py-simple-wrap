@@ -84,7 +84,7 @@ The panel automatically fits your text and console width. You can provide an opt
 
 ## Ask the user to choose an option
 
-Use `prompt_choice()` to display a numbered menu and get the selected option:
+Use `prompt_choice()` (also available as `ask_choice()`) to display a numbered menu and get the selected option:
 
 ```python
 from py_simple import prompt_choice
