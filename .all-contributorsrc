@@ -1161,6 +1161,17 @@
       "contributions": [
         "test"
       ]
+    },
+    {
+      "login": "kr1shhna",
+      "name": "daedalus",
+      "avatar_url": "https://github.com/kr1shhna.png",
+      "profile": "https://github.com/kr1shhna",
+      "contributions": [
+        "test",
+        "documentation",
+        "code"
+      ]
     }
   ]
 }

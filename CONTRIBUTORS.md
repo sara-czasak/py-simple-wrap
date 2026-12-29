@@ -576,6 +576,12 @@ Every tile below is a real person who showed up for this project. 💛
         <sub><b>Sameer Kumar Karn</b></sub>
       </a>
     </td>
+    <td align="center" valign="top" width="8.6%">
+      <a href="https://github.com/kr1shhna">
+        <img src="https://github.com/kr1shhna.png" width="100px;" alt="daedalus"/><br />
+        <sub><b>daedalus</b></sub>
+      </a>
+    </td>
 </tr>
 </table>
 
@@ -1117,6 +1123,14 @@ Every tile below is a real person who showed up for this project. 💛
       </a>
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top" width="8.6%">
+      <a href="https://github.com/kr1shhna">
+        <img src="https://github.com/kr1shhna.png" width="100px;" alt="daedalus"/><br />
+        <sub><b>daedalus</b></sub>
+      </a>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -1388,6 +1402,14 @@ Every tile below is a real person who showed up for this project. 💛
       <a href="https://github.com/AtharvVhanalkar">
         <img src="https://github.com/AtharvVhanalkar.png" width="100px;" alt="AtharvVhanalkar"/><br />
         <sub><b>AtharvVhanalkar</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="8.6%">
+      <a href="https://github.com/kr1shhna">
+        <img src="https://github.com/kr1shhna.png" width="100px;" alt="daedalus"/><br />
+        <sub><b>daedalus</b></sub>
       </a>
     </td>
   </tr>
@@ -1692,6 +1714,7 @@ The Module Magicians. The Code Conjurers. The Test Sentinels. The Lore Keepers. 
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/AtharvVhanalkar"><img src="https://github.com/AtharvVhanalkar.png?size=80" width="80px" height="80px" alt="AtharvVhanalkar"/><br /><sub><b>AtharvVhanalkar</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=AtharvVhanalkar" title="Docs">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/KAZUTO0"><img src="https://github.com/KAZUTO0.png?size=80" width="80px" height="80px" alt="Sameer Kumar Karn"/><br /><sub><b>Sameer Kumar Karn</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=KAZUTO0" title="Code">💻</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=KAZUTO0" title="Tests">🧪</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/StrillexC"><img src="https://github.com/StrillexC.png?size=80" width="80px" height="80px" alt="StrillexC"/><br /><sub><b>StrillexC</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=StrillexC" title="Tests">🧪</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kr1shhna"><img src="https://github.com/kr1shhna.png?size=80" width="80px" height="80px" alt="daedalus"/><br /><sub><b>daedalus</b></sub></a><br /><a href="https://github.com/sara-czasak/py_simple/commits?author=kr1shhna" title="Tests">🧪</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=kr1shhna" title="Docs">📖</a> <a href="https://github.com/sara-czasak/py_simple/commits?author=kr1shhna" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
