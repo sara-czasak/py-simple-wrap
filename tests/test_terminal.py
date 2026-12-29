@@ -497,6 +497,20 @@ def test_prompt_choice_rejects_empty_choices():
         prompt_choice("Choose:", [])
 
 
+def test_ask_choice_alias(monkeypatch, capsys):
+    from py_simple import ask_choice, prompt_choice
+    from py_simple.easy_terminal import ask_choice as module_ask_choice
+
+    assert ask_choice is module_ask_choice is prompt_choice
+    answers = iter(["", "two", "0", "3", "2"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    assert ask_choice("Difficulty", ["easy", "hard"]) == "hard"
+    output = capsys.readouterr().out
+    assert "Difficulty\n1. easy\n2. hard" in output
+    assert output.count("Please enter a number between 1 and 2.") == 4
+
+
 def test_prompt_choice_public_import():
     from py_simple import prompt_choice as public_prompt_choice
     from py_simple.easy_terminal import prompt_choice as module_prompt_choice

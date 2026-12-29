@@ -538,6 +538,9 @@ def prompt_choice(question: str, choices: list[str]) -> str:
         print(f"Please enter a number between 1 and {len(choices)}.")
 
 
+ask_choice = prompt_choice
+
+
 def prompt_int(question: str) -> int:
     """
     Asks for a whole number and repeats the question until the input is valid.
