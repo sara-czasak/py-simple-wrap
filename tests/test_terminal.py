@@ -731,3 +731,79 @@ def test_print_progress_bar_public_import():
     from py_simple.easy_terminal import print_progress_bar as module_fn
 
     assert public_fn is module_fn
+
+
+def test_easy_terminal_last_color_and_bg_win():
+    terminal = EasyTerminal("Hello")
+    terminal.set_color("red").set_color("green")
+    terminal.set_bg_color("blue").set_bg_color("yellow")
+    terminal._chain_styles()
+    assert terminal.style_chain == "green on yellow"
+
+
+def test_easy_terminal_chain_without_weight():
+    terminal = EasyTerminal("Hello").set_color("cyan")
+    terminal._chain_styles()
+    assert terminal.style_chain == "cyan"
+
+
+def test_easy_terminal_show_empty_text(capsys):
+    EasyTerminal("").show()
+    assert capsys.readouterr().out == "\n"
+
+
+def test_print_styled_converts_non_string_text(capsys):
+    print_styled(12345)
+    assert capsys.readouterr().out == "12345\n"
+
+
+def test_print_centered_converts_non_string_text(capsys):
+    print_centered(42, width=6)
+    assert capsys.readouterr().out == "  42  \n"
+
+
+def test_print_table_empty_dict_does_not_crash(capsys):
+    print_table({})
+    assert capsys.readouterr().err == ""
+
+
+def test_print_table_all_empty_columns(capsys):
+    print_table({"A": [], "B": []})
+    out = capsys.readouterr().out
+    assert "A" in out
+    assert "B" in out
+
+
+def test_print_panel_valid_style_and_no_title_kwargs(monkeypatch):
+    calls = []
+
+    class DummyPanel:
+        def __init__(self, text, **kwargs):
+            calls.append((text, kwargs))
+
+    class DummyConsole:
+        def print(self, panel):
+            calls.append(("print",))
+
+    monkeypatch.setattr("rich.panel.Panel", DummyPanel)
+    monkeypatch.setattr("rich.console.Console", lambda: DummyConsole())
+
+    print_panel("Ready", style="green")
+
+    assert calls == [("Ready", {"style": "green"}), ("print",)]
+
+
+def test_prompt_choice_reprompts_for_non_decimal_digit(monkeypatch, capsys):
+    answers = iter(["²", "1"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+
+    assert prompt_choice("Choose:", ["One"]) == "One"
+    assert "Please enter a number between 1 and 1." in capsys.readouterr().out
+
+
+def test_prompt_yes_no_converts_non_string_question(monkeypatch):
+    prompts = []
+    monkeypatch.setattr("builtins.input", lambda p: prompts.append(p) or "y")
+
+    assert prompt_yes_no(42) is True
+    assert prompts == ["42 [y/n]: "]
